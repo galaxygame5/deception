@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ディセプション ー香港殺人事件ー Online</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#e11d48',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            900: '#881337',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PeerJS for P2P Online -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
+        
+        body {
+            font-family: 'Zen Maru Gothic', 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(225, 29, 72, 0.3);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <header class="w-full p-4 md:p-5 glass-panel sticky top-0 z-40 border-b border-slate-800 flex justify-between items-center">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="location.reload()">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-600/30">
+                <span class="text-3xl font-black text-white">捜</span>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-xl md:text-2xl tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-rose-400 via-amber-300 to-rose-500">
+                    ディセプション ー香港殺人事件ー
+                </h1>
+                <p class="text-xs text-slate-400 font-mono tracking-widest uppercase">Deception: Murder in Hong Kong Online</p>
+            </div>
+        </div>
+
+        <div id="headerInfo" class="hidden flex items-center space-x-3">
+            <div id="roomBadge" class="bg-slate-900 border border-slate-700 px-4 py-2 rounded-full text-sm font-mono font-bold text-rose-400 flex items-center gap-2 cursor-pointer hover:bg-slate-800 transition" onclick="copyRoomCode()">
+                <i class="fa-regular fa-copy"></i>
+                <span id="displayRoomCode">----</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-6 max-w-4xl flex-grow flex flex-col justify-center">
+
+        <!-- VIEW 1: LOBBY & INITIAL SETUP -->
+        <div id="viewLobby" class="space-y-6">
+            <div class="text-center space-y-3 my-2">
+                <div class="inline-block px-4 py-1.5 bg-rose-500/10 text-rose-400 rounded-full text-sm font-bold border border-rose-500/20 mb-1">
+                    正体隠匿 × 現場推理ボードゲーム
+                </div>
+                <h2 class="text-3xl md:text-4xl font-black text-white">真実を暴くか、捜査を攪乱するか。</h2>
+                <p class="text-slate-400 text-sm md:text-base max-w-lg mx-auto">
+                    鑑識官の言葉なきヒントから「凶器」と「手掛かり」を特定せよ！
+                </p>
+            </div>
+
+            <!-- User Name Card -->
+            <div class="glass-panel rounded-2xl p-6 shadow-xl space-y-3">
+                <label class="block text-sm font-bold uppercase tracking-wider text-slate-300">捜査官名（プレイヤー名）</label>
+                <div class="relative">
+                    <input type="text" id="playerNameInput" maxlength="10" placeholder="名前を入力してください" 
+                        class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-rose-500 transition font-bold text-xl">
+                </div>
+            </div>
+
+            <!-- Room Code Card -->
+            <div class="glass-panel rounded-2xl p-6 shadow-xl space-y-3">
+                <label class="block text-sm font-bold uppercase tracking-wider text-slate-300">合言葉（部屋のパスワード）</label>
+                <div class="relative">
+                    <input type="text" id="joinRoomCodeInput" placeholder="お好きな合言葉を入力 (例: deception123)" 
+                        class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-5 py-4 text-white font-mono tracking-widest text-xl focus:outline-none focus:border-indigo-500 transition">
+                </div>
+                <p class="text-xs text-slate-400">※ホストもゲストも同じ合言葉を入力してボタンを押してください。</p>
+            </div>
+
+            <!-- Create / Join Buttons -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-panel rounded-2xl p-6 shadow-xl hover:border-rose-500/50 transition flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl mb-2">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-white">部屋を作る (ホスト)</h3>
+                        <p class="text-xs text-slate-400 mt-1">ルールを設定して捜査本部を開設します。</p>
+                    </div>
+                    <button onclick="createRoom()" class="w-full bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-extrabold text-lg py-4 rounded-xl shadow-lg shadow-rose-600/30 transition transform active:scale-95">
+                        捜査本部を作成
+                    </button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 shadow-xl hover:border-indigo-500/50 transition flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl mb-2">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-white">部屋に入る (ゲスト)</h3>
+                        <p class="text-xs text-slate-400 mt-1">既存の捜査本部に合流します。</p>
+                    </div>
+                    <button onclick="joinRoom()" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-lg py-4 rounded-xl shadow-lg shadow-indigo-600/30 transition transform active:scale-95">
+                        捜査に参加
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: ROOM WAITING LOBBY -->
+        <div id="viewRoomLobby" class="hidden space-y-5">
+            <div class="glass-panel rounded-2xl p-6 md:p-8 shadow-xl space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-rose-400 tracking-wider uppercase">INVESTIGATION LOBBY</span>
+                        <h2 class="text-3xl font-black text-white flex items-center gap-2">
+                            合言葉: <span id="lobbyRoomCode" class="font-mono text-rose-400">----</span>
+                        </h2>
+                    </div>
+                    <button onclick="copyRoomCode()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold px-4 py-2.5 rounded-xl border border-slate-700 flex items-center gap-2 transition">
+                        <i class="fa-regular fa-copy"></i>
+                        合言葉をコピー
+                    </button>
+                </div>
+
+                <!-- Game Settings (Host only editable) -->
+                <div class="bg-slate-900/80 rounded-xl p-5 border border-slate-800 space-y-4">
+                    <h4 class="text-sm font-extrabold text-rose-400 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-sliders"></i> 事件・難易度設定
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-2">鑑識官の指名方法</label>
+                            <select id="settingForensicSelect" onchange="updateSettings()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white font-bold text-sm focus:outline-none focus:border-rose-500">
+                                <option value="RANDOM">完全ランダム</option>
+                                <option value="HOST">ホスト（部屋作成者）</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-2">1人あたりの所持カード数</label>
+                            <select id="settingCardCount" onchange="updateSettings()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white font-bold text-sm focus:outline-none focus:border-rose-500">
+                                <option value="3">易しい (凶器3枚・手掛かり3枚)</option>
+                                <option value="4" selected>標準 (凶器4枚・手掛かり4枚)</option>
+                                <option value="5">難しい (凶器5枚・手掛かり5枚)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-2">現場検証タイルの初期枚数</label>
+                            <select id="settingTileCount" onchange="updateSettings()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white font-bold text-sm focus:outline-none focus:border-rose-500">
+                                <option value="4" selected>標準 (4枚)</option>
+                                <option value="6">拡張 (6枚・ヒント多数)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-800">
+                            <div>
+                                <span class="text-sm font-bold text-white block">共犯者（Accomplice）</span>
+                                <span class="text-xs text-slate-400">正解を知る犯人の味方</span>
+                            </div>
+                            <input type="checkbox" id="settingAccomplice" onchange="updateSettings()" class="w-5 h-5 accent-rose-500">
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-800">
+                            <div>
+                                <span class="text-sm font-bold text-white block">目撃者（Witness）</span>
+                                <span class="text-xs text-slate-400">犯人陣営を知る捜査官</span>
+                            </div>
+                            <input type="checkbox" id="settingWitness" onchange="updateSettings()" class="w-5 h-5 accent-rose-500">
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-800">
+                            <div>
+                                <span class="text-sm font-bold text-emerald-400 block">アシスト機能</span>
+                                <span class="text-xs text-slate-400">告発時「1つだけ正解」かアナウンス</span>
+                            </div>
+                            <input type="checkbox" id="settingPartialHint" onchange="updateSettings()" checked class="w-5 h-5 accent-emerald-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Players List -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center text-sm font-bold text-slate-300">
+                        <span>捜査員リスト (<span id="playerCount">0</span>/12名)</span>
+                        <span class="text-slate-400">※4〜12人で対戦可能</span>
+                    </div>
+                    <div id="playerList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-60 overflow-y-auto pr-1">
+                        <!-- Dynamically Filled -->
+                    </div>
+                </div>
+
+                <!-- Start Action -->
+                <div class="pt-2">
+                    <button id="startGameBtn" onclick="startGame()" class="hidden w-full bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-black text-xl py-5 rounded-xl shadow-lg shadow-rose-600/30 transition transform active:scale-95">
+                        捜査を開始する！ 🔍
+                    </button>
+                    <p id="waitingForHostMsg" class="text-center text-slate-400 text-sm py-2 font-medium animate-pulse">
+                        ホストが捜査を開始するのを待っています...
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: MAIN GAME BATTLE PHASE -->
+        <div id="viewBattle" class="hidden space-y-5">
+            
+            <!-- Phase Banner & Secret Info -->
+            <div id="phaseBanner" class="glass-panel p-5 rounded-2xl shadow-xl flex flex-col md:flex-row items-center justify-between border border-slate-700 gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="roundBadge" class="text-xs bg-rose-500/20 text-rose-300 px-2.5 py-1 rounded border border-rose-500/30 font-bold">フリー討論中</span>
+                    </div>
+                    <h4 id="phaseTitle" class="text-xl md:text-2xl font-black text-white mt-1">全体推理・討論フェイズ</h4>
+                    <p id="phaseDesc" class="text-xs text-slate-400 mt-1">現場検証タイルを元に、全員で自由に議論してください。</p>
+                </div>
+
+                <!-- Role Secret Card -->
+                <div class="bg-slate-900 border border-slate-700 p-4 rounded-xl text-right min-w-[220px]">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase block">あなたの役職</span>
+                    <span id="myRoleDisplay" class="text-lg font-black text-amber-400">----</span>
+                    <div id="mySecretInfo" class="text-xs text-rose-400 font-bold mt-1 hidden"></div>
+                </div>
+            </div>
+
+            <!-- FORENSIC SCIENTIST CONTROL PANEL -->
+            <div id="forensicControlPanel" class="hidden glass-panel p-5 rounded-2xl border border-amber-500/40 bg-amber-950/10 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-secret"></i> 鑑識官専用パネル（証拠タイル操作）
+                    </span>
+                    <span id="forensicActionStatus" class="text-xs text-slate-300">タイルにヒントを設置してください</span>
+                </div>
+
+                <div id="tileSetupContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dynamically populated tiles -->
+                </div>
+
+                <div id="forensicReplaceSection" class="hidden border-t border-slate-800 pt-3 space-y-2">
+                    <p class="text-xs text-amber-300 font-bold">ヒントを変更したい現場タイル（紫）を選んで新しいタイルと差し替え:</p>
+                    <div id="tileReplaceButtons" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- TILES BOARD DISPLAY (PUBLIC) -->
+            <div class="glass-panel p-5 rounded-2xl space-y-3">
+                <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> 現場検証タイル（鑑識官のヒント）
+                </h3>
+                <div id="publicTilesContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- ACCUSE BUTTON BAR -->
+            <div id="accuseActionBar" class="hidden glass-panel p-4 rounded-2xl border border-rose-500/40 bg-rose-950/20 flex justify-between items-center">
+                <div>
+                    <span class="text-sm font-bold text-white block">告発の実行（ゲーム中1回のみ）</span>
+                    <span class="text-xs text-slate-400">対象のプレイヤーを1人指名し、その凶器と手掛かりを告発します</span>
+                </div>
+                <button onclick="openAccuseModal()" class="bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-extrabold text-sm py-3 px-6 rounded-xl shadow-lg transition transform active:scale-95">
+                    告発する 🚨
+                </button>
+            </div>
+
+            <!-- PLAYERS & CARDS DISPLAY -->
+            <div class="space-y-3">
+                <div class="flex justify-between items-center text-xs font-bold text-slate-400 px-1">
+                    <span>捜査員全員のカード状況</span>
+                    <span>※凶器（赤）と手掛かり（青）の正しいペアを推理してください</span>
+                </div>
+
+                <div id="battlePlayersContainer" class="grid grid-cols-1 gap-4">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- ACTION LOG PANEL -->
+            <div class="bg-slate-900/80 rounded-2xl p-4 border border-slate-800 space-y-2 shadow-lg">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span class="text-xs font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-clock-rotate-left"></i> 捜査ログ
+                    </span>
+                </div>
+                <div id="actionLogList" class="space-y-1.5 max-h-32 overflow-y-auto text-xs md:text-sm text-slate-300 font-medium">
+                    <!-- Dynamic logs -->
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: WITNESS REVERSAL PHASE -->
+        <div id="viewWitnessReversal" class="hidden glass-panel rounded-2xl p-6 md:p-8 shadow-2xl space-y-6 text-center">
+            <div class="space-y-2">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-600 to-amber-500 text-white flex items-center justify-center text-3xl mx-auto shadow-lg">
+                    🎯
+                </div>
+                <h2 class="text-3xl font-black text-rose-400">逆転フェイズ：目撃者の指名</h2>
+                <p class="text-sm text-slate-300">捜査官が正解を告発しました！犯人陣営（犯人・共犯者）は「目撃者」を特定できれば逆転勝利となります！</p>
+            </div>
+
+            <div id="witnessSelectContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto">
+                <!-- Buttons for selecting Witness -->
+            </div>
+        </div>
+
+        <!-- VIEW 5: RESULT / GAMEOVER PHASE -->
+        <div id="viewGameOver" class="hidden glass-panel rounded-2xl p-6 md:p-8 shadow-2xl text-center space-y-6">
+            <div class="py-2 space-y-2">
+                <div id="winnerIcon" class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-rose-600 to-amber-500 text-white flex items-center justify-center text-4xl mx-auto shadow-lg">
+                    🏆
+                </div>
+                <h2 id="winnerTitle" class="text-3xl md:text-4xl font-black text-rose-400">---- 陣営の勝利！</h2>
+                <p id="winnerDesc" class="text-sm text-slate-300">----</p>
+            </div>
+
+            <!-- Case Summary -->
+            <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 text-left space-y-3">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider text-center border-b border-slate-800 pb-2">事件の真相</h4>
+                <div id="caseTruthDetails" class="space-y-2 text-sm">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Play Again Controls -->
+            <div id="gameOverHostControls" class="hidden space-y-2 pt-2">
+                <button onclick="returnToLobby()" class="w-full bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-extrabold text-xl py-5 rounded-xl shadow-lg transition transform active:scale-95">
+                    ロビーに戻ってもう一度遊ぶ 🔄
+                </button>
+            </div>
+            <p id="gameOverClientMsg" class="hidden text-sm text-slate-400 animate-pulse">
+                ホストがロビーに戻るのを待っています...
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Modal for Accusation -->
+    <div id="accuseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel max-w-md w-full rounded-2xl p-6 border border-rose-500/40 shadow-2xl text-center space-y-5">
+            <h3 class="text-2xl font-black text-rose-400">告発の実行</h3>
+            <p class="text-xs text-slate-300">疑わしい人物を選択し、その人物の「凶器」と「手掛かり」を選んでください。</p>
+
+            <div class="space-y-3 text-left text-sm">
+                <div>
+                    <label class="text-xs font-bold text-slate-400 block mb-1">告発対象の捜査員 (人物指名)</label>
+                    <select id="accuseTargetPlayerSelect" onchange="updateAccuseCardOptions()" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-rose-500 font-bold"></select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-400 block mb-1">告発する凶器 (赤)</label>
+                    <select id="accuseMeansSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-rose-500"></select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-400 block mb-1">告発する手掛かり (青)</label>
+                    <select id="accuseClueSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-rose-500"></select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="closeAccuseModal()" class="bg-slate-800 text-slate-400 font-bold py-3 rounded-xl text-sm">キャンセル</button>
+                <button onclick="submitAccusation()" class="bg-gradient-to-r from-rose-600 to-amber-600 text-white font-bold py-3 rounded-xl text-sm shadow-lg">告発する！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="p-4 text-center text-xs text-slate-500 border-t border-slate-900">
+        &copy; Deception: Murder in Hong Kong Online
+    </footer>
+
+    <!-- GAME ENGINE & PEERJS ONLINE SCRIPT -->
+    <script>
+        const PREFIX = "deception-hongkong-v5-";
+
+        const MEANS_CARDS = [
+            "ナイフ", "包丁", "ハサミ", "カッターナイフ", "斧", "のこぎり", "彫刻刀", "氷かきピック", "金づち", "バール", 
+            "野球バット", "ゴルフクラブ", "ボウリングの球", "鉄パイプ", "レンチ", "ドライバー", "チェーンソー", "刀", "手裏剣", "弓矢", 
+            "拳銃", "散弾銃", "ライフル", "手榴弾", "爆薬", "毒針", "スタンガン", "ムチ", "レイピア", "ブーメラン", 
+            "パチンコ", "ベルト", "ネクタイ", "靴ひも", "ロープ", "ワイヤー", "レジ袋", "枕", "タオル", "毛布", 
+            "アイロン", "ドライヤー", "電気コード", "ガラスの破片", "割れた瓶", "植木鉢", "文鎮", "ホッチキス", "画鋲", "クリップ", 
+            "ペーパーナイフ", "鏡", "鍵", "折りたたみ傘", "つり革", "チェーン", "南京錠", "毒薬", "農薬", "殺虫剤", 
+            "毒キノコ", "河豚の毒", "ヒ素", "シアン化合物", "水銀", "一酸化炭素", "睡眠薬", "覚醒剤", "漂白剤", "強酸", 
+            "強アルカリ", "液体窒素", "ガソリン", "灯油", "アルコール", "ガスボンベ", "毒蛇", "毒蜘蛛", "蜂の群れ", "狂犬", 
+            "感染症のウイルス", "火災", "感電", "重機", "自動車", "バイク"
+        ];
+
+        const CLUE_CARDS = [
+            "血痕", "指紋", "髪の毛", "唾液", "皮膚片", "足跡", "爪", "歯", "骨", "DNA", 
+            "汗", "涙", "フケ", "ペットの毛", "メガネ", "サングラス", "指輪", "ネックレス", "腕時計", "財布", 
+            "クレジットカード", "鍵", "帽子", "手袋", "靴", "靴下", "ボタン", "バックル", "口紅", "香水", 
+            "化粧品", "ハンカチ", "マスク", "スーツ", "ドレス", "スマートフォン", "パソコン", "USBメモリ", "SDカード", "ハードディスク", 
+            "写真", "手紙", "遺書", "メモ用紙", "日記", "名刺", "パスポート", "チケット", "レシート", "契約書", 
+            "新聞", "本", "身分証明書", "タバコの吸殻", "ライター", "マッチ", "空き缶", "ペットボトル", "ワイングラス", "コーヒーカップ", 
+            "食べ残し", "お菓子", "薬のシート", "包帯", "注射器", "傘", "コイン", "人形", "ぬいぐるみ", "花束", 
+            "絵画", "カバン", "リュックサック"
+        ];
+
+        const CAUSE_OF_DEATH_TILE = {
+            id: "cause_of_death",
+            name: "死因 (Cause of Death)",
+            type: "cause",
+            options: ["窒息", "失血", "重傷", "中毒", "感電", "焼死"]
+        };
+
+        const LOCATION_TILES = [
+            { id: "loc_1", name: "現場 (屋内)", options: ["居間", "寝室", "書斎", "キッチン", "浴室", "地下室"] },
+            { id: "loc_2", name: "現場 (屋外)", options: ["公園", "路地", "森", "川辺", "駐車場", "屋上"] },
+            { id: "loc_3", name: "現場 (施設)", options: ["レストラン", "ホテル", "病院", "学校", "オフィス", "バー"] },
+            { id: "loc_4", name: "現場 (交通)", options: ["電車", "バス", "船", "飛行機", "駅", "建設現場"] }
+        ];
+
+        const GENERAL_TILES = [
+            { id: "gen_1", name: "犠牲者の身元", options: ["男性", "女性", "子供", "高齢者", "富裕層", "困窮者"] },
+            { id: "gen_2", name: "犠牲者の職業", options: ["会社員", "公務員", "学生", "自営業", "専門職", "無職"] },
+            { id: "gen_3", name: "犠牲者の服装", options: ["フォーマル", "カジュアル", "作業着", "スポーツウェア", "パジャマ", "乱れている"] },
+            { id: "gen_4", name: "犠牲者の体格", options: ["大型", "小型", "痩せ型", "肥満", "筋肉質", "平均的"] },
+            { id: "gen_5", name: "死亡推定時刻", options: ["早朝", "午前", "昼", "夕方", "夜", "深夜"] },
+            { id: "gen_6", name: "現場の状況", options: ["整理整頓", "荒らされている", "血の海", "暗闇", "水浸し", "異臭"] },
+            { id: "gen_7", name: "天候", options: ["晴れ", "雨", "大雨", "雪", "風が強い", "霧"] },
+            { id: "gen_8", name: "第一発見者", options: ["通りすがり", "家族", "友人", "警察", "同僚", "見知らぬ人"] },
+            { id: "gen_9", name: "遺体の状態", options: ["完全", "一部損傷", "腐敗", "凍結", "乾燥", "白骨化"] },
+            { id: "gen_10", name: "犯行の動機", options: ["金銭", "愛憎", "復讐", "口封じ", "突発的", "快楽"] },
+            { id: "gen_11", name: "遺留品の特徴", options: ["音", "匂い", "視覚的変化", "温度", "感触", "痕跡"] },
+            { id: "gen_12", name: "現場の音", options: ["静寂", "悲鳴", "物音", "音楽", "機械音", "足音"] },
+            { id: "gen_13", name: "現場の匂い", options: ["無臭", "薬品臭", "焦げ臭", "血の臭い", "香水", "腐敗臭"] },
+            { id: "gen_14", name: "殺害の経過時間", options: ["一瞬", "数分", "数時間", "数日", "計画的", "突発的"] },
+            { id: "gen_15", name: "犠牲者の表情", options: ["恐怖", "驚き", "穏やか", "苦悶", "怒り", "無表情"] },
+            { id: "gen_16", name: "現場の明かり", options: ["明るい", "薄暗い", "暗黒", "点滅", "自然光", "人工光"] },
+            { id: "gen_17", name: "死因の詳細", options: ["明確", "曖昧", "複数あり", "偽装あり", "不可解", "痕跡なし"] },
+            { id: "gen_18", name: "犠牲者の行動", options: ["睡眠中", "食事中", "仕事中", "移動中", "争い中", "入浴中"] },
+            { id: "gen_19", name: "現場のアクセス", options: ["密室", "開放的", "制限あり", "高所", "地下", "遠隔地"] },
+            { id: "gen_20", name: "犯人の痕跡", options: ["大胆", "慎重", "不慣れ", "プロ", "パニック", "残忍"] },
+            { id: "gen_21", name: "関係性", options: ["知人", "赤の他人", "家族", "恋人", "パートナー", "宿敵"] }
+        ];
+
+        let peer = null, myId = "", myName = "", roomCode = "";
+        let isHost = false;
+        let connections = {}; 
+        let hostConn = null; 
+
+        let roomData = {
+            status: 'LOBBY',
+            settings: {
+                forensicSelect: 'RANDOM',
+                useAccomplice: false,
+                useWitness: false,
+                cardCount: 4,
+                tileCount: 4,
+                usePartialHint: true
+            },
+            players: {},
+            turnOrder: [],
+            forensicScientistId: "",
+            murdererId: "",
+            accompliceId: "",
+            witnessId: "",
+            solution: {
+                means: "",
+                clue: ""
+            },
+            tiles: {
+                cause: null,
+                location: null,
+                generals: []
+            },
+            generalDeck: [],
+            logs: []
+        };
+
+        function showView(viewId) {
+            ['viewLobby', 'viewRoomLobby', 'viewBattle', 'viewWitnessReversal', 'viewGameOver'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+
+            const headerInfo = document.getElementById('headerInfo');
+            if (viewId !== 'viewLobby') headerInfo.classList.remove('hidden');
+            else headerInfo.classList.add('hidden');
+        }
+
+        function getPlayerName() {
+            const val = document.getElementById('playerNameInput').value.trim();
+            return val || '捜査員' + Math.floor(Math.random() * 900 + 100);
+        }
+
+        function addLog(message) {
+            if (!roomData.logs) roomData.logs = [];
+            roomData.logs.unshift(message);
+            if (roomData.logs.length > 30) roomData.logs.pop();
+        }
+
+        function createRoom() {
+            myName = getPlayerName();
+            roomCode = document.getElementById('joinRoomCodeInput').value.trim().toLowerCase();
+            if (!roomCode) {
+                alert("合言葉（部屋のパスワード）を入力してください");
+                return;
+            }
+
+            isHost = true;
+            const peerId = `${PREFIX}${roomCode}-host`;
+            peer = new Peer(peerId);
+
+            peer.on('open', (id) => {
+                myId = id;
+                roomData.hostId = myId;
+                roomData.players = {
+                    [myId]: {
+                        id: myId,
+                        name: myName,
+                        isHost: true,
+                        role: '',
+                        meansCards: [],
+                        clueCards: [],
+                        hasBadge: true
+                    }
+                };
+                roomData.turnOrder = [myId];
+                
+                setupLobbyUI();
+                renderRoomState();
+            });
+
+            peer.on('error', (err) => {
+                if (err.type === 'unavailable-id') {
+                    alert("その合言葉はすでに使用中です。別の合言葉にしてください。");
+                } else {
+                    alert("接続エラーが発生しました: " + err.type);
+                }
+            });
+
+            peer.on('connection', (conn) => {
+                conn.on('open', () => {
+                    conn.on('data', (data) => handleHostData(conn, data));
+                });
+                conn.on('close', () => {
+                    delete connections[conn.peer];
+                    delete roomData.players[conn.peer];
+                    roomData.turnOrder = roomData.turnOrder.filter(id => id !== conn.peer);
+                    broadcastState();
+                });
+            });
+        }
+
+        function joinRoom() {
+            myName = getPlayerName();
+            roomCode = document.getElementById('joinRoomCodeInput').value.trim().toLowerCase();
+            if (!roomCode) {
+                alert("合言葉（部屋のパスワード）を入力してください");
+                return;
+            }
+
+            isHost = false;
+            const hostPeerId = `${PREFIX}${roomCode}-host`;
+            peer = new Peer();
+
+            peer.on('open', (id) => {
+                myId = id;
+                hostConn = peer.connect(hostPeerId);
+
+                hostConn.on('open', () => {
+                    hostConn.send({ type: 'JOIN', id: myId, name: myName });
+                    setupLobbyUI();
+                });
+
+                hostConn.on('data', (data) => handleClientData(data));
+            });
+
+            peer.on('error', () => {
+                alert("部屋が見つかりませんでした。合言葉が正しいか確認してください。");
+            });
+        }
+
+        function setupLobbyUI() {
+            document.getElementById('displayRoomCode').innerText = roomCode;
+            document.getElementById('lobbyRoomCode').innerText = roomCode;
+            showView('viewRoomLobby');
+        }
+
+        function broadcastState() {
+            if (!isHost) return;
+            Object.values(connections).forEach(c => c.send({ type: 'SYNC_STATE', roomData }));
+            renderRoomState();
+        }
+
+        function handleHostData(conn, data) {
+            if (data.type === 'JOIN') {
+                if (roomData.status !== 'LOBBY') {
+                    conn.send({ type: 'ERROR', message: '捜査はすでに開始されています' });
+                    return;
+                }
+                connections[conn.peer] = conn;
+
+                roomData.players[data.id] = {
+                    id: data.id,
+                    name: data.name,
+                    isHost: false,
+                    role: '',
+                    meansCards: [],
+                    clueCards: [],
+                    hasBadge: true
+                };
+                if (!roomData.turnOrder.includes(data.id)) {
+                    roomData.turnOrder.push(data.id);
+                }
+                broadcastState();
+            } else if (data.type === 'UPDATE_SETTINGS') {
+                if (conn.peer === roomData.hostId) {
+                    roomData.settings = data.settings;
+                    broadcastState();
+                }
+            } else if (data.type === 'SELECT_SOLUTION') {
+                processSelectSolution(data.means, data.clue);
+            } else if (data.type === 'SET_MARKER') {
+                processSetMarker(data.tileId, data.optionIndex);
+            } else if (data.type === 'REPLACE_TILE') {
+                processReplaceTile(data.oldTileId);
+            } else if (data.type === 'SUBMIT_ACCUSATION') {
+                processAccusation(data.accuser, data.means, data.clue);
+            } else if (data.type === 'SUBMIT_WITNESS_CHOICE') {
+                processWitnessChoice(data.chosenPlayerId);
+            } else if (data.type === 'RETURN_TO_LOBBY') {
+                if (conn.peer === roomData.hostId) {
+                    resetGameToLobby();
+                }
+            }
+        }
+
+        function handleClientData(data) {
+            if (data.type === 'SYNC_STATE') {
+                roomData = data.roomData;
+                renderRoomState();
+            } else if (data.type === 'ERROR') {
+                alert(data.message);
+            }
+        }
+
+        function updateSettings() {
+            if (!isHost) return;
+            roomData.settings = {
+                forensicSelect: document.getElementById('settingForensicSelect').value,
+                useAccomplice: document.getElementById('settingAccomplice').checked,
+                useWitness: document.getElementById('settingWitness').checked,
+                cardCount: parseInt(document.getElementById('settingCardCount').value),
+                tileCount: parseInt(document.getElementById('settingTileCount').value),
+                usePartialHint: document.getElementById('settingPartialHint').checked
+            };
+            broadcastState();
+        }
+
+        function startGame() {
+            if (!isHost) return;
+            const playerIds = Object.keys(roomData.players);
+            if (playerIds.length < 4) {
+                alert("ゲームを開始するには最低4人のプレイヤーが必要です。");
+                return;
+            }
+
+            let forensicId = "";
+            if (roomData.settings.forensicSelect === 'HOST') {
+                forensicId = roomData.hostId;
+            } else {
+                const randomIdx = Math.floor(Math.random() * playerIds.length);
+                forensicId = playerIds[randomIdx];
+            }
+            roomData.forensicScientistId = forensicId;
+
+            const nonForensicIds = playerIds.filter(id => id !== forensicId).sort(() => Math.random() - 0.5);
+            
+            roomData.murdererId = nonForensicIds[0];
+            
+            let currentIdx = 1;
+            if (roomData.settings.useAccomplice && nonForensicIds.length > currentIdx) {
+                roomData.accompliceId = nonForensicIds[currentIdx++];
+            } else {
+                roomData.accompliceId = "";
+            }
+
+            if (roomData.settings.useWitness && nonForensicIds.length > currentIdx) {
+                roomData.witnessId = nonForensicIds[currentIdx++];
+            } else {
+                roomData.witnessId = "";
+            }
+
+            Object.keys(roomData.players).forEach(id => {
+                let role = '捜査官';
+                if (id === roomData.forensicScientistId) role = '鑑識官';
+                else if (id === roomData.murdererId) role = '殺人犯';
+                else if (id === roomData.accompliceId) role = '共犯者';
+                else if (id === roomData.witnessId) role = '目撃者';
+
+                roomData.players[id].role = role;
+                roomData.players[id].hasBadge = (id !== roomData.forensicScientistId);
+            });
+
+            const count = roomData.settings.cardCount;
+            const shuffledMeans = [...MEANS_CARDS].sort(() => Math.random() - 0.5);
+            const shuffledClues = [...CLUE_CARDS].sort(() => Math.random() - 0.5);
+
+            Object.values(roomData.players).forEach(p => {
+                if (p.id === roomData.forensicScientistId) {
+                    p.meansCards = [];
+                    p.clueCards = [];
+                } else {
+                    p.meansCards = shuffledMeans.splice(0, count);
+                    p.clueCards = shuffledClues.splice(0, count);
+                }
+            });
+
+            const locTile = LOCATION_TILES[Math.floor(Math.random() * LOCATION_TILES.length)];
+            const generalShuffled = [...GENERAL_TILES].sort(() => Math.random() - 0.5);
+            const generalCount = roomData.settings.tileCount;
+            
+            roomData.tiles = {
+                cause: { ...CAUSE_OF_DEATH_TILE, selectedIndex: null },
+                location: { ...locTile, selectedIndex: null },
+                generals: generalShuffled.splice(0, generalCount).map(t => ({ ...t, selectedIndex: null }))
+            };
+            roomData.generalDeck = generalShuffled;
+
+            roomData.status = 'NIGHT_PHASE';
+            roomData.solution = { means: "", clue: "" };
+            roomData.logs = [];
+
+            addLog("事件発生。夜のフェイズが開始されました。殺人犯は自分の手札から凶器と手掛かりを選択してください。");
+            broadcastState();
+        }
+
+        function processSelectSolution(means, clue) {
+            roomData.solution = { means, clue };
+            roomData.status = 'FORENSIC_SETUP';
+            addLog("殺人犯が凶器と手掛かりを決定しました。鑑識官は現場検証タイルにマーカーを設置してください。");
+            broadcastState();
+        }
+
+        function processSetMarker(tileId, optionIndex) {
+            if (roomData.tiles.cause.id === tileId) roomData.tiles.cause.selectedIndex = optionIndex;
+            if (roomData.tiles.location.id === tileId) roomData.tiles.location.selectedIndex = optionIndex;
+            roomData.tiles.generals.forEach(t => {
+                if (t.id === tileId) t.selectedIndex = optionIndex;
+            });
+
+            const allMarked = (roomData.tiles.cause.selectedIndex !== null) &&
+                              (roomData.tiles.location.selectedIndex !== null) &&
+                              roomData.tiles.generals.every(g => g.selectedIndex !== null);
+
+            if (allMarked && roomData.status === 'FORENSIC_SETUP') {
+                roomData.status = 'DISCUSSION_PHASE';
+                addLog("全タイルのヒントが設置されました！フリー討論を開始してください。");
+            }
+            broadcastState();
+        }
+
+        function processReplaceTile(oldTileId) {
+            if (roomData.generalDeck.length === 0) return;
+
+            const newTile = roomData.generalDeck.pop();
+            const idx = roomData.tiles.generals.findIndex(t => t.id === oldTileId);
+            if (idx !== -1) {
+                roomData.tiles.generals[idx] = { ...newTile, selectedIndex: null };
+                addLog(`鑑識官が新たな現場ヒント「${newTile.name}」を追加しました。`);
+            }
+
+            broadcastState();
+        }
+
+        function processAccusation(accuser, means, clue) {
+            const accUserObj = roomData.players[accuser];
+            if (!accUserObj || !accUserObj.hasBadge) return;
+
+            accUserObj.hasBadge = false;
+
+            const isMeansCorrect = (means === roomData.solution.means);
+            const isClueCorrect = (clue === roomData.solution.clue);
+            const isFullCorrect = isMeansCorrect && isClueCorrect;
+
+            if (isFullCorrect) {
+                addLog(`🎯 ${accUserObj.name} が正解の告発を行いました！（凶器: 【${means}】 / 手掛かり: 【${clue}】）`);
+                
+                if (roomData.witnessId) {
+                    roomData.status = 'WITNESS_REVERSAL';
+                    addLog("逆転フェイズ！犯人陣営（犯人・共犯者）は「目撃者」と思われる人物を指名してください。");
+                } else {
+                    finishGame('捜査官', '正しい凶器と手掛かりのペアを完璧に特定しました！');
+                }
+            } else {
+                let hintMsg = "";
+                if (roomData.settings.usePartialHint) {
+                    if (isMeansCorrect || isClueCorrect) {
+                        hintMsg = " 【アシスト情報: 1つだけ正解しています！】";
+                    } else {
+                        hintMsg = " 【アシスト情報: 両方とも不正解です】";
+                    }
+                }
+                addLog(`❌ ${accUserObj.name} の告発（凶器: 【${means}】 / 手掛かり: 【${clue}】）は失敗に終わりました。${hintMsg}`);
+
+                const remainingBadges = Object.values(roomData.players).some(p => p.hasBadge);
+                if (!remainingBadges) {
+                    finishGame('犯人', '捜査官全員の告発権が尽きました。犯人は逃走に成功しました！');
+                }
+            }
+
+            broadcastState();
+        }
+
+        function processWitnessChoice(chosenPlayerId) {
+            if (chosenPlayerId === roomData.witnessId) {
+                finishGame('犯人', '犯人陣営が目撃者の正体を見破り、逆転勝利を収めました！');
+            } else {
+                finishGame('捜査官', '犯人陣営は目撃者の指名に失敗しました！捜査官陣営の完全勝利です！');
+            }
+            broadcastState();
+        }
+
+        function finishGame(winner, desc) {
+            roomData.status = 'GAMEOVER';
+            roomData.winner = winner;
+            roomData.winnerDesc = desc;
+            broadcastState();
+        }
+
+        function resetGameToLobby() {
+            if (!isHost) return;
+            roomData.status = 'LOBBY';
+            roomData.logs = [];
+            broadcastState();
+        }
+
+        // --- RENDER FUNCTIONS ---
+
+        function renderRoomState() {
+            if (!roomData) return;
+
+            const isHostUser = roomData.hostId === myId;
+            const me = roomData.players[myId];
+
+            if (roomData.status === 'LOBBY') {
+                showView('viewRoomLobby');
+
+                const startBtn = document.getElementById('startGameBtn');
+                const waitingMsg = document.getElementById('waitingForHostMsg');
+
+                if (isHostUser) {
+                    startBtn.classList.remove('hidden');
+                    waitingMsg.classList.add('hidden');
+                } else {
+                    startBtn.classList.add('hidden');
+                    waitingMsg.classList.remove('hidden');
+                }
+
+                const disableForm = !isHostUser;
+                document.getElementById('settingForensicSelect').disabled = disableForm;
+                document.getElementById('settingCardCount').disabled = disableForm;
+                document.getElementById('settingTileCount').disabled = disableForm;
+                document.getElementById('settingAccomplice').disabled = disableForm;
+                document.getElementById('settingWitness').disabled = disableForm;
+                document.getElementById('settingPartialHint').disabled = disableForm;
+
+                document.getElementById('settingForensicSelect').value = roomData.settings.forensicSelect;
+                document.getElementById('settingAccomplice').checked = roomData.settings.useAccomplice;
+                document.getElementById('settingWitness').checked = roomData.settings.useWitness;
+                document.getElementById('settingCardCount').value = roomData.settings.cardCount;
+                document.getElementById('settingTileCount').value = roomData.settings.tileCount;
+                document.getElementById('settingPartialHint').checked = roomData.settings.usePartialHint;
+
+                const playerList = document.getElementById('playerList');
+                playerList.innerHTML = '';
+                const playersArray = Object.values(roomData.players);
+                document.getElementById('playerCount').innerText = playersArray.length;
+
+                playersArray.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = "flex items-center justify-between bg-slate-900 border border-slate-800 p-4 rounded-xl";
+                    div.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full font-bold flex items-center justify-center text-base bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                                ${escapeHtml(p.name.charAt(0))}
+                            </div>
+                            <span class="font-bold text-base text-slate-200">${escapeHtml(p.name)}</span>
+                        </div>
+                        ${p.isHost ? '<span class="text-xs font-bold bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full border border-amber-500/30">ホスト</span>' : ''}
+                    `;
+                    playerList.appendChild(div);
+                });
+
+            } else if (roomData.status === 'NIGHT_PHASE' || roomData.status === 'FORENSIC_SETUP' || roomData.status === 'DISCUSSION_PHASE') {
+                showView('viewBattle');
+
+                const phaseTitle = document.getElementById('phaseTitle');
+                const phaseDesc = document.getElementById('phaseDesc');
+
+                if (roomData.status === 'NIGHT_PHASE') {
+                    phaseTitle.innerText = '事件発生（密室での選択）';
+                    phaseDesc.innerText = '殺人犯は自分のカードから凶器と手掛かりを選択してください。';
+                } else if (roomData.status === 'FORENSIC_SETUP') {
+                    phaseTitle.innerText = '現場検証フェイズ';
+                    phaseDesc.innerText = '鑑識官がタイルにヒントを設置しています...';
+                } else {
+                    phaseTitle.innerText = '全体捜査・討論フェイズ';
+                    phaseDesc.innerText = 'ヒントタイルと手札を照らし合わせ、正解の凶器と手掛かりを推理してください。';
+                }
+
+                const roleDisp = document.getElementById('myRoleDisplay');
+                const secretInfo = document.getElementById('mySecretInfo');
+                roleDisp.innerText = me ? me.role : '----';
+
+                if (me && me.role === '鑑識官') {
+                    secretInfo.innerText = roomData.solution.means ? `正解: 【凶器:${roomData.solution.means}】/【手掛かり:${roomData.solution.clue}】` : '正解選択を待っています';
+                    secretInfo.classList.remove('hidden');
+                } else if (me && me.role === '殺人犯') {
+                    secretInfo.innerText = roomData.solution.means ? `あなたが選んだ正解: 【${roomData.solution.means}】 / 【${roomData.solution.clue}】` : '凶器と手掛かりを選んでください';
+                    secretInfo.classList.remove('hidden');
+                } else if (me && me.role === '共犯者') {
+                    secretInfo.innerText = `正解: 【${roomData.solution.means}】/【${roomData.solution.clue}】 (犯人を防衛してください)`;
+                    secretInfo.classList.remove('hidden');
+                } else if (me && me.role === '目撃者') {
+                    const accompl = roomData.accompliceId ? ` & ${roomData.players[roomData.accompliceId]?.name}` : '';
+                    secretInfo.innerText = `犯人陣営: ${roomData.players[roomData.murdererId]?.name}${accompl}`;
+                    secretInfo.classList.remove('hidden');
+                } else {
+                    secretInfo.classList.add('hidden');
+                }
+
+                const forensicPanel = document.getElementById('forensicControlPanel');
+                if (me && me.role === '鑑識官' && (roomData.status === 'FORENSIC_SETUP' || roomData.status === 'DISCUSSION_PHASE')) {
+                    forensicPanel.classList.remove('hidden');
+                    renderForensicPanel();
+                } else {
+                    forensicPanel.classList.add('hidden');
+                }
+
+                const accuseBar = document.getElementById('accuseActionBar');
+                if (roomData.status === 'DISCUSSION_PHASE' && me && me.hasBadge && me.role !== '鑑識官') {
+                    accuseBar.classList.remove('hidden');
+                } else {
+                    accuseBar.classList.add('hidden');
+                }
+
+                renderPublicTiles();
+                renderBattlePlayers();
+                renderActionLogs();
+
+            } else if (roomData.status === 'WITNESS_REVERSAL') {
+                showView('viewWitnessReversal');
+                renderWitnessChoice();
+
+            } else if (roomData.status === 'GAMEOVER') {
+                showView('viewGameOver');
+
+                document.getElementById('winnerTitle').innerText = `${roomData.winner}陣営の勝利！`;
+                document.getElementById('winnerDesc').innerText = roomData.winnerDesc;
+
+                const details = document.getElementById('caseTruthDetails');
+                details.innerHTML = `
+                    <p><span class="text-slate-400">真犯人:</span> <strong class="text-white">${escapeHtml(roomData.players[roomData.murdererId]?.name)}</strong></p>
+                    <p><span class="text-slate-400">正解の凶器:</span> <strong class="text-rose-400">${escapeHtml(roomData.solution.means)}</strong></p>
+                    <p><span class="text-slate-400">正解の手掛かり:</span> <strong class="text-sky-400">${escapeHtml(roomData.solution.clue)}</strong></p>
+                `;
+
+                const hostCtrl = document.getElementById('gameOverHostControls');
+                const clientMsg = document.getElementById('gameOverClientMsg');
+
+                if (isHostUser) {
+                    hostCtrl.classList.remove('hidden');
+                    clientMsg.classList.add('hidden');
+                } else {
+                    hostCtrl.classList.add('hidden');
+                    clientMsg.classList.remove('hidden');
+                }
+            }
+        }
+
+        function renderForensicPanel() {
+            const container = document.getElementById('tileSetupContainer');
+            container.innerHTML = '';
+
+            const allTiles = [
+                roomData.tiles.cause,
+                roomData.tiles.location,
+                ...roomData.tiles.generals
+            ];
+
+            allTiles.forEach(tile => {
+                if (!tile) return;
+                const div = document.createElement('div');
+                div.className = "bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-2";
+                
+                let btnsHtml = '';
+                tile.options.forEach((opt, idx) => {
+                    const isSelected = tile.selectedIndex === idx;
+                    btnsHtml += `
+                        <button onclick="setTileMarker('${tile.id}', ${idx})" class="${
+                            isSelected ? 'bg-amber-500 text-black font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                        } text-xs py-1.5 px-2 rounded-lg transition">
+                            ${escapeHtml(opt)}
+                        </button>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="text-xs font-bold text-amber-400">${escapeHtml(tile.name)}</div>
+                    <div class="grid grid-cols-3 gap-1.5">${btnsHtml}</div>
+                `;
+                container.appendChild(div);
+            });
+
+            const replaceSec = document.getElementById('forensicReplaceSection');
+            if (roomData.status === 'DISCUSSION_PHASE' && roomData.generalDeck.length > 0) {
+                replaceSec.classList.remove('hidden');
+
+                const btnContainer = document.getElementById('tileReplaceButtons');
+                btnContainer.innerHTML = '';
+
+                roomData.tiles.generals.forEach(t => {
+                    const btn = document.createElement('button');
+                    btn.className = 'bg-rose-900/50 hover:bg-rose-800 text-rose-200 border border-rose-500/30 text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer';
+                    btn.innerText = `「${t.name}」を新しいタイルと差し替える`;
+                    btn.onclick = () => replaceTile(t.id);
+                    btnContainer.appendChild(btn);
+                });
+            } else {
+                replaceSec.classList.add('hidden');
+            }
+        }
+
+        function renderPublicTiles() {
+            const container = document.getElementById('publicTilesContainer');
+            container.innerHTML = '';
+
+            const allTiles = [
+                roomData.tiles.cause,
+                roomData.tiles.location,
+                ...roomData.tiles.generals
+            ];
+
+            allTiles.forEach(tile => {
+                if (!tile) return;
+                const isCauseOrLoc = tile.type === 'cause' || tile.id.startsWith('loc');
+                const div = document.createElement('div');
+                div.className = `p-3.5 rounded-xl border ${
+                    isCauseOrLoc ? 'bg-emerald-950/20 border-emerald-500/40' : 'bg-purple-950/20 border-purple-500/40'
+                } space-y-2`;
+
+                let optionsHtml = '';
+                tile.options.forEach((opt, idx) => {
+                    const isSelected = tile.selectedIndex === idx;
+                    optionsHtml += `
+                        <div class="flex items-center space-x-1.5 text-xs ${isSelected ? 'font-black text-amber-300' : 'text-slate-400'}">
+                            <span>${isSelected ? '🎯' : '・'}</span>
+                            <span>${escapeHtml(opt)}</span>
+                        </div>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="text-xs font-extrabold ${isCauseOrLoc ? 'text-emerald-400' : 'text-purple-400'} border-b border-slate-800 pb-1 flex justify-between">
+                        <span>${escapeHtml(tile.name)}</span>
+                        <span class="text-[10px] text-slate-500">${isCauseOrLoc ? '基本' : '一般'}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1">${optionsHtml}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderBattlePlayers() {
+            const container = document.getElementById('battlePlayersContainer');
+            container.innerHTML = '';
+
+            const me = roomData.players[myId];
+            const isMurderer = me && me.role === '殺人犯';
+
+            Object.values(roomData.players).forEach(p => {
+                const card = document.createElement('div');
+                const isMe = p.id === myId;
+                const isForensic = p.id === roomData.forensicScientistId;
+
+                card.className = "glass-panel p-4 rounded-2xl border border-slate-800 space-y-3";
+
+                let meansHtml = '';
+                p.meansCards.forEach(m => {
+                    const isSelected = (tempMeans === m) || (roomData.solution.means === m && isMurderer && isMe);
+                    const isClickable = (roomData.status === 'NIGHT_PHASE' && isMurderer && isMe);
+
+                    meansHtml += `
+                        <button onclick="${isClickable ? `selectMurderMeans('${m}')` : ''}" class="${
+                            isSelected ? 'bg-rose-600 text-white font-black ring-2 ring-rose-400 shadow-lg shadow-rose-600/50' : 'bg-rose-950/40 text-rose-200 border border-rose-800/60 hover:bg-rose-900/50'
+                        } text-xs font-bold py-2 px-3 rounded-lg transition">
+                            🗡️ ${escapeHtml(m)}
+                        </button>
+                    `;
+                });
+
+                let clueHtml = '';
+                p.clueCards.forEach(c => {
+                    const isSelected = (tempClue === c) || (roomData.solution.clue === c && isMurderer && isMe);
+                    const isClickable = (roomData.status === 'NIGHT_PHASE' && isMurderer && isMe);
+
+                    clueHtml += `
+                        <button onclick="${isClickable ? `selectMurderClue('${c}')` : ''}" class="${
+                            isSelected ? 'bg-sky-600 text-white font-black ring-2 ring-sky-400 shadow-lg shadow-sky-600/50' : 'bg-sky-950/40 text-sky-200 border border-sky-800/60 hover:bg-sky-900/50'
+                        } text-xs font-bold py-2 px-3 rounded-lg transition">
+                            🔍 ${escapeHtml(c)}
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-extrabold text-base text-slate-100">${escapeHtml(p.name)}</span>
+                            ${isMe ? '<span class="text-xs text-rose-400 font-bold">(自分)</span>' : ''}
+                            ${isForensic ? '<span class="text-xs bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded font-bold">鑑識官</span>' : ''}
+                        </div>
+                        <div>
+                            ${!isForensic ? `
+                                <span class="text-xs ${p.hasBadge ? 'text-amber-400 border border-amber-500/30 bg-amber-500/10' : 'text-slate-600 bg-slate-900'} px-2 py-1 rounded-full font-bold">
+                                    ${p.hasBadge ? '🔰 告発権あり' : '❌ 告発終了'}
+                                </span>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    ${!isForensic ? `
+                        <div class="space-y-2">
+                            <div>
+                                <span class="text-[10px] text-rose-400 font-bold block mb-1">凶器 (Means)</span>
+                                <div class="flex flex-wrap gap-1.5">${meansHtml}</div>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-sky-400 font-bold block mb-1">手掛かり (Clues)</span>
+                                <div class="flex flex-wrap gap-1.5">${clueHtml}</div>
+                            </div>
+                        </div>
+                    ` : '<div class="text-xs text-slate-500">（鑑識官はカードを持ちません）</div>'}
+                `;
+                container.appendChild(card);
+            });
+
+            if (roomData.status === 'NIGHT_PHASE' && isMurderer && tempMeans && tempClue) {
+                const btnDiv = document.createElement('div');
+                btnDiv.className = "pt-2";
+                btnDiv.innerHTML = `
+                    <button onclick="confirmMurderSelection()" class="w-full bg-gradient-to-r from-rose-600 to-amber-600 text-white font-black text-lg py-4 rounded-xl shadow-lg">
+                        凶器「${tempMeans}」と 手掛かり「${tempClue}」で事件を確定する！
+                    </button>
+                `;
+                container.appendChild(btnDiv);
+            }
+        }
+
+        function renderActionLogs() {
+            const logList = document.getElementById('actionLogList');
+            if (!roomData.logs || roomData.logs.length === 0) {
+                logList.innerHTML = '<div class="text-slate-500 text-center py-1">ログはまだありません</div>';
+                return;
+            }
+
+            logList.innerHTML = '';
+            roomData.logs.slice(0, 6).forEach((logText, idx) => {
+                const div = document.createElement('div');
+                div.className = `flex items-center gap-2 ${idx === 0 ? 'text-rose-300 font-bold' : 'text-slate-400'}`;
+                div.innerHTML = `
+                    <span class="text-[10px] text-slate-600 font-mono">●</span>
+                    <span>${escapeHtml(logText)}</span>
+                `;
+                logList.appendChild(div);
+            });
+        }
+
+        function renderWitnessChoice() {
+            const container = document.getElementById('witnessSelectContainer');
+            container.innerHTML = '';
+
+            const isMurdererOrAccomplice = (myId === roomData.murdererId || myId === roomData.accompliceId);
+
+            Object.values(roomData.players).forEach(p => {
+                if (p.id === roomData.forensicScientistId || p.id === roomData.murdererId || p.id === roomData.accompliceId) return;
+
+                const btn = document.createElement('button');
+                btn.className = `${
+                    isMurdererOrAccomplice ? 'bg-rose-600 hover:bg-rose-500 active:scale-95' : 'bg-slate-800 opacity-50 cursor-not-allowed'
+                } text-white font-bold py-3 px-4 rounded-xl text-sm transition`;
+                btn.innerText = p.name;
+                btn.disabled = !isMurdererOrAccomplice;
+                btn.onclick = () => submitWitnessChoice(p.id);
+
+                container.appendChild(btn);
+            });
+        }
+
+        let tempMeans = "", tempClue = "";
+        function selectMurderMeans(m) {
+            tempMeans = m;
+            renderBattlePlayers();
+        }
+
+        function selectMurderClue(c) {
+            tempClue = c;
+            renderBattlePlayers();
+        }
+
+        function confirmMurderSelection() {
+            if (!tempMeans || !tempClue) return;
+            if (isHost) {
+                processSelectSolution(tempMeans, tempClue);
+            } else {
+                hostConn.send({ type: 'SELECT_SOLUTION', means: tempMeans, clue: tempClue });
+            }
+        }
+
+        function setTileMarker(tileId, optionIndex) {
+            if (isHost) {
+                processSetMarker(tileId, optionIndex);
+            } else {
+                hostConn.send({ type: 'SET_MARKER', tileId, optionIndex });
+            }
+        }
+
+        function replaceTile(oldTileId) {
+            if (isHost) {
+                processReplaceTile(oldTileId);
+            } else {
+                hostConn.send({ type: 'REPLACE_TILE', oldTileId });
+            }
+        }
+
+        function openAccuseModal() {
+            const targetSelect = document.getElementById('accuseTargetPlayerSelect');
+            targetSelect.innerHTML = '';
+
+            Object.values(roomData.players).forEach(p => {
+                if (p.id !== roomData.forensicScientistId) {
+                    const opt = document.createElement('option');
+                    opt.value = p.id;
+                    opt.innerText = p.name;
+                    targetSelect.appendChild(opt);
+                }
+            });
+
+            updateAccuseCardOptions();
+            document.getElementById('accuseModal').classList.remove('hidden');
+        }
+
+        function updateAccuseCardOptions() {
+            const targetId = document.getElementById('accuseTargetPlayerSelect').value;
+            const targetPlayer = roomData.players[targetId];
+
+            const mSelect = document.getElementById('accuseMeansSelect');
+            const cSelect = document.getElementById('accuseClueSelect');
+
+            if (targetPlayer) {
+                mSelect.innerHTML = targetPlayer.meansCards.map(m => `<option value="${m}">${m}</option>`).join('');
+                cSelect.innerHTML = targetPlayer.clueCards.map(c => `<option value="${c}">${c}</option>`).join('');
+            } else {
+                mSelect.innerHTML = '';
+                cSelect.innerHTML = '';
+            }
+        }
+
+        function closeAccuseModal() {
+            document.getElementById('accuseModal').classList.add('hidden');
+        }
+
+        function submitAccusation() {
+            const m = document.getElementById('accuseMeansSelect').value;
+            const c = document.getElementById('accuseClueSelect').value;
+
+            closeAccuseModal();
+
+            if (isHost) {
+                processAccusation(myId, m, c);
+            } else {
+                hostConn.send({ type: 'SUBMIT_ACCUSATION', accuser: myId, means: m, clue: c });
+            }
+        }
+
+        function submitWitnessChoice(chosenPlayerId) {
+            if (isHost) {
+                processWitnessChoice(chosenPlayerId);
+            } else {
+                hostConn.send({ type: 'SUBMIT_WITNESS_CHOICE', chosenPlayerId });
+            }
+        }
+
+        function returnToLobby() {
+            if (!isHost) return;
+            resetGameToLobby();
+        }
+
+        window.copyRoomCode = () => {
+            if (!roomCode) return;
+            navigator.clipboard.writeText(roomCode);
+            alert(`合言葉 [ ${roomCode} ] をコピーしました！`);
+        };
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+    </script>
+</body>
+</html>
