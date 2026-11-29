@@ -79,7 +79,7 @@
     </div>
   </header>
 
-  <!-- メインコンテンツ領域（宣言的レンダリング対象） -->
+  <!-- メインコンテンツ領域 -->
   <main id="app" class="flex-1 max-w-7xl w-full mx-auto p-4 pb-16"></main>
 
   <!-- トースト通知 -->
@@ -118,24 +118,24 @@
             <li><span class="font-black text-purple-700">法医学者（捜査官陣営・1名）</span>：殺人犯・凶器・証拠のすべてを知っています。<strong>ゲーム中は一切の発言・ジェスチャーが禁止</strong>されており、場面タイルに「弾丸マーカー」を置くことだけでヒントを出します。</li>
             <li><span class="font-black text-rose-700">殺人犯（殺人犯陣営・1名）</span>：夜フェイズに自分の手元にある凶器1枚と証拠1枚を正解として選びます。昼の議論では捜査官のふりをして推理を撹乱します。</li>
             <li><span class="font-black text-blue-700">捜査官（捜査官陣営）</span>：ヒントをもとに議論し、捜査官バッジを使って「解決の宣言」を行います。</li>
-            <li><span class="font-black text-rose-600">共犯者（殺人犯陣営・任意）</span>：夜フェイズに殺人犯と正解カードを知ります。殺人犯をサポートします。</li>
+            <li><span class="font-black text-orange-700">共犯者（殺人犯陣営・任意）</span>：夜フェイズに殺人犯と正解カードを知ります。殺人犯をサポートします。</li>
             <li><span class="font-black text-emerald-700">目撃者（捜査官陣営・任意）</span>：夜フェイズに「殺人犯と共犯者が誰か（区別は不可）」を知りますが、正解カードは知りません。捜査官陣営が正解した後、殺人犯に「目撃者」だと当てられると逆転負けになります。</li>
           </ul>
         </section>
         <section class="bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
-          <h3 class="font-black text-lg text-slate-900 mb-1">3. ゲームの流れ（全3ラウンド）</h3>
+          <h3 class="font-black text-lg text-slate-900 mb-1">3. ゲームの流れとハウスルール</h3>
           <ol class="list-decimal pl-5 space-y-1 font-medium">
             <li><strong>夜フェイズ</strong>：殺人犯が自分のカードから凶器1枚・証拠1枚を選択し、共犯者・目撃者が情報を確認します。</li>
             <li><strong>第1ラウンド</strong>：法医学者が「死因（固定）」「現場」「状況4枚」の計6枚のタイルに弾丸マーカーを1個ずつ置き、ヒントを公開します。</li>
-            <li><strong>議論と解決の宣言</strong>：全員で推理を議論します。バッジを持つプレイヤーはいつでも1人を選び、その人の前の「凶器1枚＋証拠1枚」を指定して告発できます。</li>
-            <li><strong>第2・第3ラウンド</strong>：決着がつかない場合、法医学者は場の「状況タイル」1枚を新しいタイルと交換し、弾丸マーカー1個を新しいタイルに配置してヒントを追加・修正します。</li>
+            <li><strong>議論と解決の宣言</strong>：全員で推理を議論します（画面上部のタイマーは目安であり、0になっても強制終了しません）。バッジを持つプレイヤーはいつでも1人を選び、その人の前の「凶器1枚＋証拠1枚」を指定して告発できます。</li>
+            <li><strong>第2ラウンド以降</strong>：設定された最終ラウンドまで、法医学者は場の「状況タイル」1枚を新しいタイルと交換し、弾丸マーカー1個を新しいタイルに配置してヒントを追加・修正します。</li>
           </ol>
         </section>
         <section class="bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
           <h3 class="font-black text-lg text-slate-900 mb-1">4. 勝利条件</h3>
           <ul class="list-disc pl-5 space-y-1 font-medium">
             <li><strong>捜査官陣営の勝利</strong>：誰かが殺人犯の「凶器」と「証拠」の両方を同時に的中させること（※目撃者がいる場合、最後の目撃者当てを外させること）。</li>
-            <li><strong>殺人犯陣営の勝利</strong>：全員が捜査官バッジを失う、第3ラウンド終了までに正解が出ない、または正解後に殺人犯が「目撃者」を当てた場合。</li>
+            <li><strong>殺人犯陣営の勝利</strong>：全員が捜査官バッジを失う、最終ラウンド終了までに正解が出ない、または正解後に殺人犯が「目撃者」を当てた場合。</li>
           </ul>
         </section>
       </div>
@@ -147,10 +147,10 @@
 
   <script>
     // =========================================================================
-    // 1. 実物準拠マスタデータ（省略なし完全収録）
+    // 1. 実物準拠マスタデータ（凶器110種・証拠110種・場面タイル完全収録）
     // =========================================================================
 
-    // 凶器カード（70種類）
+    // 凶器カード（110種類）
     const WEAPON_CARDS = [
       "包丁", "ナイフ", "毒薬", "拳銃", "絞殺ロープ", "氷柱", "高圧電流", "金属バット", "斧", "ハサミ",
       "注射器", "枕", "プラスチック袋", "レンチ", "金槌", "毒キノコ", "薬物の過剰摂取", "爆発物", "硫酸", "ドライバー",
@@ -158,10 +158,14 @@
       "毒蛇", "サソリ", "有毒ガス", "一酸化炭素", "睡眠薬", "農薬", "青酸カリ", "フグ毒", "陶器の花瓶", "重いトロフィー",
       "ダンベル", "レンガ", "石像", "金属製の燭台", "フライパン", "熱い油", "熱湯", "ドライヤー", "スタンガン", "手榴弾",
       "火炎瓶", "自動車", "大型バイク", "自転車", "フォーク", "千枚通し", "彫刻刀", "ノコギリ", "シャベル", "ツルハシ",
-      "鉄パイプ", "鉄の鎖", "有刺鉄線", "ガラスの破片", "鏡の破片", "尖った鉛筆", "万年筆", "傘の先端", "木製の杖", "ピアノ線"
+      "鉄パイプ", "鉄の鎖", "有刺鉄線", "ガラスの破片", "鏡の破片", "尖った鉛筆", "万年筆", "傘の先端", "木製の杖", "ピアノ線",
+      "中華包丁", "サバイバルナイフ", "カッターナイフ", "メス", "注射針", "睡眠導入剤", "除草剤", "練炭", "プロパンガス", "灯油",
+      "ガソリン", "マッチ", "ライター", "ろうそく", "アイロン", "ミキサー", "包丁立て", "まな板", "重たい文鎮", "鉄アレイ",
+      "木刀", "竹刀", "ボーリングの球", "ビリヤードの球", "ダーツの矢", "弓矢", "催涙スプレー", "スタンバトン", "手錠", "ワイヤー",
+      "釣り糸", "登山ロープ", "ホース", "マフラー", "ストール", "針金ハンガー", "画鋲", "安全ピン", "ホチキス", "ハンダごて"
     ];
 
-    // 証拠カード（70種類）
+    // 証拠カード（110種類）
     const EVIDENCE_CARDS = [
       "血痕", "指紋", "日記", "合鍵", "領収書", "髪の毛", "革の手袋", "泥の足跡", "取れたボタン", "電車の切符",
       "名刺", "破られた写真", "脅迫状", "遺書", "空の財布", "止まった腕時計", "結婚指輪", "ネックレス", "割れた眼鏡", "携帯電話",
@@ -169,7 +173,11 @@
       "ワインボトル", "コーヒーカップ", "薬の空瓶", "処方箋", "血のついた包帯", "絆創膏", "白いハンカチ", "濡れたタオル", "片方の靴下", "スニーカー",
       "ハイヒール", "野球帽", "黒いマスク", "サングラス", "折り畳み傘", "ビジネスバッグ", "古い新聞紙", "週刊誌", "ハードカバーの本", "ボールペン",
       "メモ帳", "手書きの地図", "パスポート", "社員証", "クレジットカード", "札束", "外国のコイン", "宝石", "枯れた花びら", "乾いた泥",
-      "海岸の砂", "溶けた雪", "水たまり", "機械油の汚れ", "赤いペンキ", "焦げ跡", "破れた布切れ", "ペットの毛", "虫の死骸", "香水の残り香"
+      "海岸の砂", "溶けた雪", "水たまり", "機械油の汚れ", "赤いペンキ", "焦げ跡", "破れた布切れ", "ペットの毛", "虫の死骸", "香水の残り香",
+      "掌紋", "靴跡", "タイヤ痕", "引きずり痕", "爪の破片", "血液型判定片", "唾液の付着痕", "汗の染み", "化粧品の付着", "口紅の跡",
+      "招待状", "借用書", "預金通帳", "印鑑", "退職届", "診断書", "航空券", "高速道路の領収書", "駐車券", "ホテルのカードキー",
+      "スマートウォッチ", "イヤホン", "充電器", "SDカード", "外付けHDD", "通話履歴", "削除されたメッセージ", "監視ログ", "鍵束", "ペンダント",
+      "ブローチ", "カフスボタン", "ネクタイピン", "ベルトのバックル", "手袋の片方", "コートの切れ端", "落し物のポーチ", "ガムの包み紙", "飴の袋", "花束のリボン"
     ];
 
     // 死因タイル（固定1枚・指定の6項目）
@@ -377,31 +385,36 @@
       document.getElementById("ruleModal").classList.add("hidden");
     }
 
+    function formatSeconds(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
     // =========================================================================
     // 4. PeerJS 通信 & ホスト権威型状態管理
     // =========================================================================
     let peer = null;
-    let hostConn = null; // クライアント用：ホストへの接続
-    let guestConns = {}; // ホスト用：peerId -> DataConnection
+    let hostConn = null;
+    let guestConns = {};
+    let timerIntervalId = null;
 
-    // クライアント側のローカル状態（受信したマスク済みデータ）
     let clientState = {
       connected: false,
       isHost: false,
       myId: "",
       myName: "",
       roomCode: "",
-      gameState: null, // ホストから受け取るマスク済み状態
+      gameState: null,
       tempMurdererWeapon: null,
       tempMurdererEvidence: null,
       tempAccuseTargetId: null,
       tempAccuseWeapon: null,
       tempAccuseEvidence: null,
-      tempSwapTileIndex: null, // R2/R3で交換する状況タイルのインデックス
       tempWitnessGuessId: null
     };
 
-    // ホスト側のマスター状態（全秘匿情報を保持）
     let masterState = null;
 
     function createInitialMasterState(roomCode, hostId, hostName) {
@@ -410,6 +423,15 @@
         hostId,
         phase: "LOBBY", // LOBBY, NIGHT_MURDERER, NIGHT_CONFIRM, INVESTIGATION, WITNESS_GUESS, GAME_OVER
         round: 1,
+        // ハウスルール設定（ロビーでホストが変更可能）
+        rules: {
+          cardsPerPlayer: 4,      // 凶器・証拠それぞれの配布枚数（1〜6）
+          maxRounds: 3,           // 最大ラウンド数（1〜5）
+          timerSeconds: 180,      // 目安タイマー秒数（0=なし、30〜600）
+          maskHostOnRandom: true  // ランダム配役時にホストも自分の役職以外をマスクするか
+        },
+        // 現在のラウンドの目安タイマー残り秒数（0になっても強制終了しない）
+        remainingSeconds: 180,
         players: [
           {
             id: hostId,
@@ -421,27 +443,38 @@
             confirmedNight: false
           }
         ],
-        // 秘匿情報
         murdererId: null,
         accompliceId: null,
         witnessId: null,
-        solution: null, // { weapon: "...", evidence: "..." }
-        // 場面タイルとマーカー
-        boardTiles: [], // 6枚（0:死因, 1:現場, 2〜5:状況）
+        solution: null,
+        boardTiles: [],
         sceneDeck: [],
-        markers: [null, null, null, null, null, null], // 各タイルの選択インデックス(0〜5)
-        hintsPublished: false, // そのラウンドで法医学者がマーカー配置を確定したか
-        swappedThisRound: false, // R2/R3で状況タイル交換済みか
-        // ログ・履歴
+        markers: [null, null, null, null, null, null],
+        hintsPublished: false,
+        swappedThisRound: false,
+        lastSwappedIndex: null,
         actionLog: [],
-        winnerTeam: null, // "INVESTIGATOR" | "MURDERER"
-        winReason: "",
-        confettiTriggered: false
+        winnerTeam: null,
+        winReason: ""
       };
     }
 
+    // ホスト側：1秒ごとの目安タイマー更新
+    function startMasterTimerLoop() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(() => {
+        if (!masterState) return;
+        if (masterState.phase === "INVESTIGATION" && masterState.hintsPublished && masterState.rules.timerSeconds > 0) {
+          if (masterState.remainingSeconds > 0) {
+            masterState.remainingSeconds -= 1;
+            broadcastState();
+          }
+        }
+      }, 1000);
+    }
+
     // -------------------------------------------------------------------------
-    // ホスト：部屋作成
+    // ホスト：部屋作成（合言葉は1文字以上でOK）
     // -------------------------------------------------------------------------
     function createRoom() {
       const nameInput = normalizeText(document.getElementById("inputName").value);
@@ -451,8 +484,8 @@
         showToast("ニックネームを入力してください", "error");
         return;
       }
-      if (!codeInput || codeInput.length < 3) {
-        showToast("合言葉は3文字以上で入力してください", "error");
+      if (!codeInput || codeInput.length < 1) {
+        showToast("合言葉を1文字以上入力してください", "error");
         return;
       }
 
@@ -468,6 +501,7 @@
         clientState.roomCode = codeInput;
 
         masterState = createInitialMasterState(codeInput, id, nameInput);
+        startMasterTimerLoop();
         updateHeaderRoomUI();
         broadcastState();
         showToast(`部屋「${codeInput}」を作成しました！`, "success");
@@ -497,7 +531,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // ゲスト：部屋入室
+    // ゲスト：部屋入室（合言葉は1文字以上でOK）
     // -------------------------------------------------------------------------
     function joinRoom() {
       const nameInput = normalizeText(document.getElementById("inputName").value);
@@ -507,8 +541,8 @@
         showToast("ニックネームを入力してください", "error");
         return;
       }
-      if (!codeInput) {
-        showToast("合言葉を入力してください", "error");
+      if (!codeInput || codeInput.length < 1) {
+        showToast("合言葉を1文字以上入力してください", "error");
         return;
       }
 
@@ -599,10 +633,16 @@
       const myRole = me ? me.role : "INVESTIGATOR";
       const isGameOver = state.phase === "GAME_OVER";
 
-      // 役割の可視性制御
+      // ホスト自身のマスク設定適用判定：
+      // ホストが targetId かつ maskHostOnRandom が true の場合、一般プレイヤーと同じ厳格マスクを適用
+      const isMaskedHost = (targetId === state.hostId) && state.rules.maskHostOnRandom && !isGameOver;
+
       const maskedPlayers = state.players.map(p => {
         let visibleRole = null;
         if (isGameOver || state.phase === "LOBBY" || p.id === targetId || p.role === "FORENSIC") {
+          visibleRole = p.role;
+        } else if (!isMaskedHost && targetId === state.hostId) {
+          // ホストがマスクをオフにしている場合のみ他人の役職も表示
           visibleRole = p.role;
         } else if ((myRole === "MURDERER" || myRole === "ACCOMPLICE") && (p.role === "MURDERER" || p.role === "ACCOMPLICE")) {
           visibleRole = p.role;
@@ -618,21 +658,18 @@
         };
       });
 
-      // 正解カード（法医学者・殺人犯・共犯者・ゲーム終了後のみ）
       let visibleSolution = null;
-      if (isGameOver || myRole === "FORENSIC" || myRole === "MURDERER" || myRole === "ACCOMPLICE") {
+      if (isGameOver || myRole === "FORENSIC" || myRole === "MURDERER" || myRole === "ACCOMPLICE" || (!isMaskedHost && targetId === state.hostId)) {
         visibleSolution = state.solution ? { ...state.solution } : null;
       }
 
-      // 殺人犯ID（法医学者・殺人犯・共犯者・ゲーム終了後のみ）
       let visibleMurdererId = null;
-      if (isGameOver || myRole === "FORENSIC" || myRole === "MURDERER" || myRole === "ACCOMPLICE") {
+      if (isGameOver || myRole === "FORENSIC" || myRole === "MURDERER" || myRole === "ACCOMPLICE" || (!isMaskedHost && targetId === state.hostId)) {
         visibleMurdererId = state.murdererId;
       }
 
-      // 目撃者用：殺人犯と共犯者のリスト（区別がつかないようにID順ソート）
       let witnessSuspectIds = [];
-      if (myRole === "WITNESS" || isGameOver) {
+      if (myRole === "WITNESS" || isGameOver || (!isMaskedHost && targetId === state.hostId)) {
         const suspects = [];
         if (state.murdererId) suspects.push(state.murdererId);
         if (state.accompliceId) suspects.push(state.accompliceId);
@@ -644,6 +681,8 @@
         hostId: state.hostId,
         phase: state.phase,
         round: state.round,
+        rules: { ...state.rules },
+        remainingSeconds: state.remainingSeconds,
         players: maskedPlayers,
         murdererId: visibleMurdererId,
         witnessSuspectIds,
@@ -660,7 +699,6 @@
 
     function broadcastState(toastMsg = null) {
       if (!masterState) return;
-      // ホスト自身への反映
       const prevPhase = clientState.gameState ? clientState.gameState.phase : null;
       clientState.gameState = maskStateForPlayer(masterState, clientState.myId);
       if (prevPhase !== clientState.gameState.phase) {
@@ -669,7 +707,6 @@
       renderAll();
       if (toastMsg) showToast(toastMsg, "info");
 
-      // 全ゲストへ個別マスク送信
       Object.entries(guestConns).forEach(([peerId, conn]) => {
         if (conn && conn.open) {
           const masked = maskStateForPlayer(masterState, peerId);
@@ -731,7 +768,30 @@
         return;
       }
 
-      // 2. ロビーでの役職変更（ホストのみ）
+      // 2. ハウスルール変更（ホストのみ・ロビー時）
+      if (action.type === "UPDATE_RULES") {
+        if (senderId !== masterState.hostId || masterState.phase !== "LOBBY") return;
+        const cards = Number(action.cardsPerPlayer);
+        const rounds = Number(action.maxRounds);
+        const timer = Number(action.timerSeconds);
+        const maskHost = Boolean(action.maskHostOnRandom);
+
+        if (Number.isInteger(cards) && cards >= 1 && cards <= 6) {
+          masterState.rules.cardsPerPlayer = cards;
+        }
+        if (Number.isInteger(rounds) && rounds >= 1 && rounds <= 5) {
+          masterState.rules.maxRounds = rounds;
+        }
+        if (Number.isInteger(timer) && timer >= 0 && timer <= 900) {
+          masterState.rules.timerSeconds = timer;
+          masterState.remainingSeconds = timer;
+        }
+        masterState.rules.maskHostOnRandom = maskHost;
+        broadcastState();
+        return;
+      }
+
+      // 3. ロビーでの役職変更（ホストのみ）
       if (action.type === "SET_ROLE") {
         if (senderId !== masterState.hostId || masterState.phase !== "LOBBY") return;
         const target = masterState.players.find(p => p.id === action.targetId);
@@ -741,7 +801,7 @@
         return;
       }
 
-      // 3. ロビーでの自動役職振り分け（ホストのみ）
+      // 4. ロビーでの自動役職振り分け（ホストのみ）
       if (action.type === "AUTO_ASSIGN_ROLES") {
         if (senderId !== masterState.hostId || masterState.phase !== "LOBBY") return;
         const count = masterState.players.length;
@@ -759,11 +819,11 @@
         masterState.players.forEach((p, idx) => {
           p.role = shuffledRoles[idx];
         });
-        broadcastState("人数に応じて役職を自動振り分けしました！");
+        broadcastState("人数に応じて役職をランダム振り分けしました！");
         return;
       }
 
-      // 4. ゲーム開始（ホストのみ）
+      // 5. ゲーム開始（ホストのみ）
       if (action.type === "START_GAME") {
         if (senderId !== masterState.hostId || masterState.phase !== "LOBBY") return;
         const count = masterState.players.length;
@@ -789,7 +849,13 @@
           return;
         }
 
-        // カード配布（法医学者以外に凶器4枚・証拠4枚）
+        const cardsPerPlayer = masterState.rules.cardsPerPlayer;
+        const needTotalCards = (count - 1) * cardsPerPlayer;
+        if (needTotalCards > WEAPON_CARDS.length || needTotalCards > EVIDENCE_CARDS.length) {
+          sendErrorTo(senderId, "配布枚数がカード上限を超えています");
+          return;
+        }
+
         const shuffledWeapons = shuffleArray(WEAPON_CARDS);
         const shuffledEvidences = shuffleArray(EVIDENCE_CARDS);
         let wIdx = 0;
@@ -802,10 +868,10 @@
             p.evidences = [];
             p.hasBadge = false;
           } else {
-            p.weapons = shuffledWeapons.slice(wIdx, wIdx + 4);
-            p.evidences = shuffledEvidences.slice(eIdx, eIdx + 4);
-            wIdx += 4;
-            eIdx += 4;
+            p.weapons = shuffledWeapons.slice(wIdx, wIdx + cardsPerPlayer);
+            p.evidences = shuffledEvidences.slice(eIdx, eIdx + cardsPerPlayer);
+            wIdx += cardsPerPlayer;
+            eIdx += cardsPerPlayer;
             p.hasBadge = true;
           }
         });
@@ -815,7 +881,6 @@
         masterState.witnessId = witnesses[0] ? witnesses[0].id : null;
         masterState.solution = null;
 
-        // 場面タイルのセットアップ（死因1 + 現場1 + 状況4）
         const locTile = shuffleArray(LOCATION_TILES)[0];
         const shuffledScenes = shuffleArray(SCENE_TILES);
         masterState.boardTiles = [
@@ -830,18 +895,20 @@
         masterState.markers = [null, null, null, null, null, null];
         masterState.hintsPublished = false;
         masterState.swappedThisRound = false;
+        masterState.lastSwappedIndex = null;
         masterState.round = 1;
+        masterState.remainingSeconds = masterState.rules.timerSeconds;
         masterState.winnerTeam = null;
         masterState.winReason = "";
         masterState.actionLog = [];
 
         masterState.phase = "NIGHT_MURDERER";
-        addLog("🌙 夜フェイズ開始：殺人犯が凶器と証拠を選択しています。");
+        addLog(`🌙 夜フェイズ開始（配布枚数：各${cardsPerPlayer}枚／最大${masterState.rules.maxRounds}ラウンド）`);
         broadcastState("ゲーム開始！まずは夜フェイズです。");
         return;
       }
 
-      // 5. 夜フェイズ：殺人犯の犯行選択
+      // 6. 夜フェイズ：殺人犯の犯行選択
       if (action.type === "MURDERER_SELECT_SOLUTION") {
         if (masterState.phase !== "NIGHT_MURDERER" || senderId !== masterState.murdererId) return;
         const murderer = masterState.players.find(p => p.id === senderId);
@@ -853,7 +920,6 @@
           weapon: action.weapon,
           evidence: action.evidence
         };
-        // 殺人犯自身は確認済み扱い
         murderer.confirmedNight = true;
         masterState.phase = "NIGHT_CONFIRM";
         addLog("👁️ 殺人犯が犯行手段を決定しました。全員の確認を待っています。");
@@ -861,7 +927,7 @@
         return;
       }
 
-      // 6. 夜フェイズ：情報確認完了ボタン
+      // 7. 夜フェイズ：情報確認完了ボタン
       if (action.type === "CONFIRM_NIGHT") {
         if (masterState.phase !== "NIGHT_CONFIRM") return;
         const p = masterState.players.find(pl => pl.id === senderId);
@@ -872,6 +938,7 @@
         if (allConfirmed) {
           masterState.phase = "INVESTIGATION";
           masterState.round = 1;
+          masterState.remainingSeconds = masterState.rules.timerSeconds;
           masterState.hintsPublished = false;
           addLog("☀️ 第1ラウンド開始！法医学者が弾丸マーカーでヒントを配置しています。");
           broadcastState("全員の確認が完了！第1ラウンド（捜査フェイズ）開始！");
@@ -881,7 +948,7 @@
         return;
       }
 
-      // 7. 法医学者：弾丸マーカー配置
+      // 8. 法医学者：弾丸マーカー配置
       if (action.type === "PLACE_MARKER") {
         if (masterState.phase !== "INVESTIGATION") return;
         const sender = masterState.players.find(p => p.id === senderId);
@@ -894,14 +961,13 @@
         const { tileIndex, optionIndex } = action;
         if (tileIndex < 0 || tileIndex > 5 || optionIndex < 0 || optionIndex > 5) return;
 
-        // R2・R3では、交換したタイル（swappedTileIndex）のマーカーのみ配置可能
         if (masterState.round >= 2) {
           if (!masterState.swappedThisRound) {
             sendErrorTo(senderId, "先に場にある「状況タイル」1枚を新しいタイルと交換してください");
             return;
           }
           if (tileIndex !== masterState.lastSwappedIndex) {
-            sendErrorTo(senderId, "第2・第3ラウンドでは新しく交換した状況タイルにのみマーカーを置けます");
+            sendErrorTo(senderId, "第2ラウンド以降では新しく交換した状況タイルにのみマーカーを置けます");
             return;
           }
         }
@@ -911,7 +977,7 @@
         return;
       }
 
-      // 8. 法医学者：R2/R3での状況タイル交換
+      // 9. 法医学者：R2以降での状況タイル交換
       if (action.type === "SWAP_SCENE_TILE") {
         if (masterState.phase !== "INVESTIGATION" || masterState.round < 2) return;
         const sender = masterState.players.find(p => p.id === senderId);
@@ -925,12 +991,15 @@
           sendErrorTo(senderId, "交換できるのは状況タイル（茶色）のみです");
           return;
         }
-        if (masterState.sceneDeck.length === 0) return;
+        if (masterState.sceneDeck.length === 0) {
+          sendErrorTo(senderId, "山札の状況タイルがなくなりました");
+          return;
+        }
 
         const nextTile = masterState.sceneDeck.shift();
         const oldTitle = masterState.boardTiles[idx].title;
         masterState.boardTiles[idx] = nextTile;
-        masterState.markers[idx] = null; // 古いマーカーを除去
+        masterState.markers[idx] = null;
         masterState.swappedThisRound = true;
         masterState.lastSwappedIndex = idx;
 
@@ -939,7 +1008,7 @@
         return;
       }
 
-      // 9. 法医学者：ヒント確定・公開
+      // 10. 法医学者：ヒント確定・公開
       if (action.type === "PUBLISH_HINTS") {
         if (masterState.phase !== "INVESTIGATION" || masterState.hintsPublished) return;
         const sender = masterState.players.find(p => p.id === senderId);
@@ -951,12 +1020,13 @@
         }
 
         masterState.hintsPublished = true;
+        masterState.remainingSeconds = masterState.rules.timerSeconds;
         addLog(`📌 第${masterState.round}ラウンドのヒントが公開されました！議論を開始してください。`);
         broadcastState(`第${masterState.round}ラウンドのヒントが公開されました！`);
         return;
       }
 
-      // 10. 捜査官たち：解決の宣言（告発）
+      // 11. 捜査官たち：解決の宣言（告発）
       if (action.type === "ACCUSE") {
         if (masterState.phase !== "INVESTIGATION" || !masterState.hintsPublished) {
           sendErrorTo(senderId, "ヒント公開後のみ解決の宣言ができます");
@@ -977,10 +1047,8 @@
           return;
         }
 
-        // バッジ消費
         accuser.hasBadge = false;
 
-        // 正解判定（容疑者が殺人犯であり、かつ凶器と証拠が両方一致）
         const isCorrect =
           suspect.id === masterState.murdererId &&
           action.weapon === masterState.solution.weapon &&
@@ -1000,7 +1068,6 @@
           }
         } else {
           addLog(`❌ 【解決の宣言・失敗】${accuser.name} は「${suspect.name}：${action.weapon} ＋ ${action.evidence}」と推理しましたが不正解！バッジを失いました。`);
-          // 全員がバッジを失ったかチェック
           const anyBadgeLeft = masterState.players.some(p => p.hasBadge);
           if (!anyBadgeLeft) {
             masterState.phase = "GAME_OVER";
@@ -1014,31 +1081,31 @@
         return;
       }
 
-      // 11. 法医学者：次のラウンドへ進む（R3ならタイムアップ終了）
+      // 12. 法医学者：次のラウンドへ進む（最終ラウンドなら時間切れ終了）
       if (action.type === "NEXT_ROUND") {
         if (masterState.phase !== "INVESTIGATION" || !masterState.hintsPublished) return;
         const sender = masterState.players.find(p => p.id === senderId);
         if (!sender || sender.role !== "FORENSIC") return;
 
-        if (masterState.round < 3) {
+        if (masterState.round < masterState.rules.maxRounds) {
           masterState.round += 1;
+          masterState.remainingSeconds = masterState.rules.timerSeconds;
           masterState.hintsPublished = false;
           masterState.swappedThisRound = false;
           masterState.lastSwappedIndex = null;
           addLog(`☀️ 第${masterState.round}ラウンドへ移行！法医学者は状況タイル1枚を交換してください。`);
           broadcastState(`第${masterState.round}ラウンド開始！`);
         } else {
-          // 第3ラウンド終了 -> 殺人犯勝利
           masterState.phase = "GAME_OVER";
           masterState.winnerTeam = "MURDERER";
-          masterState.winReason = "第3ラウンドが終了するまでに誰も真相に辿り着けませんでした！";
-          addLog("⌛ 第3ラウンド終了！時間切れにより殺人犯陣営の勝利です。");
-          broadcastState("時間切れ！殺人犯陣営の勝利！");
+          masterState.winReason = `最終第${masterState.rules.maxRounds}ラウンドが終了するまでに誰も真相に辿り着けませんでした！`;
+          addLog(`⌛ 第${masterState.rules.maxRounds}ラウンド終了！時間切れにより殺人犯陣営の勝利です。`);
+          broadcastState("最終ラウンド終了！殺人犯陣営の勝利！");
         }
         return;
       }
 
-      // 12. 殺人犯：目撃者当て指名
+      // 13. 殺人犯：目撃者当て指名
       if (action.type === "GUESS_WITNESS") {
         if (masterState.phase !== "WITNESS_GUESS" || senderId !== masterState.murdererId) return;
         const target = masterState.players.find(p => p.id === action.targetId);
@@ -1063,16 +1130,18 @@
         return;
       }
 
-      // 13. ホスト：ロビーに戻って再戦
+      // 14. ホスト：ロビーに戻って再戦
       if (action.type === "RETURN_TO_LOBBY") {
         if (senderId !== masterState.hostId) return;
         masterState.phase = "LOBBY";
         masterState.round = 1;
+        masterState.remainingSeconds = masterState.rules.timerSeconds;
         masterState.solution = null;
         masterState.boardTiles = [];
         masterState.markers = [null, null, null, null, null, null];
         masterState.hintsPublished = false;
         masterState.swappedThisRound = false;
+        masterState.lastSwappedIndex = null;
         masterState.winnerTeam = null;
         masterState.winReason = "";
         masterState.players.forEach(p => {
@@ -1081,7 +1150,7 @@
           p.hasBadge = true;
           p.confirmedNight = false;
         });
-        broadcastState("ロビーに戻りました。メンバーや役職を調整して再戦できます！");
+        broadcastState("ロビーに戻りました。設定や役職を調整して再戦できます！");
       }
     }
 
@@ -1111,9 +1180,6 @@
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 宣言的レンダリング（renderAll）
-    // -------------------------------------------------------------------------
     function renderAll() {
       const app = document.getElementById("app");
       if (!clientState.connected || !clientState.gameState) {
@@ -1141,7 +1207,6 @@
     // 8. 各画面のテンプレート構築関数
     // =========================================================================
 
-    // --- タイトル（入室・部屋作成）画面 ---
     function renderTitleScreen() {
       return `
         <div class="max-w-lg mx-auto mt-8 bg-white rounded-3xl border-4 border-slate-300 shadow-xl p-6 sm:p-8">
@@ -1161,10 +1226,10 @@
             </div>
 
             <div>
-              <label class="block text-sm font-black text-slate-700 mb-1.5">合言葉（部屋コード）</label>
-              <input id="inputRoomCode" type="text" maxlength="16" placeholder="例：HK2026" value="${clientState.roomCode || ""}"
+              <label class="block text-sm font-black text-slate-700 mb-1.5">合言葉（1文字以上でOK）</label>
+              <input id="inputRoomCode" type="text" maxlength="16" placeholder="例：1 或いは HK" value="${clientState.roomCode || ""}"
                 class="w-full px-4 py-3.5 text-lg font-black uppercase tracking-wider bg-slate-50 border-3 border-slate-300 rounded-2xl focus:outline-none focus:border-indigo-600" />
-              <p class="text-xs text-slate-500 font-bold mt-1">※同じ合言葉を入力したメンバーと同じ部屋に入ります</p>
+              <p class="text-xs text-slate-500 font-bold mt-1">※身内プレイ向けに1文字以上の合言葉で部屋を作れます</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -1180,15 +1245,74 @@
       `;
     }
 
-    // --- ロビー画面 ---
     function renderLobbyScreen(gs, me) {
       const isHost = clientState.isHost;
       const count = gs.players.length;
       const forensicCount = gs.players.filter(p => p.role === "FORENSIC").length;
       const murdererCount = gs.players.filter(p => p.role === "MURDERER").length;
+      const rules = gs.rules;
 
       return `
         <div class="space-y-6">
+          <!-- ホストのルール＆公平性設定パネル -->
+          <div class="bg-white rounded-3xl border-4 border-indigo-300 p-6 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-200 pb-3 mb-4">
+              <h3 class="text-xl font-black text-slate-900">
+                <i class="fa-solid fa-sliders text-indigo-600 mr-2"></i>ハウスルール・配役マスク設定
+              </h3>
+              <span class="text-xs font-black text-slate-500">※ホストが変更すると全員に反映されます</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- 配布枚数設定 -->
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                <label class="block text-xs font-black text-slate-600 mb-1.5">凶器・証拠の配布枚数（難易度）</label>
+                <select ${isHost ? "" : "disabled"} onchange="onRuleChange()" id="ruleCardsPerPlayer"
+                  class="w-full bg-white border-2 border-slate-300 rounded-xl px-3 py-2.5 font-black text-base text-slate-900 disabled:opacity-70">
+                  ${[1, 2, 3, 4, 5, 6].map(n => `
+                    <option value="${n}" ${rules.cardsPerPlayer === n ? "selected" : ""}>各 ${n} 枚（計${n * 2}枚/人）${n === 4 ? " [標準]" : ""}</option>
+                  `).join("")}
+                </select>
+              </div>
+
+              <!-- ラウンド数設定 -->
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                <label class="block text-xs font-black text-slate-600 mb-1.5">最大ラウンド数</label>
+                <select ${isHost ? "" : "disabled"} onchange="onRuleChange()" id="ruleMaxRounds"
+                  class="w-full bg-white border-2 border-slate-300 rounded-xl px-3 py-2.5 font-black text-base text-slate-900 disabled:opacity-70">
+                  ${[1, 2, 3, 4, 5].map(r => `
+                    <option value="${r}" ${rules.maxRounds === r ? "selected" : ""}>全 ${r} ラウンド${r === 3 ? " [標準]" : ""}</option>
+                  `).join("")}
+                </select>
+              </div>
+
+              <!-- 目安タイマー設定 -->
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                <label class="block text-xs font-black text-slate-600 mb-1.5">議論の目安タイマー（時間切れなし）</label>
+                <select ${isHost ? "" : "disabled"} onchange="onRuleChange()" id="ruleTimerSeconds"
+                  class="w-full bg-white border-2 border-slate-300 rounded-xl px-3 py-2.5 font-black text-base text-slate-900 disabled:opacity-70">
+                  <option value="0" ${rules.timerSeconds === 0 ? "selected" : ""}>タイマーなし</option>
+                  <option value="60" ${rules.timerSeconds === 60 ? "selected" : ""}>1分（60秒）</option>
+                  <option value="120" ${rules.timerSeconds === 120 ? "selected" : ""}>2分（120秒）</option>
+                  <option value="180" ${rules.timerSeconds === 180 ? "selected" : ""}>3分（180秒）[標準]</option>
+                  <option value="300" ${rules.timerSeconds === 300 ? "selected" : ""}>5分（300秒）</option>
+                  <option value="600" ${rules.timerSeconds === 600 ? "selected" : ""}>10分（600秒）</option>
+                </select>
+              </div>
+
+              <!-- ホストの役職・正解マスク設定 -->
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+                <label class="block text-xs font-black text-slate-600 mb-1.5">ランダム配役時のホスト秘匿マスク</label>
+                <label class="flex items-center gap-2.5 cursor-pointer bg-white border-2 border-slate-300 rounded-xl px-3 py-2">
+                  <input type="checkbox" id="ruleMaskHost" ${rules.maskHostOnRandom ? "checked" : ""} ${isHost ? "" : "disabled"} onchange="onRuleChange()"
+                    class="w-5 h-5 accent-indigo-600" />
+                  <span class="font-black text-sm text-slate-800">ホストも他人の役職・正解を隠す</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- メンバー＆役職設定パネル -->
           <div class="bg-white rounded-3xl border-4 border-slate-300 p-6 shadow-md">
             <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-200 pb-4 mb-5">
               <div>
@@ -1198,7 +1322,7 @@
               ${isHost ? `
                 <div class="flex flex-wrap gap-2">
                   <button onclick="sendToHost({type:'AUTO_ASSIGN_ROLES'})" class="bg-amber-500 hover:bg-amber-600 text-white font-black px-4 py-3 rounded-xl text-base shadow transition active:scale-95">
-                    <i class="fa-solid fa-shuffle mr-1.5"></i>人数に合わせて自動振り分け
+                    <i class="fa-solid fa-shuffle mr-1.5"></i>ランダム振り分け
                   </button>
                   <button onclick="sendToHost({type:'START_GAME'})" class="bg-rose-600 hover:bg-rose-700 text-white font-black px-6 py-3 rounded-xl text-base shadow-lg transition active:scale-95">
                     <i class="fa-solid fa-play mr-1.5"></i>捜査開始！
@@ -1206,12 +1330,11 @@
                 </div>
               ` : `
                 <div class="bg-slate-100 border-2 border-slate-300 px-4 py-2.5 rounded-xl font-bold text-slate-700 text-sm">
-                  <i class="fa-solid fa-spinner fa-spin mr-2 text-indigo-600"></i>ホストが役職を設定して開始するのを待っています…
+                  <i class="fa-solid fa-spinner fa-spin mr-2 text-indigo-600"></i>ホストが設定・役職を決めて開始するのを待っています…
                 </div>
               `}
             </div>
 
-            <!-- 役職バランスチェック表示 -->
             <div class="mb-5 flex flex-wrap gap-3 text-sm font-black">
               <span class="px-3 py-1.5 rounded-xl border-2 ${count >= 4 ? 'bg-emerald-50 border-emerald-400 text-emerald-800' : 'bg-rose-50 border-rose-400 text-rose-800'}">
                 人数: ${count}人（4人以上必要）
@@ -1222,9 +1345,11 @@
               <span class="px-3 py-1.5 rounded-xl border-2 ${murdererCount === 1 ? 'bg-rose-50 border-rose-400 text-rose-800' : 'bg-amber-50 border-amber-400 text-amber-800'}">
                 殺人犯: ${murdererCount} / 1人必須
               </span>
+              <span class="px-3 py-1.5 rounded-xl border-2 bg-slate-100 border-slate-300 text-slate-700">
+                配布：凶器${rules.cardsPerPlayer}枚＋証拠${rules.cardsPerPlayer}枚 ／ 全${rules.maxRounds}R
+              </span>
             </div>
 
-            <!-- プレイヤー一覧 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${gs.players.map(p => {
                 const meta = ROLE_META[p.role] || ROLE_META.INVESTIGATOR;
@@ -1262,12 +1387,28 @@
       `;
     }
 
+    function onRuleChange() {
+      if (!clientState.isHost) return;
+      playSound("tap");
+      const cardsPerPlayer = Number(document.getElementById("ruleCardsPerPlayer").value);
+      const maxRounds = Number(document.getElementById("ruleMaxRounds").value);
+      const timerSeconds = Number(document.getElementById("ruleTimerSeconds").value);
+      const maskHostOnRandom = Boolean(document.getElementById("ruleMaskHost").checked);
+
+      sendToHost({
+        type: "UPDATE_RULES",
+        cardsPerPlayer,
+        maxRounds,
+        timerSeconds,
+        maskHostOnRandom
+      });
+    }
+
     // --- 夜フェイズ画面 ---
     function renderNightScreen(gs, me) {
       const myMeta = ROLE_META[me.role];
       const murdererPlayer = gs.players.find(p => p.id === gs.murdererId);
 
-      // 自分の役割バナー
       let roleBanner = `
         <div class="p-5 rounded-3xl border-4 ${myMeta.cardClass} shadow-md mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1282,7 +1423,6 @@
         </div>
       `;
 
-      // フェーズ1：殺人犯が凶器と証拠を選ぶ
       if (gs.phase === "NIGHT_MURDERER") {
         if (me.role === "MURDERER") {
           return `
@@ -1295,7 +1435,7 @@
 
               <div>
                 <h4 class="font-black text-lg text-rose-800 mb-2">1. 凶器カード（赤いカードから1枚選択）</h4>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                   ${me.weapons.map(w => {
                     const selected = clientState.tempMurdererWeapon === w;
                     return `
@@ -1312,7 +1452,7 @@
 
               <div>
                 <h4 class="font-black text-lg text-blue-800 mb-2">2. 証拠カード（青いカードから1枚選択）</h4>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                   ${me.evidences.map(e => {
                     const selected = clientState.tempMurdererEvidence === e;
                     return `
@@ -1339,7 +1479,6 @@
             </div>
           `;
         } else {
-          // 殺人犯以外のプレイヤーはテーブルのカードを見ながら待機
           return `
             ${roleBanner}
             <div class="bg-white rounded-3xl border-4 border-slate-300 p-6 shadow-md text-center space-y-4">
@@ -1352,7 +1491,6 @@
         }
       }
 
-      // フェーズ2：全員の夜情報確認
       if (gs.phase === "NIGHT_CONFIRM") {
         let secretInfoHtml = "";
 
@@ -1446,19 +1584,27 @@
       });
     }
 
-    // --- 昼：捜査フェイズ（ラウンド1〜3）画面 ---
+    // --- 昼：捜査フェイズ画面 ---
     function renderInvestigationScreen(gs, me) {
       const isForensic = me.role === "FORENSIC";
       const myMeta = ROLE_META[me.role];
       const murdererPlayer = gs.players.find(p => p.id === gs.murdererId);
+      const hasTimer = gs.rules.timerSeconds > 0;
+      const isTimeUpGuide = hasTimer && gs.remainingSeconds === 0;
 
-      // 上部ステータスバー
       let topStatusHtml = `
         <div class="bg-white rounded-3xl border-4 border-slate-300 p-4 sm:p-5 shadow-md mb-6 flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
             <span class="bg-slate-900 text-white font-black px-4 py-2 rounded-2xl text-lg">
-              第 ${gs.round} / 3 ラウンド
+              第 ${gs.round} / ${gs.rules.maxRounds} ラウンド
             </span>
+            ${hasTimer ? `
+              <div class="px-4 py-2 rounded-2xl border-2 font-black text-lg flex items-center gap-2 ${isTimeUpGuide ? 'bg-amber-100 border-amber-500 text-amber-900' : 'bg-indigo-50 border-indigo-300 text-indigo-900'}">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>目安タイマー：${formatSeconds(gs.remainingSeconds)}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-white/80">${isTimeUpGuide ? '目安経過（続行可能）' : '目安'}</span>
+              </div>
+            ` : ""}
             <span class="${myMeta.badgeClass} font-black px-4 py-2 rounded-2xl text-base">
               あなた：${myMeta.label}
             </span>
@@ -1474,7 +1620,6 @@
             ` : ""}
           </div>
 
-          <!-- アクションボタン群 -->
           <div class="flex flex-wrap items-center gap-2">
             ${!isForensic && me.hasBadge && gs.hintsPublished ? `
               <button onclick="openAccuseModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-black px-5 py-3 rounded-2xl text-base shadow-lg transition active:scale-95">
@@ -1493,14 +1638,15 @@
             ` : ""}
             ${isForensic && gs.hintsPublished ? `
               <button onclick="sendToHost({type:'NEXT_ROUND'})" class="bg-slate-800 hover:bg-slate-950 text-white font-black px-5 py-3 rounded-2xl text-base shadow-lg transition active:scale-95">
-                ${gs.round < 3 ? `<i class="fa-solid fa-forward-step mr-2"></i>第${gs.round + 1}ラウンドへ進む` : `<i class="fa-solid fa-hourglass-end mr-2"></i>第3ラウンド終了（時間切れ判定）`}
+                ${gs.round < gs.rules.maxRounds
+                  ? `<i class="fa-solid fa-forward-step mr-2"></i>第${gs.round + 1}ラウンドへ進む`
+                  : `<i class="fa-solid fa-hourglass-end mr-2"></i>最終ラウンド終了（時間切れ判定）`}
               </button>
             ` : ""}
           </div>
         </div>
       `;
 
-      // 法医学者への操作ガイドバナー
       let forensicGuideHtml = "";
       if (isForensic && !gs.hintsPublished) {
         if (gs.round === 1) {
@@ -1528,7 +1674,6 @@
         `;
       }
 
-      // 6枚の場面タイルグリッド
       let tilesGridHtml = `
         <div class="mb-8">
           <h3 class="text-xl font-black text-slate-800 mb-3 flex items-center gap-2">
@@ -1561,7 +1706,6 @@
                   <div class="grid grid-cols-2 gap-2">
                     ${tile.options.map((opt, oIdx) => {
                       const hasMarker = selectedOptIdx === oIdx;
-                      // 法医学者以外は「ヒント公開済み」のときだけマーカーが見える
                       const showMarkerToMe = hasMarker && (isForensic || gs.hintsPublished);
                       return `
                         <button onclick="onTileOptionClick(${tIdx}, ${oIdx})"
@@ -1584,10 +1728,8 @@
         </div>
       `;
 
-      // 全プレイヤーの手元カード一覧
       let playersCardsHtml = renderAllPlayersCardsBoard(gs, me, true);
 
-      // 捜査ログ
       let logHtml = `
         <div class="mt-8 bg-white rounded-2xl border-3 border-slate-300 p-4">
           <h4 class="font-black text-base text-slate-700 mb-2"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i>捜査履歴ログ</h4>
@@ -1610,7 +1752,6 @@
       sendToHost({ type: "PLACE_MARKER", tileIndex, optionIndex });
     }
 
-    // --- 全プレイヤーの凶器・証拠カード一覧ボード ---
     function renderAllPlayersCardsBoard(gs, me, showBadges) {
       const suspects = gs.players.filter(p => p.role !== "FORENSIC");
       return `
@@ -1642,10 +1783,9 @@
                     ` : ''}
                   </div>
 
-                  <!-- 凶器4枚 -->
                   <div class="mb-2.5">
-                    <div class="text-xs font-black text-rose-700 mb-1">凶器カード（赤）</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    <div class="text-xs font-black text-rose-700 mb-1">凶器カード（赤・${p.weapons.length}枚）</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                       ${p.weapons.map(w => {
                         const isSol = gs.solution && isKnownMurderer && gs.solution.weapon === w;
                         return `
@@ -1658,10 +1798,9 @@
                     </div>
                   </div>
 
-                  <!-- 証拠4枚 -->
                   <div>
-                    <div class="text-xs font-black text-blue-700 mb-1">証拠カード（青）</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    <div class="text-xs font-black text-blue-700 mb-1">証拠カード（青・${p.evidences.length}枚）</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                       ${p.evidences.map(e => {
                         const isSol = gs.solution && isKnownMurderer && gs.solution.evidence === e;
                         return `
@@ -1681,7 +1820,7 @@
       `;
     }
 
-    // --- 告発（解決の宣言）モーダル操作 ---
+    // --- 告発モーダル ---
     function openAccuseModal() {
       playSound("tap");
       clientState.tempAccuseTargetId = null;
@@ -1847,7 +1986,7 @@
       sendToHost({ type: "GUESS_WITNESS", targetId: clientState.tempWitnessGuessId });
     }
 
-    // --- ゲーム終了・結果発表画面 ---
+    // --- ゲーム終了画面 ---
     function renderGameOverScreen(gs, me) {
       const isInvestigatorWin = gs.winnerTeam === "INVESTIGATOR";
       const murdererPlayer = gs.players.find(p => p.id === gs.murdererId);
@@ -1863,7 +2002,6 @@
             </h2>
             <p class="text-lg font-black text-slate-800 max-w-2xl mx-auto">${gs.winReason}</p>
 
-            <!-- 事件の真相ボックス -->
             <div class="max-w-xl mx-auto bg-white rounded-2xl border-3 border-slate-300 p-5 shadow-sm mt-4">
               <div class="text-xs font-black text-slate-500 mb-2">事件の真相</div>
               <div class="text-xl font-black text-slate-900 mb-3">
@@ -1893,7 +2031,6 @@
             `}
           </div>
 
-          <!-- 全プレイヤーの正体公開 -->
           <div class="bg-white rounded-3xl border-4 border-slate-300 p-6 shadow-md">
             <h3 class="text-xl font-black text-slate-900 mb-4"><i class="fa-solid fa-users-viewfinder mr-2 text-indigo-600"></i>全プレイヤーの正体</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1914,7 +2051,6 @@
       `;
     }
 
-    // 初期描画
     renderAll();
   </script>
 </body>
