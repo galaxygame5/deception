@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ディセプション - 香港殺人事件 オンライン</title>
+  <title>DECRYPTO ONLINE - 暗号解読チームバトル</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome -->
@@ -13,2001 +13,2000 @@
   <!-- canvas-confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Share+Tech+Mono&display=swap');
     body {
       font-family: 'Noto Sans JP', sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
-      user-select: none;
     }
-    .card-weapon {
-      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-      border: 3px solid #e11d48;
-      color: #881337;
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
     }
-    .card-evidence {
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      border: 3px solid #2563eb;
-      color: #1e3a8a;
+    .font-mono-tech {
+      font-family: 'Share Tech Mono', monospace;
     }
-    .tile-cause {
-      background-color: #f3e8ff;
-      border: 3px solid #7e22ce;
+    .card-slot {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
     }
-    .tile-location {
-      background-color: #dcfce7;
-      border: 3px solid #15803d;
-    }
-    .tile-scene {
-      background-color: #fef3c7;
-      border: 3px solid #b45309;
-    }
-    .bullet-marker {
-      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
-      animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    @keyframes popIn {
-      0% { transform: scale(0.3); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+    .team-white-border { border-color: #0284c7; }
+    .team-black-border { border-color: #d97706; }
+    .btn-press:active { transform: scale(0.97); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- ヘッダー -->
-  <header class="bg-white border-b-4 border-slate-300 shadow-sm sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <span class="bg-rose-600 text-white font-black px-3 py-1 rounded-lg text-sm tracking-wider shadow">DECEPTION</span>
-        <h1 class="text-lg sm:text-xl font-black text-slate-800">ディセプション - 香港殺人事件</h1>
-      </div>
+  <header class="bg-white border-b-2 border-slate-300 shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <div id="headerRoomBadge" class="hidden items-center gap-2 bg-slate-100 border-2 border-slate-300 px-3 py-1.5 rounded-xl">
-          <span class="text-xs font-bold text-slate-500">合言葉:</span>
-          <span id="headerRoomCode" class="font-black text-base text-indigo-700 tracking-wider"></span>
-          <button onclick="copyRoomCode()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg transition active:scale-95" title="合言葉をコピー">
-            <i class="fa-solid fa-copy mr-1"></i>コピー
-          </button>
-        </div>
-        <button id="muteBtn" onclick="toggleMute()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl text-sm transition active:scale-95" title="効果音ミュート切替">
-          <i id="muteIcon" class="fa-solid fa-volume-high"></i>
+        <span class="bg-slate-900 text-white font-mono-tech font-bold px-2.5 py-1 rounded text-lg tracking-wider">
+          <i class="fa-solid fa-user-secret mr-1 text-amber-400"></i>DECRYPTO
+        </span>
+        <span class="hidden md:inline-block bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold px-2 py-0.5 rounded text-xs">
+          厳選お題: 800語
+        </span>
+        <span id="header-room-badge" class="hidden bg-sky-100 text-sky-900 border border-sky-300 font-bold px-2.5 py-1 rounded-full text-xs sm:text-sm">
+          合言葉: <span id="header-room-code" class="font-mono-tech text-base"></span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-copy-room" onclick="copyRoomCode()" class="hidden btn-press bg-sky-600 hover:bg-sky-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm shadow flex items-center gap-1.5">
+          <i class="fa-regular fa-copy"></i><span class="hidden sm:inline">合言葉コピー</span>
         </button>
-        <button onclick="openRuleModal()" class="bg-amber-500 hover:bg-amber-600 text-white font-black px-3.5 py-2 rounded-xl text-sm shadow transition active:scale-95">
-          <i class="fa-solid fa-book-open mr-1"></i>公式ルール
+        <button id="btn-mute" onclick="toggleMute()" class="btn-press bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm flex items-center gap-1.5" title="効果音切り替え">
+          <i id="icon-mute" class="fa-solid fa-volume-high text-emerald-600"></i>
+          <span class="hidden sm:inline" id="label-mute">効果音ON</span>
+        </button>
+        <button onclick="openRulesModal()" class="btn-press bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open text-amber-700"></i><span>公式ルール</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- メインコンテンツ領域 -->
-  <main id="app" class="flex-1 max-w-7xl w-full mx-auto p-4 pb-16"></main>
-
   <!-- トースト通知 -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
 
-  <!-- 告発（解決の宣言）モーダル -->
-  <div id="accuseModal" class="hidden fixed inset-0 bg-slate-900/70 z-40 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 border-4 border-rose-600 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b-2 border-slate-200 pb-3 mb-4">
-        <h2 class="text-2xl font-black text-rose-700"><i class="fa-solid fa-gavel mr-2"></i>解決の宣言（告発）</h2>
-        <button onclick="closeAccuseModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-black">&times;</button>
-      </div>
-      <div class="bg-rose-50 border-2 border-rose-200 rounded-xl p-3 mb-4 text-sm font-bold text-rose-900">
-        <i class="fa-solid fa-triangle-exclamation mr-1"></i>
-        告発を行うとあなたの「捜査官バッジ」を1個消費します。外れた場合、二度と告発できなくなります（議論には参加できます）。
-      </div>
-      <div id="accuseModalBody" class="space-y-4"></div>
-    </div>
-  </div>
+  <!-- メインコンテンツ -->
+  <main id="app-root" class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 flex flex-col"></main>
 
   <!-- 公式ルール確認モーダル -->
-  <div id="ruleModal" class="hidden fixed inset-0 bg-slate-900/70 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 border-4 border-amber-500 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b-2 border-slate-200 pb-3 mb-4">
-        <h2 class="text-2xl font-black text-slate-800"><i class="fa-solid fa-scale-balanced text-amber-500 mr-2"></i>公式ルール・進行ガイド</h2>
-        <button onclick="closeRuleModal()" class="text-slate-500 hover:text-slate-800 text-3xl font-black leading-none">&times;</button>
+  <div id="rules-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl border-2 border-slate-300 shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-black flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-amber-400"></i>『デクリプト』進行・勝敗ルール
+        </h2>
+        <button onclick="closeRulesModal()" class="text-slate-300 hover:text-white text-2xl leading-none px-2">&times;</button>
       </div>
-      <div class="space-y-4 text-base text-slate-700 leading-relaxed">
-        <section class="bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
-          <h3 class="font-black text-lg text-slate-900 mb-1">1. ゲームの目的</h3>
-          <p>プレイヤーは香港警察の捜査官となり、組織に潜む<strong>「殺人犯」</strong>とその犯行に使われた<strong>「凶器カード（赤）」</strong>および残された<strong>「証拠カード（青）」</strong>のセットを特定します。</p>
-        </section>
-        <section class="bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
-          <h3 class="font-black text-lg text-slate-900 mb-1">2. 役職と能力</h3>
-          <ul class="list-disc pl-5 space-y-1 font-medium">
-            <li><span class="font-black text-purple-700">法医学者（捜査官陣営・1名）</span>：殺人犯・凶器・証拠のすべてを知っています。<strong>ゲーム中は一切の発言・ジェスチャーが禁止</strong>されており、場面タイルに「弾丸マーカー」を置くことだけでヒントを出します。</li>
-            <li><span class="font-black text-rose-700">殺人犯（殺人犯陣営・1名）</span>：夜フェイズに自分の手元にある凶器1枚と証拠1枚を正解として選びます。昼の議論では捜査官のふりをして推理を撹乱します。</li>
-            <li><span class="font-black text-blue-700">捜査官（捜査官陣営）</span>：ヒントをもとに議論し、捜査官バッジを使って「解決の宣言」を行います。</li>
-            <li><span class="font-black text-orange-700">共犯者（殺人犯陣営・任意）</span>：夜フェイズに殺人犯と正解カードを知ります。殺人犯をサポートします。</li>
-            <li><span class="font-black text-emerald-700">目撃者（捜査官陣営・任意）</span>：夜フェイズに「殺人犯と共犯者が誰か（区別は不可）」を知りますが、正解カードは知りません。捜査官陣営が正解した後、殺人犯に「目撃者」だと当てられると逆転負けになります。</li>
-          </ul>
-        </section>
-        <section class="bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
-          <h3 class="font-black text-lg text-slate-900 mb-1">3. ゲームの流れとハウスルール</h3>
-          <ol class="list-decimal pl-5 space-y-1 font-medium">
-            <li><strong>夜フェイズ</strong>：殺人犯が自分のカードから凶器1枚・証拠1枚を選択し、共犯者・目撃者が情報を確認します。</li>
-            <li><strong>第1ラウンド</strong>：法医学者が「死因（固定）」「現場」「状況4枚」の計6枚のタイルに弾丸マーカーを1個ずつ置き、ヒントを公開します。</li>
-            <li><strong>議論と解決の宣言</strong>：全員で推理を議論します（画面上部のタイマーは目安であり、0になっても強制終了しません）。バッジを持つプレイヤーはいつでも1人を選び、その人の前の「凶器1枚＋証拠1枚」を指定して告発できます。</li>
-            <li><strong>第2ラウンド以降</strong>：設定された最終ラウンドまで、法医学者は場の「状況タイル」1枚を新しいタイルと交換し、弾丸マーカー1個を新しいタイルに配置してヒントを追加・修正します。</li>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm sm:text-base leading-relaxed text-slate-800">
+        <div class="bg-sky-50 border-l-4 border-sky-600 p-3.5 rounded-r-lg">
+          <h3 class="font-black text-sky-950 mb-1">1. 1ラウンドの流れ（完全交互ターン制）</h3>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><strong>【前半：先攻チームのターン】</strong>
+              <br>① 先攻の親が3つのヒントを入力して公開します。
+              <br>② <strong>先攻チームは解読</strong>、<strong>後攻チームは盗聴</strong>を行います（※第1Rは盗聴なし）。盗聴の数字選択は味方同士でリアルタイム同期され、誰か1人が確定すれば提出完了です。
+              <br>③ 結果判定を行います。
+            </li>
+            <li><strong>【後半：後攻チームのターン】</strong>
+              <br>① 後攻の親が3つのヒントを入力して公開します。
+              <br>② <strong>後攻チームは解読</strong>、<strong>先攻チームは盗聴</strong>を行います（※第1Rは盗聴なし）。
+              <br>③ 結果判定を行います。次ラウンドも先攻・後攻は変わらず、必ず「先攻 → 後攻 → 先攻 → 後攻…」の完全交互で進行します。
+            </li>
           </ol>
-        </section>
-        <section class="bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
-          <h3 class="font-black text-lg text-slate-900 mb-1">4. 勝利条件</h3>
-          <ul class="list-disc pl-5 space-y-1 font-medium">
-            <li><strong>捜査官陣営の勝利</strong>：誰かが殺人犯の「凶器」と「証拠」の両方を同時に的中させること（※目撃者がいる場合、最後の目撃者当てを外させること）。</li>
-            <li><strong>殺人犯陣営の勝利</strong>：全員が捜査官バッジを失う、最終ラウンド終了までに正解が出ない、または正解後に殺人犯が「目撃者」を当てた場合。</li>
+        </div>
+
+        <div>
+          <h3 class="font-black text-slate-900 border-b-2 border-slate-200 pb-1 mb-2">2. 勝利・敗北・終了条件</h3>
+          <ul class="list-disc pl-5 space-y-1 font-bold">
+            <li class="text-emerald-700">勝利条件：敵の暗号を2回盗聴し「傍受トークン」を2個獲得すると即勝利。</li>
+            <li class="text-rose-700">敗北条件：自チームの暗号解読に2回失敗し「ミス通信トークン」を2個受け取ると即敗北（相手チームの勝利）。</li>
+            <li>第8ラウンド終了時には「傍受 − ミス」のポイント差で勝敗を決定します。同点の場合は引き分け（DRAW）で終了します。</li>
           </ul>
-        </section>
+        </div>
       </div>
-      <div class="mt-6 text-right">
-        <button onclick="closeRuleModal()" class="bg-slate-800 hover:bg-slate-900 text-white font-black px-6 py-2.5 rounded-xl text-base">閉じる</button>
+      <div class="bg-slate-100 px-5 py-3 border-t border-slate-200 text-right">
+        <button onclick="closeRulesModal()" class="btn-press bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-2 rounded-xl">閉じる</button>
       </div>
     </div>
   </div>
 
-  <script>
-    // =========================================================================
-    // 1. 実物準拠マスタデータ（凶器110種・証拠110種・場面タイル完全収録）
-    // =========================================================================
+<script>
+/**
+ * ============================================================================
+ * 1. 厳選お題データ（重複なし・全800語）
+ * ============================================================================
+ */
+const RAW_WORDS = [
+  "太陽", "月", "星", "地球", "宇宙", "銀河", "彗星", "隕石", "惑星", "衛星",
+  "オーロラ", "虹", "雷", "稲妻", "台風", "竜巻", "吹雪", "霧", "雲", "雨",
+  "雪", "氷", "氷山", "流氷", "霜", "朝露", "夕焼け", "朝焼け", "星空", "天の川",
+  "星座", "満月", "三日月", "新月", "日食", "月食", "流れ星", "蜃気楼", "陽炎", "木枯らし",
+  "春一番", "梅雨", "白夜", "極夜", "海", "空", "山", "川", "湖", "滝",
+  "森", "林", "ジャングル", "砂漠", "オアシス", "草原", "湿原", "高原", "谷", "渓谷",
+  "洞窟", "鍾乳洞", "火山", "溶岩", "マグマ", "地震", "津波", "雪崩", "地層", "化石",
+  "海岸", "砂浜", "岬", "半島", "島", "無人島", "サンゴ礁", "海底", "深海", "水平線",
+  "地平線", "温泉", "間欠泉", "沼", "池", "泉", "岩", "石", "砂", "泥",
+  "炎", "煙", "灰", "風", "光", "影", "闇", "夜", "朝", "昼",
 
-    const WEAPON_CARDS = [
-      "包丁", "ナイフ", "毒薬", "拳銃", "絞殺ロープ", "氷柱", "高圧電流", "金属バット", "斧", "ハサミ",
-      "注射器", "枕", "プラスチック袋", "レンチ", "金槌", "毒キノコ", "薬物の過剰摂取", "爆発物", "硫酸", "ドライバー",
-      "日本刀", "ボウガン", "ゴルフクラブ", "アイスピック", "火かき棒", "チェーンソー", "電気コード", "ネクタイ", "革ベルト", "スカーフ",
-      "毒蛇", "サソリ", "有毒ガス", "一酸化炭素", "睡眠薬", "農薬", "青酸カリ", "フグ毒", "陶器の花瓶", "重いトロフィー",
-      "ダンベル", "レンガ", "石像", "金属製の燭台", "フライパン", "熱い油", "熱湯", "ドライヤー", "スタンガン", "手榴弾",
-      "火炎瓶", "自動車", "大型バイク", "自転車", "フォーク", "千枚通し", "彫刻刀", "ノコギリ", "シャベル", "ツルハシ",
-      "鉄パイプ", "鉄の鎖", "有刺鉄線", "ガラスの破片", "鏡の破片", "尖った鉛筆", "万年筆", "傘の先端", "木製の杖", "ピアノ線",
-      "中華包丁", "サバイバルナイフ", "カッターナイフ", "メス", "注射針", "睡眠導入剤", "除草剤", "練炭", "プロパンガス", "灯油",
-      "ガソリン", "マッチ", "ライター", "ろうそく", "アイロン", "ミキサー", "包丁立て", "まな板", "重たい文鎮", "鉄アレイ",
-      "木刀", "竹刀", "ボーリングの球", "ビリヤードの球", "ダーツの矢", "弓矢", "催涙スプレー", "スタンバトン", "手錠", "ワイヤー",
-      "釣り糸", "登山ロープ", "ホース", "マフラー", "ストール", "針金ハンガー", "画鋲", "安全ピン", "ホチキス", "ハンダごて"
-    ];
+  "犬", "猫", "ライオン", "トラ", "チーター", "ヒョウ", "オオカミ", "キツネ", "タヌキ", "クマ",
+  "シロクマ", "パンダ", "コアラ", "カンガルー", "ゾウ", "キリン", "カバ", "サイ", "シマウマ", "ゴリラ",
+  "サル", "チンパンジー", "ウサギ", "リス", "ハムスター", "ネズミ", "ハリネズミ", "モグラ", "コウモリ", "シカ",
+  "イノシシ", "ウマ", "ウシ", "ブタ", "ヒツジ", "ヤギ", "ラクダ", "トナカイ", "アルパカ", "ラッコ",
+  "アザラシ", "アシカ", "セイウチ", "クジラ", "イルカ", "シャチ", "ジュゴン", "サメ", "エイ", "マグロ",
+  "サケ", "タイ", "フグ", "ウナギ", "タコ", "イカ", "クラゲ", "カニ", "エビ", "貝",
+  "真珠", "ヒトデ", "ウニ", "イソギンチャク", "カエル", "ヘビ", "トカゲ", "カメレオン", "ワニ", "カメ",
+  "ウミガメ", "恐竜", "ワシ", "タカ", "ハヤブサ", "フクロウ", "カラス", "スズメ", "ハト", "ツバメ",
+  "カモメ", "ペリカン", "フラミンゴ", "クジャク", "ダチョウ", "ペンギン", "ニワトリ", "アヒル", "ハクチョウ", "ツル",
+  "カブトムシ", "クワガタ", "チョウ", "トンボ", "セミ", "バッタ", "カマキリ", "ミツバチ", "アリ", "ホタル",
 
-    const EVIDENCE_CARDS = [
-      "血痕", "指紋", "日記", "合鍵", "領収書", "髪の毛", "革の手袋", "泥の足跡", "取れたボタン", "電車の切符",
-      "名刺", "破られた写真", "脅迫状", "遺書", "空の財布", "止まった腕時計", "結婚指輪", "ネックレス", "割れた眼鏡", "携帯電話",
-      "USBメモリ", "ノートPC", "録音データ", "防犯カメラ映像", "映画の半券", "タバコの吸い殻", "高級ライター", "マッチ箱", "灰皿", "ワイングラス",
-      "ワインボトル", "コーヒーカップ", "薬の空瓶", "処方箋", "血のついた包帯", "絆創膏", "白いハンカチ", "濡れたタオル", "片方の靴下", "スニーカー",
-      "ハイヒール", "野球帽", "黒いマスク", "サングラス", "折り畳み傘", "ビジネスバッグ", "古い新聞紙", "週刊誌", "ハードカバーの本", "ボールペン",
-      "メモ帳", "手書きの地図", "パスポート", "社員証", "クレジットカード", "札束", "外国のコイン", "宝石", "枯れた花びら", "乾いた泥",
-      "海岸の砂", "溶けた雪", "水たまり", "機械油の汚れ", "赤いペンキ", "焦げ跡", "破れた布切れ", "ペットの毛", "虫の死骸", "香水の残り香",
-      "掌紋", "靴跡", "タイヤ痕", "引きずり痕", "爪の破片", "血液型判定片", "唾液の付着痕", "汗の染み", "化粧品の付着", "口紅の跡",
-      "招待状", "借用書", "預金通帳", "印鑑", "退職届", "診断書", "航空券", "高速道路の領収書", "駐車券", "ホテルのカードキー",
-      "スマートウォッチ", "イヤホン", "充電器", "SDカード", "外付けHDD", "通話履歴", "削除されたメッセージ", "監視ログ", "鍵束", "ペンダント",
-      "ブローチ", "カフスボタン", "ネクタイピン", "ベルトのバックル", "手袋の片方", "コートの切れ端", "落し物のポーチ", "ガムの包み紙", "飴の袋", "花束のリボン"
-    ];
+  "桜", "ひまわり", "バラ", "チューリップ", "あじさい", "タンポポ", "コスモス", "アサガオ", "ユリ", "スミレ",
+  "ハス", "サボテン", "竹", "松", "もみじ", "イチョウ", "ヤシ", "キノコ", "コケ", "雑草",
+  "リンゴ", "バナナ", "ミカン", "イチゴ", "ブドウ", "メロン", "スイカ", "モモ", "ナシ", "パイナップル",
+  "レモン", "サクランボ", "マンゴー", "キウイ", "トマト", "キュウリ", "キャベツ", "レタス", "ニンジン", "ジャガイモ",
+  "タマネギ", "トウモロコシ", "カボチャ", "ナス", "ピーマン", "ダイコン", "ネギ", "ニンニク", "唐辛子", "米",
+  "パン", "おにぎり", "寿司", "刺身", "天ぷら", "ラーメン", "うどん", "そば", "カレー", "ハンバーグ",
+  "ステーキ", "焼肉", "焼き鳥", "唐揚げ", "餃子", "チャーハン", "オムライス", "ピザ", "パスタ", "グラタン",
+  "シチュー", "味噌汁", "鍋", "おでん", "たこ焼き", "お好み焼き", "納豆", "豆腐", "卵", "チーズ",
+  "バター", "牛乳", "ヨーグルト", "アイスクリーム", "ケーキ", "チョコレート", "クッキー", "プリン", "ドーナツ", "パンケーキ",
+  "団子", "大福", "かき氷", "綿あめ", "ポップコーン", "コーヒー", "紅茶", "緑茶", "ジュース", "ビール",
 
-    const CAUSE_TILE = {
-      id: "cause_main",
-      type: "CAUSE",
-      title: "死因",
-      options: ["窒息", "重症", "失血", "病気", "中毒", "事故"]
-    };
+  "家", "マンション", "城", "宮殿", "神殿", "神社", "お寺", "教会", "ピラミッド", "遺跡",
+  "塔", "灯台", "風車", "橋", "トンネル", "ダム", "港", "空港", "駅", "地下鉄",
+  "学校", "教室", "体育館", "プール", "図書館", "博物館", "美術館", "水族館", "動物園", "植物園",
+  "遊園地", "映画館", "劇場", "サーカス", "スタジアム", "ドーム", "武道館", "アリーナ", "競馬場", "ゴルフ場",
+  "スキー場", "キャンプ場", "公園", "商店街", "デパート", "スーパー", "コンビニ", "市場", "レストラン", "カフェ",
+  "居酒屋", "パン屋", "花屋", "本屋", "薬局", "病院", "歯医者", "銀行", "郵便局", "市役所",
+  "裁判所", "警察署", "交番", "消防署", "大使館", "工場", "倉庫", "発電所", "研究所", "天文台",
+  "ホテル", "旅館", "民宿", "別荘", "山小屋", "牧場", "農場", "果樹園", "田んぼ", "畑",
+  "迷路", "秘密基地", "牢屋", "地下室", "屋根裏", "ベランダ", "庭", "玄関", "階段", "エレベーター",
 
-    const LOCATION_TILES = [
-      {
-        id: "loc_1",
-        type: "LOCATION",
-        title: "犯行現場（住宅）",
-        options: ["寝室", "キッチン", "リビング", "浴室", "庭", "駐車場"]
-      },
-      {
-        id: "loc_2",
-        type: "LOCATION",
-        title: "犯行現場（施設）",
-        options: ["病院", "学校", "オフィス", "レストラン", "公園", "駅"]
-      },
-      {
-        id: "loc_3",
-        type: "LOCATION",
-        title: "犯行現場（密室・乗物）",
-        options: ["エレベーター", "地下鉄", "車内", "飛行機", "客船", "倉庫"]
-      },
-      {
-        id: "loc_4",
-        type: "LOCATION",
-        title: "犯行現場（屋外・特殊）",
-        options: ["路地裏", "屋上", "工事現場", "森の中", "港", "ホテル"]
-      }
-    ];
+  "車", "パトカー", "救急車", "消防車", "バス", "タクシー", "トラック", "ブルドーザー", "バイク", "自転車",
+  "電車", "新幹線", "モノレール", "路面電車", "リニア", "ケーブルカー", "ロープウェイ", "ゴンドラ", "船", "フェリー",
+  "ヨット", "クルーザー", "タンカー", "貨物船", "漁船", "帆船", "海賊船", "潜水艦", "ボート", "カヌー",
+  "いかだ", "飛行機", "ヘリコプター", "気球", "飛行船", "ロケット", "スペースシャトル", "人工衛星", "探査機", "ドローン",
+  "戦車", "戦闘機", "空母", "馬車", "そり", "スケボー", "キックボード", "ベビーカー", "車椅子", "エスカレーター",
 
-    const SCENE_TILES = [
-      { id: "scene_01", type: "SCENE", title: "被害者の性別", options: ["男性", "女性", "不明", "複数人", "子供", "高齢者"] },
-      { id: "scene_02", type: "SCENE", title: "被害者の職業", options: ["会社員", "学生", "医師", "警察官", "無職", "芸術家"] },
-      { id: "scene_03", type: "SCENE", title: "被害者の服装", options: ["スーツ", "カジュアル", "制服", "パジャマ", "作業着", "派手な服"] },
-      { id: "scene_04", type: "SCENE", title: "犯行時の天気", options: ["晴れ", "雨", "雪", "雷雨", "濃霧", "強風"] },
-      { id: "scene_05", type: "SCENE", title: "犯行の時間帯", options: ["早朝", "午前", "昼下がり", "夕方", "夜", "深夜"] },
-      { id: "scene_06", type: "SCENE", title: "犯行の所要時間", options: ["一瞬", "数分", "数十分", "数時間", "数日", "不明"] },
-      { id: "scene_07", type: "SCENE", title: "手がかりの材質", options: ["金属", "木材", "布・繊維", "プラスチック", "液体", "紙"] },
-      { id: "scene_08", type: "SCENE", title: "手がかりの色", options: ["赤", "青", "白", "黒", "黄・茶", "無色・透明"] },
-      { id: "scene_09", type: "SCENE", title: "手がかりの重さ", options: ["とても軽い", "軽い", "普通", "重い", "とても重い", "持ち運び不可"] },
-      { id: "scene_10", type: "SCENE", title: "手がかりの大きさ", options: ["極小", "手のひらサイズ", "片手サイズ", "両手サイズ", "人間大", "巨大"] },
-      { id: "scene_11", type: "SCENE", title: "現場の匂い", options: ["無臭", "血の匂い", "薬品臭", "焦げ臭い", "良い香り", "悪臭"] },
-      { id: "scene_12", type: "SCENE", title: "残された痕跡", options: ["指紋", "足跡", "血痕", "引っかき傷", "焦げ跡", "痕跡なし"] },
-      { id: "scene_13", type: "SCENE", title: "被害者の表情", options: ["安らか", "恐怖", "苦悶", "驚き", "怒り", "判別不能"] },
-      { id: "scene_14", type: "SCENE", title: "死体の状態", options: ["無傷", "縛られている", "隠されていた", "損傷が激しい", "冷たい", "不自然な姿勢"] },
-      { id: "scene_15", type: "SCENE", title: "犯人の動機", options: ["怨恨", "金銭", "痴情", "口封じ", "衝動的", "快楽"] },
-      { id: "scene_16", type: "SCENE", title: "犯人の特徴", options: ["力強い", "頭脳明晰", "器用", "大柄", "小柄", "顔見知り"] },
-      { id: "scene_17", type: "SCENE", title: "犯行の印象", options: ["計画的", "衝動的", "残忍", "巧妙", "杜撰", "専門的"] },
-      { id: "scene_18", type: "SCENE", title: "目撃情報", options: ["悲鳴が聞こえた", "物音がした", "人影を見た", "争う声", "静寂だった", "目撃者なし"] },
-      { id: "scene_19", type: "SCENE", title: "現場の環境", options: ["散らかっている", "整頓されている", "暗い", "明るい", "狭い", "広い"] },
-      { id: "scene_20", type: "SCENE", title: "現場の温度・湿度", options: ["極寒", "寒い", "快適", "暑い", "湿気が多い", "乾燥している"] },
-      { id: "scene_21", type: "SCENE", title: "凶器の入手先", options: ["日用品", "現場にあった", "専門店で購入", "職場から持ち出し", "自作", "違法入手"] },
-      { id: "scene_22", type: "SCENE", title: "証拠の状態", options: ["新品", "使い古し", "壊れている", "汚れている", "半分だけ", "隠されていた"] },
-      { id: "scene_23", type: "SCENE", title: "被害者の最後の行動", options: ["食事中", "睡眠中", "仕事中", "移動中", "会話中", "抵抗していた"] },
-      { id: "scene_24", type: "SCENE", title: "現場の音響", options: ["音楽が流れていた", "テレビがついていた", "雨音", "車の騒音", "時計の秒針", "無音"] },
-      { id: "scene_25", type: "SCENE", title: "関係性", options: ["家族・親族", "恋人・配偶者", "同僚・上司", "友人", "赤の他人", "取引先"] },
-      { id: "scene_26", type: "SCENE", title: "発見の経緯", options: ["通報", "巡回中の発見", "家族が発見", "異臭で発覚", "偶然の発見", "自首"] },
-      { id: "scene_27", type: "SCENE", title: "決定的な違和感", options: ["鍵がかかっていた", "窓が開いていた", "時計が止まっている", "物がなくなっている", "場違いな物がある", "血が拭き取られている"] }
-    ];
+  "医者", "看護師", "薬剤師", "歯医者", "獣医", "整体師", "警察官", "刑事", "探偵", "スパイ",
+  "怪盗", "泥棒", "海賊", "弁護士", "検察官", "裁判官", "消防士", "自衛官", "パイロット", "船長",
+  "宇宙飛行士", "運転手", "車掌", "駅員", "料理人", "シェフ", "パティシエ", "漁師", "農家", "大工",
+  "建築家", "陶芸家", "画家", "漫画家", "小説家", "編集者", "新聞記者", "カメラマン", "歌手", "アイドル",
+  "俳優", "声優", "監督", "ダンサー", "ピアニスト", "指揮者", "マジシャン", "ピエロ", "モデル", "美容師",
+  "教師", "教授", "博士", "科学者", "プログラマー", "社長", "秘書", "執事", "メイド", "ボディガード",
+  "王様", "女王", "王子", "お姫様", "皇帝", "貴族", "騎士", "侍", "武将", "将軍",
+  "忍者", "陰陽師", "僧侶", "神主", "サンタクロース", "魔法使い", "魔女", "占い師", "勇者", "魔王",
+  "幽霊", "吸血鬼", "狼男", "人魚", "天使", "悪魔", "妖精", "巨人", "小人", "宇宙人",
+  "ロボット", "アンドロイド", "サイボーグ", "ミイラ", "ゾンビ", "赤ちゃん", "双子", "ライバル", "英雄", "冒険家",
 
-    const ROLE_META = {
-      FORENSIC: { label: "法医学者", team: "INVESTIGATOR", color: "purple", badgeClass: "bg-purple-600 text-white", cardClass: "border-purple-500 bg-purple-50" },
-      MURDERER: { label: "殺人犯", team: "MURDERER", color: "rose", badgeClass: "bg-rose-600 text-white", cardClass: "border-rose-500 bg-rose-50" },
-      ACCOMPLICE: { label: "共犯者", team: "MURDERER", color: "orange", badgeClass: "bg-orange-600 text-white", cardClass: "border-orange-500 bg-orange-50" },
-      WITNESS: { label: "目撃者", team: "INVESTIGATOR", color: "emerald", badgeClass: "bg-emerald-600 text-white", cardClass: "border-emerald-500 bg-emerald-50" },
-      INVESTIGATOR: { label: "捜査官", team: "INVESTIGATOR", color: "blue", badgeClass: "bg-blue-600 text-white", cardClass: "border-blue-500 bg-blue-50" }
-    };
+  "時計", "砂時計", "目覚まし時計", "カレンダー", "日記", "アルバム", "手紙", "はがき", "切手", "名刺",
+  "財布", "通帳", "パスポート", "切符", "領収書", "宝くじ", "地図", "地球儀", "コンパス", "天秤",
+  "鏡", "メガネ", "サングラス", "虫眼鏡", "顕微鏡", "望遠鏡", "双眼鏡", "カメラ", "懐中電灯", "ランタン",
+  "ろうそく", "マッチ", "ライター", "焚き火", "花火", "スポットライト", "照明", "傘", "日傘", "レインコート",
+  "鍵", "南京錠", "金庫", "宝箱", "鎖", "ロープ", "はしご", "バケツ", "ほうき", "掃除機",
+  "洗濯機", "冷蔵庫", "電子レンジ", "エアコン", "扇風機", "ストーブ", "こたつ", "布団", "枕", "ベッド",
+  "ソファ", "椅子", "机", "本棚", "タンス", "カーテン", "じゅうたん", "クッション", "ぬいぐるみ", "人形",
+  "はさみ", "カッター", "のり", "セロテープ", "ホッチキス", "鉛筆", "消しゴム", "ペン", "筆", "絵の具",
+  "定規", "ノート", "教科書", "辞書", "図鑑", "百科事典", "小説", "漫画", "絵本", "新聞",
+  "雑誌", "チラシ", "ポスター", "看板", "旗", "トロフィー", "メダル", "王冠", "指輪", "ネックレス",
 
-    // =========================================================================
-    // 2. Web Audio API サウンドシステム
-    // =========================================================================
-    let isMuted = false;
-    let audioCtx = null;
+  "帽子", "ヘルメット", "マスク", "仮面", "マフラー", "手袋", "ネクタイ", "ベルト", "シャツ", "ドレス",
+  "着物", "浴衣", "制服", "スーツ", "パジャマ", "水着", "パンツ", "靴", "ブーツ", "スニーカー",
+  "ハイヒール", "サンダル", "靴下", "リュック", "スーツケース", "傘立て", "香水", "口紅", "ドライヤー", "歯ブラシ",
+  "顔", "目", "耳", "鼻", "口", "歯", "舌", "髪", "肌", "手",
+  "指", "爪", "腕", "肩", "背中", "お腹", "足", "心臓", "脳", "骨",
+  "筋肉", "血液", "涙", "汗", "声", "笑顔", "くしゃみ", "あくび", "いびき", "寝言",
+  "剣", "刀", "盾", "弓矢", "槍", "銃", "大砲", "爆弾", "手裏剣", "鎧",
+  "野球", "サッカー", "バスケ", "テニス", "卓球", "バレー", "ゴルフ", "水泳", "マラソン", "リレー",
+  "スキー", "スノボ", "スケート", "サーフィン", "ボクシング", "プロレス", "柔道", "剣道", "空手", "相撲",
+  "オリンピック", "ワールドカップ", "甲子園", "運動会", "文化祭", "卒業式", "入学式", "成人式", "結婚式", "誕生日",
+  "お正月", "節分", "バレンタイン", "ひな祭り", "エイプリルフール", "七夕", "お盆", "ハロウィン", "クリスマス", "大晦日",
+  "お祭り", "花火大会", "盆踊り", "初詣", "修学旅行", "遠足", "引っ越し", "同窓会", "忘年会", "新年会",
+  "ピアノ", "ギター", "バイオリン", "チェロ", "ドラム", "トランペット", "サックス", "フルート", "ハープ", "アコーディオン",
+  "マイク", "スピーカー", "ヘッドホン", "レコード", "オーケストラ", "合唱", "オペラ", "ミュージカル", "マジック", "占い",
+  "トランプ", "サイコロ", "将棋", "囲碁", "チェス", "オセロ", "麻雀", "パズル", "積み木", "プラモデル",
+  "テレビ", "ラジオ", "電話", "スマホ", "パソコン", "インターネット", "AI", "バーチャル", "ホログラム", "暗号",
+  "夢", "記憶", "秘密", "嘘", "約束", "直感", "運命", "奇跡", "伝説", "歴史",
+  "平和", "戦争", "自由", "法律", "税金", "選挙", "重力", "磁石", "電気",
+  "温度", "速度", "時間", "過去", "未来", "永遠", "無限", "ゼロ", "迷信", "心理学",
+  "宝石", "ダイヤモンド", "ルビー", "サファイア", "エメラルド", "黄金", "プラチナ", "銀", "鉄", "ガラス"
+];
 
-    function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
+const KEYWORD_DICTIONARY = Array.from(new Set(RAW_WORDS)).slice(0, 800);
+
+function generateAllCodeCards() {
+  const nums = [1, 2, 3, 4];
+  const deck = [];
+  for (let a of nums) {
+    for (let b of nums) {
+      if (b === a) continue;
+      for (let c of nums) {
+        if (c === a || c === b) continue;
+        deck.push([a, b, c]);
       }
     }
+  }
+  return deck;
+}
 
-    function playSound(type) {
-      if (isMuted) return;
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function normalizeText(str) {
+  if (typeof str !== 'string') return '';
+  return str
+    .trim()
+    .replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/ /g, ' ');
+}
+
+/**
+ * ============================================================================
+ * 2. Web Audio API 効果音エンジン
+ * ============================================================================
+ */
+let isMuted = false;
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) audioCtx = new AudioContext();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  const icon = document.getElementById('icon-mute');
+  const label = document.getElementById('label-mute');
+  if (icon && label) {
+    if (isMuted) {
+      icon.className = 'fa-solid fa-volume-xmark text-rose-600';
+      label.textContent = '消音中';
+    } else {
+      icon.className = 'fa-solid fa-volume-high text-emerald-600';
+      label.textContent = '効果音ON';
+      playSound('tap');
+    }
+  }
+}
+
+function playSound(type) {
+  if (isMuted) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'tap') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    } else if (type === 'action') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now);
+      osc.stop(now + 0.22);
+    } else if (type === 'alert') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.setValueAtTime(185, now + 0.14);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    } else if (type === 'win') {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'triangle';
+        o.connect(g);
+        g.connect(ctx.destination);
+        const t = now + idx * 0.11;
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.18, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+        o.start(t);
+        o.stop(t + 0.38);
+      });
+    }
+  } catch (_) {}
+}
+
+/**
+ * ============================================================================
+ * 3. 通信・状態管理（ホスト権威型 PeerJS + 定期再同期）
+ * ============================================================================
+ */
+const ROOM_PREFIX = 'decrypto-jp-room-v16-';
+let peer = null;
+let isHost = false;
+let myPeerId = '';
+let myNickname = '';
+let roomCode = '';
+let hostConn = null;
+let clientConns = {};
+let syncHeartbeatTimer = null;
+let clientSyncRetryTimer = null;
+let lastRenderedSignature = '';
+
+let viewState = null;
+let masterState = null;
+
+let localDraft = {
+  clues: ['', '', ''],
+  decryptGuess: [1, 2, 3],
+  chatInput: '',
+  chatFontSize: 'md',
+  chatExpanded: false,
+  timerRemaining: 45,
+  timerRunning: false
+};
+let timerInterval = null;
+
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  const el = document.createElement('div');
+  const colors = {
+    info: 'bg-slate-900 text-white border-slate-700',
+    success: 'bg-emerald-600 text-white border-emerald-400',
+    error: 'bg-rose-600 text-white border-rose-400',
+    warn: 'bg-amber-500 text-slate-950 border-amber-300'
+  };
+  el.className = `${colors[type] || colors.info} border-2 px-4 py-2.5 rounded-xl shadow-lg font-bold text-sm text-center transition-all duration-300`;
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 300);
+  }, 3200);
+}
+
+function copyRoomCode() {
+  if (!roomCode) return;
+  navigator.clipboard.writeText(roomCode).then(() => {
+    playSound('tap');
+    showToast(`合言葉「${roomCode}」をコピーしました！`, 'success');
+  });
+}
+
+function openRulesModal() {
+  playSound('tap');
+  const m = document.getElementById('rules-modal');
+  if (m) m.classList.remove('hidden');
+}
+
+function closeRulesModal() {
+  playSound('tap');
+  const m = document.getElementById('rules-modal');
+  if (m) m.classList.add('hidden');
+}
+
+function startHostHeartbeat() {
+  if (syncHeartbeatTimer) clearInterval(syncHeartbeatTimer);
+  syncHeartbeatTimer = setInterval(() => {
+    if (isHost && masterState) {
+      pushStateToAllClients();
+    }
+  }, 2500);
+}
+
+function startClientSyncRetry(conn) {
+  if (clientSyncRetryTimer) clearInterval(clientSyncRetryTimer);
+  clientSyncRetryTimer = setInterval(() => {
+    if (!isHost && conn && conn.open && !viewState) {
+      conn.send({ type: 'REQUEST_SYNC', nickname: myNickname });
+    }
+  }, 1500);
+}
+
+function createRoom() {
+  const nickInput = document.getElementById('input-nickname');
+  const codeInput = document.getElementById('input-roomcode');
+  const nick = normalizeText(nickInput ? nickInput.value : '');
+  let code = normalizeText(codeInput ? codeInput.value : '').toUpperCase();
+
+  if (!nick) {
+    playSound('alert');
+    showToast('ニックネームを入力してください', 'error');
+    return;
+  }
+  if (!code) {
+    code = Math.random().toString(36).substring(2, 6).toUpperCase();
+  }
+  if (!/^[A-Z0-9_-]{1,16}$/.test(code)) {
+    playSound('alert');
+    showToast('合言葉は半角英数字・記号（1〜16文字）で入力してください', 'error');
+    return;
+  }
+
+  playSound('action');
+  myNickname = nick;
+  roomCode = code;
+  isHost = true;
+  setConnectingUI(true);
+
+  peer = new Peer(ROOM_PREFIX + roomCode);
+  peer.on('open', (id) => {
+    myPeerId = id;
+    initMasterState();
+    setupHostListeners();
+    startHostHeartbeat();
+    updateHeaderRoomUI();
+    broadcastState();
+    showToast(`部屋「${roomCode}」を作成しました！`, 'success');
+  });
+
+  peer.on('error', (err) => {
+    setConnectingUI(false);
+    playSound('alert');
+    if (err.type === 'unavailable-id') {
+      showToast(`合言葉「${roomCode}」は既に使われています`, 'error');
+    } else {
+      showToast(`通信エラー: ${err.type}`, 'error');
+    }
+  });
+}
+
+function joinRoom() {
+  const nickInput = document.getElementById('input-nickname');
+  const codeInput = document.getElementById('input-roomcode');
+  const nick = normalizeText(nickInput ? nickInput.value : '');
+  const code = normalizeText(codeInput ? codeInput.value : '').toUpperCase();
+
+  if (!nick) {
+    playSound('alert');
+    showToast('ニックネームを入力してください', 'error');
+    return;
+  }
+  if (!code) {
+    playSound('alert');
+    showToast('参加する部屋の合言葉を入力してください', 'error');
+    return;
+  }
+
+  playSound('action');
+  myNickname = nick;
+  roomCode = code;
+  isHost = false;
+  setConnectingUI(true);
+
+  peer = new Peer();
+  peer.on('open', (id) => {
+    myPeerId = id;
+    const conn = peer.connect(ROOM_PREFIX + roomCode, { reliable: true });
+    hostConn = conn;
+
+    const sendJoin = () => {
       try {
-        initAudio();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        if (type === "tap") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
-          osc.start(now);
-          osc.stop(now + 0.08);
-        } else if (type === "action") {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(440, now);
-          osc.frequency.setValueAtTime(660, now + 0.1);
-          gain.gain.setValueAtTime(0.2, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-          osc.start(now);
-          osc.stop(now + 0.25);
-        } else if (type === "warn") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.linearRampToValueAtTime(160, now + 0.3);
-          gain.gain.setValueAtTime(0.2, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-          osc.start(now);
-          osc.stop(now + 0.35);
-        } else if (type === "win") {
-          const notes = [523.25, 659.25, 783.99, 1046.50];
-          notes.forEach((freq, i) => {
-            const o = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            o.type = "triangle";
-            o.connect(g);
-            g.connect(audioCtx.destination);
-            o.frequency.setValueAtTime(freq, now + i * 0.12);
-            g.gain.setValueAtTime(0.22, now + i * 0.12);
-            g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.12 + 0.4);
-            o.start(now + i * 0.12);
-            o.stop(now + i * 0.12 + 0.4);
-          });
-        }
-      } catch (e) {}
-    }
-
-    function toggleMute() {
-      isMuted = !isMuted;
-      const icon = document.getElementById("muteIcon");
-      icon.className = isMuted ? "fa-solid fa-volume-xmark text-rose-600" : "fa-solid fa-volume-high";
-      showToast(isMuted ? "効果音をミュートにしました" : "効果音をオンにしました", "info");
-    }
-
-    // =========================================================================
-    // 3. ユーティリティ & バリデーション
-    // =========================================================================
-    function normalizeText(str) {
-      if (!str) return "";
-      return str
-        .trim()
-        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-        .replace(/\s+/g, "");
-    }
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function showToast(msg, type = "info") {
-      const container = document.getElementById("toastContainer");
-      const el = document.createElement("div");
-      const colors = {
-        info: "bg-slate-800 text-white border-slate-600",
-        success: "bg-emerald-600 text-white border-emerald-400",
-        error: "bg-rose-600 text-white border-rose-400",
-        warn: "bg-amber-500 text-slate-950 border-amber-300"
-      };
-      el.className = `${colors[type] || colors.info} border-2 px-4 py-3 rounded-xl shadow-xl font-bold text-sm transition-all duration-300`;
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = "0";
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
-    }
-
-    function copyRoomCode() {
-      if (!clientState.roomCode) return;
-      navigator.clipboard.writeText(clientState.roomCode).then(() => {
-        playSound("tap");
-        showToast(`合言葉「${clientState.roomCode}」をコピーしました！`, "success");
-      });
-    }
-
-    function openRuleModal() {
-      playSound("tap");
-      document.getElementById("ruleModal").classList.remove("hidden");
-    }
-
-    function closeRuleModal() {
-      playSound("tap");
-      document.getElementById("ruleModal").classList.add("hidden");
-    }
-
-    function formatSeconds(sec) {
-      const s = Math.max(0, sec);
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
-    }
-
-    // =========================================================================
-    // 4. PeerJS 通信 & ホスト権威型状態管理
-    // =========================================================================
-    let peer = null;
-    let hostConn = null;
-    let guestConns = {};
-    let timerIntervalId = null;
-
-    let clientState = {
-      connected: false,
-      isHost: false,
-      myId: "",
-      myName: "",
-      roomCode: "",
-      gameState: null,
-      tempMurdererWeapon: null,
-      tempMurdererEvidence: null,
-      tempAccuseTargetId: null,
-      tempAccuseWeapon: null,
-      tempAccuseEvidence: null,
-      tempWitnessGuessId: null
+        conn.send({ type: 'JOIN_REQUEST', nickname: myNickname });
+      } catch (_) {}
     };
 
-    let masterState = null;
+    conn.on('open', () => {
+      sendJoin();
+      startClientSyncRetry(conn);
+    });
 
-    function createInitialMasterState(roomCode, hostId, hostName) {
-      return {
-        roomCode,
-        hostId,
-        phase: "LOBBY", // LOBBY, NIGHT_MURDERER, NIGHT_CONFIRM, INVESTIGATION, WITNESS_GUESS, GAME_OVER
-        round: 1,
-        rules: {
-          cardsPerPlayer: 4,
-          maxRounds: 3,
-          timerSeconds: 180
-        },
-        remainingSeconds: 180,
-        players: [
-          {
-            id: hostId,
-            name: hostName,
-            role: "INVESTIGATOR",
-            weapons: [],
-            evidences: [],
-            hasBadge: true,
-            confirmedNight: false
-          }
-        ],
-        murdererId: null,
-        accompliceId: null,
-        witnessId: null,
-        solution: null,
-        boardTiles: [],
-        sceneDeck: [],
-        markers: [null, null, null, null, null, null],
-        hintsPublished: false,
-        swappedThisRound: false,
-        lastSwappedIndex: null,
-        actionLog: [],
-        winnerTeam: null,
-        winReason: ""
-      };
-    }
-
-    function startMasterTimerLoop() {
-      if (timerIntervalId) clearInterval(timerIntervalId);
-      timerIntervalId = setInterval(() => {
-        if (!masterState) return;
-        if (masterState.phase === "INVESTIGATION" && masterState.hintsPublished && masterState.rules.timerSeconds > 0) {
-          if (masterState.remainingSeconds > 0) {
-            masterState.remainingSeconds -= 1;
-            broadcastState();
-          }
-        }
-      }, 1000);
-    }
-
-    function createRoom() {
-      const nameInput = normalizeText(document.getElementById("inputName").value);
-      const codeInput = normalizeText(document.getElementById("inputRoomCode").value).toUpperCase();
-
-      if (!nameInput) {
-        showToast("ニックネームを入力してください", "error");
-        return;
+    setTimeout(() => {
+      if (conn.open && !viewState) {
+        sendJoin();
       }
-      if (!codeInput || codeInput.length < 1) {
-        showToast("合言葉を1文字以上入力してください", "error");
-        return;
-      }
+    }, 600);
 
-      playSound("tap");
-      const peerId = `deception-hk-${codeInput}`;
-      peer = new Peer(peerId);
+    conn.on('data', (msg) => {
+      handleClientMessage(msg);
+    });
 
-      peer.on("open", (id) => {
-        clientState.connected = true;
-        clientState.isHost = true;
-        clientState.myId = id;
-        clientState.myName = nameInput;
-        clientState.roomCode = codeInput;
+    conn.on('close', () => {
+      if (clientSyncRetryTimer) clearInterval(clientSyncRetryTimer);
+      playSound('alert');
+      showToast('ホストとの接続が切断されました', 'error');
+      viewState = null;
+      lastRenderedSignature = '';
+      renderAll();
+    });
+  });
 
-        masterState = createInitialMasterState(codeInput, id, nameInput);
-        startMasterTimerLoop();
-        updateHeaderRoomUI();
+  peer.on('error', (err) => {
+    setConnectingUI(false);
+    playSound('alert');
+    if (err.type === 'peer-unavailable') {
+      showToast(`合言葉「${roomCode}」の部屋が見つかりません`, 'error');
+    } else {
+      showToast(`通信エラー: ${err.type}`, 'error');
+    }
+  });
+}
+
+function setConnectingUI(connecting) {
+  const btnC = document.getElementById('btn-create-room');
+  const btnJ = document.getElementById('btn-join-room');
+  if (btnC) btnC.disabled = connecting;
+  if (btnJ) btnJ.disabled = connecting;
+}
+
+function updateHeaderRoomUI() {
+  const badge = document.getElementById('header-room-badge');
+  const codeEl = document.getElementById('header-room-code');
+  const copyBtn = document.getElementById('btn-copy-room');
+  if (badge) badge.classList.remove('hidden');
+  if (codeEl) codeEl.textContent = roomCode;
+  if (copyBtn) copyBtn.classList.remove('hidden');
+}
+
+/**
+ * ============================================================================
+ * 4. ホスト権威ゲームロジック
+ * ============================================================================
+ */
+function initMasterState() {
+  masterState = {
+    phase: 'LOBBY',
+    players: [
+      { id: myPeerId, nickname: myNickname, team: 'WHITE', isHost: true, connected: true }
+    ],
+    round: 1,
+    maxRounds: 8,
+    firstTeam: 'WHITE',
+    turnHalf: 'FIRST',
+    activeTeam: 'WHITE',
+    usedWordsHistory: new Set(),
+    teamChats: { WHITE: [], BLACK: [] },
+    teams: {
+      WHITE: createEmptyTeamData(),
+      BLACK: createEmptyTeamData()
+    },
+    winner: null,
+    winReason: '',
+    lastTurnSummary: null,
+    pendingNextAction: null
+  };
+}
+
+function createEmptyTeamData() {
+  return {
+    keywords: [],
+    deck: [],
+    interceptTokens: 0,
+    miscommTokens: 0,
+    encryptorIndex: 0,
+    currentEncryptorId: null,
+    currentEncryptorName: '',
+    currentCode: null,
+    currentClues: null,
+    cluesSubmitted: false,
+    decryptGuess: null,
+    decryptSubmitted: false,
+    interceptDraft: [1, 2, 3],
+    interceptLastEditor: '',
+    interceptGuess: null,
+    interceptSubmitted: false,
+    history: []
+  };
+}
+
+function setupHostListeners() {
+  peer.on('connection', (conn) => {
+    const registerConn = () => {
+      clientConns[conn.peer] = conn;
+      conn.send({
+        type: 'SYNC_STATE',
+        state: buildMaskedStateFor(conn.peer)
+      });
+    };
+
+    conn.on('open', registerConn);
+    if (conn.open) registerConn();
+
+    conn.on('data', (msg) => {
+      clientConns[conn.peer] = conn;
+      handleHostMessage(conn, msg);
+    });
+
+    conn.on('close', () => {
+      const p = masterState.players.find(pl => pl.id === conn.peer);
+      if (p) {
+        p.connected = false;
+        delete clientConns[conn.peer];
         broadcastState();
-        showToast(`部屋「${codeInput}」を作成しました！`, "success");
-      });
+      }
+    });
+  });
+}
 
-      peer.on("connection", (conn) => {
-        conn.on("open", () => {
-          guestConns[conn.peer] = conn;
-        });
-        conn.on("data", (data) => {
-          handleClientAction(conn.peer, data);
-        });
-        conn.on("close", () => {
-          delete guestConns[conn.peer];
-          handlePlayerDisconnect(conn.peer);
-        });
-      });
+function sendActionToHost(actionObj) {
+  if (isHost) {
+    processHostAction(myPeerId, actionObj);
+  } else if (hostConn && hostConn.open) {
+    hostConn.send(actionObj);
+  }
+}
 
-      peer.on("error", (err) => {
-        console.error(err);
-        if (err.type === "unavailable-id") {
-          showToast("その合言葉は既に使用されています。別の合言葉にするか「部屋に入る」を押してください。", "error");
-        } else {
-          showToast("通信エラーが発生しました: " + err.type, "error");
+function handleHostMessage(conn, msg) {
+  if (!msg || typeof msg !== 'object') return;
+
+  if (msg.type === 'REQUEST_SYNC') {
+    const existing = masterState.players.find(p => p.id === conn.peer)
+      || (msg.nickname ? masterState.players.find(p => p.nickname === normalizeText(msg.nickname)) : null);
+    if (existing) {
+      existing.id = conn.peer;
+      existing.connected = true;
+      clientConns[conn.peer] = conn;
+    }
+    conn.send({
+      type: 'SYNC_STATE',
+      state: buildMaskedStateFor(conn.peer)
+    });
+    return;
+  }
+
+  if (msg.type === 'JOIN_REQUEST') {
+    const nick = normalizeText(msg.nickname) || 'ゲスト';
+    const existingByNick = masterState.players.find(p => p.nickname === nick);
+    if (existingByNick) {
+      existingByNick.id = conn.peer;
+      existingByNick.connected = true;
+      clientConns[conn.peer] = conn;
+      broadcastState();
+      return;
+    }
+
+    if (masterState.phase !== 'LOBBY') {
+      conn.send({ type: 'ERROR', message: '既にゲームが進行中です' });
+      return;
+    }
+    if (masterState.players.length >= 8) {
+      conn.send({ type: 'ERROR', message: '満員（最大8人）のため入室できません' });
+      return;
+    }
+    clientConns[conn.peer] = conn;
+    const wCount = masterState.players.filter(p => p.team === 'WHITE').length;
+    const bCount = masterState.players.filter(p => p.team === 'BLACK').length;
+    masterState.players.push({
+      id: conn.peer,
+      nickname: nick,
+      team: wCount <= bCount ? 'WHITE' : 'BLACK',
+      isHost: false,
+      connected: true
+    });
+    broadcastState();
+    return;
+  }
+
+  processHostAction(conn.peer, msg);
+}
+
+function computeStateSignature(st) {
+  if (!st) return '';
+  const defKey = st.activeTeam === 'WHITE' ? 'BLACK' : 'WHITE';
+  const defDraft = st.teams && st.teams[defKey] ? JSON.stringify(st.teams[defKey].interceptDraft) : '';
+  const chatLen = st.myTeamChat ? st.myTeamChat.length : 0;
+  const playersSig = (st.players || []).map(p => `${p.id}:${p.team}:${p.connected ? 1 : 0}`).join(',');
+  const wSig = st.teams && st.teams.WHITE ? `${st.teams.WHITE.interceptTokens}-${st.teams.WHITE.miscommTokens}-${st.teams.WHITE.decryptSubmitted}-${st.teams.WHITE.interceptSubmitted}-${st.teams.WHITE.history.length}` : '';
+  const bSig = st.teams && st.teams.BLACK ? `${st.teams.BLACK.interceptTokens}-${st.teams.BLACK.miscommTokens}-${st.teams.BLACK.decryptSubmitted}-${st.teams.BLACK.interceptSubmitted}-${st.teams.BLACK.history.length}` : '';
+  return `${st.phase}|${st.round}|${st.turnHalf}|${st.activeTeam}|${st.firstTeam}|${chatLen}|${defDraft}|${playersSig}|${wSig}|${bSig}`;
+}
+
+function handleClientMessage(msg) {
+  if (!msg || typeof msg !== 'object') return;
+  if (msg.type === 'ERROR') {
+    playSound('alert');
+    showToast(msg.message, 'error');
+    return;
+  }
+  if (msg.type === 'SYNC_STATE' && msg.state) {
+    if (clientSyncRetryTimer) {
+      clearInterval(clientSyncRetryTimer);
+      clientSyncRetryTimer = null;
+    }
+    setConnectingUI(false);
+
+    const prevPhase = viewState ? viewState.phase : null;
+    const prevActive = viewState ? viewState.activeTeam : null;
+    const prevRound = viewState ? viewState.round : null;
+    const prevTurnHalf = viewState ? viewState.turnHalf : null;
+    const prevChatLen = viewState && viewState.myTeamChat ? viewState.myTeamChat.length : 0;
+
+    const nextSig = computeStateSignature(msg.state);
+    viewState = msg.state;
+    updateHeaderRoomUI();
+
+    const newChatLen = viewState.myTeamChat ? viewState.myTeamChat.length : 0;
+    if (newChatLen > prevChatLen && prevPhase !== null) {
+      playSound('tap');
+    }
+
+    const stateChanged = (
+      prevPhase !== viewState.phase ||
+      prevActive !== viewState.activeTeam ||
+      prevRound !== viewState.round ||
+      prevTurnHalf !== viewState.turnHalf
+    );
+
+    if (stateChanged) {
+      resetLocalDraftForPhase(viewState.phase);
+      if (viewState.phase === 'GAME_OVER') {
+        playSound('win');
+        triggerConfetti();
+      } else if (viewState.phase === 'TURN_RESULT' || viewState.phase === 'TURN_GUESS' || viewState.phase === 'TURN_CLUE') {
+        playSound('action');
+      }
+    }
+
+    if (nextSig !== lastRenderedSignature) {
+      lastRenderedSignature = nextSig;
+      renderAll();
+      scrollChatToBottom();
+    }
+  }
+}
+
+function processHostAction(senderId, action) {
+  const player = masterState.players.find(p => p.id === senderId);
+  if (!player) return;
+
+  if (action.type === 'SEND_TEAM_CHAT') {
+    const text = normalizeText(action.text || '');
+    if (!text || text.length > 140) return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    masterState.teamChats[player.team].push({
+      id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      senderId: player.id,
+      senderName: player.nickname,
+      text,
+      time: `${hh}:${mm}`
+    });
+    if (masterState.teamChats[player.team].length > 100) {
+      masterState.teamChats[player.team].shift();
+    }
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'SWITCH_TEAM') {
+    if (masterState.phase !== 'LOBBY') return;
+    if (action.team !== 'WHITE' && action.team !== 'BLACK') return;
+    player.team = action.team;
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'AUTO_ASSIGN_TEAMS') {
+    if (!player.isHost || masterState.phase !== 'LOBBY') return;
+    const shuffled = shuffleArray(masterState.players);
+    shuffled.forEach((p, idx) => {
+      p.team = idx % 2 === 0 ? 'WHITE' : 'BLACK';
+    });
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'SET_FIRST_TEAM') {
+    if (!player.isHost || masterState.phase !== 'LOBBY') return;
+    if (action.team === 'WHITE' || action.team === 'BLACK') {
+      masterState.firstTeam = action.team;
+      broadcastState();
+    }
+    return;
+  }
+
+  if (action.type === 'START_GAME') {
+    if (!player.isHost || masterState.phase !== 'LOBBY') return;
+    const wPlayers = masterState.players.filter(p => p.team === 'WHITE');
+    const bPlayers = masterState.players.filter(p => p.team === 'BLACK');
+    const total = masterState.players.length;
+
+    if (total < 3 || total > 8) {
+      sendErrorTo(senderId, 'プレイ人数は3〜8人である必要があります');
+      return;
+    }
+    if (wPlayers.length === 0 || bPlayers.length === 0) {
+      sendErrorTo(senderId, '両チームに最低1人ずつ配置してください');
+      return;
+    }
+    if (total >= 4 && (wPlayers.length < 2 || bPlayers.length < 2)) {
+      sendErrorTo(senderId, '4人以上の場合は両チームとも2人以上にしてください');
+      return;
+    }
+
+    startNewGame();
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'SUBMIT_TURN_CLUES') {
+    if (masterState.phase !== 'TURN_CLUE') return;
+    const activeKey = masterState.activeTeam;
+    if (player.team !== activeKey) {
+      sendErrorTo(senderId, '現在は相手チームがヒントを作成するターンです');
+      return;
+    }
+    const tData = masterState.teams[activeKey];
+    if (tData.currentEncryptorId !== senderId) {
+      sendErrorTo(senderId, 'あなたは現在の暗号作成者（親）ではありません');
+      return;
+    }
+    if (tData.cluesSubmitted) return;
+
+    const rawClues = Array.isArray(action.clues) ? action.clues : [];
+    if (rawClues.length !== 3) return;
+    const normalizedClues = rawClues.map(c => normalizeText(c));
+
+    if (normalizedClues.some(c => c.length === 0 || c.length > 24)) {
+      sendErrorTo(senderId, '3つのヒントすべてを1〜24文字で入力してください');
+      return;
+    }
+
+    const lowerKeywords = tData.keywords.map(k => k.toLowerCase());
+    for (let clue of normalizedClues) {
+      const lc = clue.toLowerCase();
+      for (let kw of lowerKeywords) {
+        if (lc === kw || lc.includes(kw) || kw.includes(lc)) {
+          sendErrorTo(senderId, `禁止ヒント警告：「${clue}」はキーワード「${kw}」と重複・包含しています`);
+          return;
         }
-      });
+      }
     }
 
-    function joinRoom() {
-      const nameInput = normalizeText(document.getElementById("inputName").value);
-      const codeInput = normalizeText(document.getElementById("inputRoomCode").value).toUpperCase();
-
-      if (!nameInput) {
-        showToast("ニックネームを入力してください", "error");
+    const pastClues = tData.history.flatMap(h => h.clues.map(c => c.toLowerCase()));
+    for (let clue of normalizedClues) {
+      if (pastClues.includes(clue.toLowerCase())) {
+        sendErrorTo(senderId, `「${clue}」は過去のラウンドで既に使用されています`);
         return;
       }
-      if (!codeInput || codeInput.length < 1) {
-        showToast("合言葉を1文字以上入力してください", "error");
-        return;
-      }
-
-      playSound("tap");
-      peer = new Peer();
-
-      peer.on("open", (myId) => {
-        clientState.myId = myId;
-        clientState.myName = nameInput;
-        clientState.roomCode = codeInput;
-
-        const hostPeerId = `deception-hk-${codeInput}`;
-        hostConn = peer.connect(hostPeerId, { reliable: true });
-
-        hostConn.on("open", () => {
-          clientState.connected = true;
-          clientState.isHost = false;
-          updateHeaderRoomUI();
-          sendToHost({ type: "JOIN", name: nameInput });
-        });
-
-        hostConn.on("data", (data) => {
-          if (data.type === "SYNC_STATE") {
-            const prevPhase = clientState.gameState ? clientState.gameState.phase : null;
-            clientState.gameState = data.state;
-            if (prevPhase !== data.state.phase) {
-              onPhaseChangedClient(data.state.phase);
-            }
-            renderAll();
-          } else if (data.type === "ERROR_MSG") {
-            playSound("warn");
-            showToast(data.message, "error");
-          } else if (data.type === "INFO_MSG") {
-            playSound("action");
-            showToast(data.message, "info");
-          }
-        });
-
-        hostConn.on("close", () => {
-          showToast("ホストとの接続が切れました", "error");
-          clientState.connected = false;
-          renderAll();
-        });
-      });
-
-      peer.on("error", (err) => {
-        console.error(err);
-        showToast("部屋が見つからないか接続に失敗しました", "error");
-      });
     }
 
-    function updateHeaderRoomUI() {
-      const badge = document.getElementById("headerRoomBadge");
-      const codeSpan = document.getElementById("headerRoomCode");
-      if (clientState.connected) {
-        badge.classList.remove("hidden");
-        badge.classList.add("flex");
-        codeSpan.textContent = clientState.roomCode;
-      }
+    tData.currentClues = normalizedClues;
+    tData.cluesSubmitted = true;
+
+    advanceToTurnGuessPhase();
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'SUBMIT_DECRYPT_GUESS') {
+    if (masterState.phase !== 'TURN_GUESS') return;
+    const activeKey = masterState.activeTeam;
+    if (player.team !== activeKey) {
+      sendErrorTo(senderId, '解読を回答できるのはヒントを出したチームのメンバーのみです');
+      return;
+    }
+    const tData = masterState.teams[activeKey];
+    if (tData.currentEncryptorId === senderId) {
+      sendErrorTo(senderId, '親は自チームの解読を回答できません');
+      return;
+    }
+    if (tData.decryptSubmitted) return;
+
+    const guess = validateCodeGuess(action.guess);
+    if (!guess) {
+      sendErrorTo(senderId, '1〜4の異なる3つの数字を選択してください');
+      return;
     }
 
-    function sendToHost(payload) {
-      if (clientState.isHost) {
-        handleClientAction(clientState.myId, payload);
-      } else if (hostConn && hostConn.open) {
-        hostConn.send(payload);
-      }
+    tData.decryptGuess = guess;
+    tData.decryptSubmitted = true;
+
+    checkTurnGuessComplete();
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'UPDATE_INTERCEPT_DRAFT') {
+    if (masterState.phase !== 'TURN_GUESS' || masterState.round < 2) return;
+    const activeKey = masterState.activeTeam;
+    const defendingKey = activeKey === 'WHITE' ? 'BLACK' : 'WHITE';
+    if (player.team !== defendingKey) return;
+
+    const defData = masterState.teams[defendingKey];
+    if (defData.interceptSubmitted) return;
+
+    const slotIdx = Number(action.slotIdx);
+    const val = Number(action.val);
+    if (![0, 1, 2].includes(slotIdx) || ![1, 2, 3, 4].includes(val)) return;
+
+    const nextDraft = Array.isArray(defData.interceptDraft) ? [...defData.interceptDraft] : [1, 2, 3];
+    nextDraft[slotIdx] = val;
+    defData.interceptDraft = nextDraft;
+    defData.interceptLastEditor = player.nickname;
+
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'SUBMIT_INTERCEPT_GUESS') {
+    if (masterState.phase !== 'TURN_GUESS' || masterState.round < 2) return;
+    const activeKey = masterState.activeTeam;
+    const defendingKey = activeKey === 'WHITE' ? 'BLACK' : 'WHITE';
+    if (player.team !== defendingKey) {
+      sendErrorTo(senderId, '盗聴を回答できるのは相手チームのメンバーのみです');
+      return;
+    }
+    const defData = masterState.teams[defendingKey];
+    if (defData.interceptSubmitted) return;
+
+    const candidate = action.guess ? action.guess : defData.interceptDraft;
+    const guess = validateCodeGuess(candidate);
+    if (!guess) {
+      sendErrorTo(senderId, '1〜4の異なる3つの数字を選択してください');
+      return;
     }
 
-    function handlePlayerDisconnect(peerId) {
-      if (!masterState) return;
-      const p = masterState.players.find(pl => pl.id === peerId);
-      if (!p) return;
-      if (masterState.phase === "LOBBY") {
-        masterState.players = masterState.players.filter(pl => pl.id !== peerId);
-        broadcastState();
+    defData.interceptDraft = [...guess];
+    defData.interceptGuess = guess;
+    defData.interceptLastEditor = player.nickname;
+    defData.interceptSubmitted = true;
+
+    checkTurnGuessComplete();
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'NEXT_STEP_AFTER_TURN') {
+    if (!player.isHost || masterState.phase !== 'TURN_RESULT') return;
+    proceedAfterTurnResult();
+    broadcastState();
+    return;
+  }
+
+  if (action.type === 'RETURN_TO_LOBBY') {
+    if (!player.isHost || masterState.phase !== 'GAME_OVER') return;
+    masterState.phase = 'LOBBY';
+    masterState.round = 1;
+    masterState.winner = null;
+    masterState.winReason = '';
+    masterState.pendingNextAction = null;
+    broadcastState();
+    return;
+  }
+}
+
+function sendErrorTo(targetId, message) {
+  if (targetId === myPeerId) {
+    playSound('alert');
+    showToast(message, 'error');
+  } else if (clientConns[targetId]) {
+    clientConns[targetId].send({ type: 'ERROR', message });
+  }
+}
+
+function validateCodeGuess(arr) {
+  if (!Array.isArray(arr) || arr.length !== 3) return null;
+  const nums = arr.map(Number);
+  if (nums.some(n => ![1, 2, 3, 4].includes(n))) return null;
+  if (new Set(nums).size !== 3) return null;
+  return nums;
+}
+
+function startNewGame() {
+  let availableWords = KEYWORD_DICTIONARY.filter(w => !masterState.usedWordsHistory.has(w));
+  if (availableWords.length < 8) {
+    masterState.usedWordsHistory.clear();
+    availableWords = [...KEYWORD_DICTIONARY];
+  }
+  const shuffledWords = shuffleArray(availableWords);
+  const selected8 = shuffledWords.slice(0, 8);
+  selected8.forEach(w => masterState.usedWordsHistory.add(w));
+
+  const whiteWords = selected8.slice(0, 4);
+  const blackWords = selected8.slice(4, 8);
+
+  masterState.round = 1;
+  masterState.winner = null;
+  masterState.winReason = '';
+  masterState.lastTurnSummary = null;
+  masterState.pendingNextAction = null;
+  masterState.teamChats = { WHITE: [], BLACK: [] };
+
+  ['WHITE', 'BLACK'].forEach(tKey => {
+    const t = masterState.teams[tKey];
+    t.keywords = tKey === 'WHITE' ? whiteWords : blackWords;
+    t.deck = shuffleArray(generateAllCodeCards());
+    t.interceptTokens = 0;
+    t.miscommTokens = 0;
+    t.encryptorIndex = 0;
+    t.history = [];
+    t.interceptDraft = [1, 2, 3];
+    t.interceptLastEditor = '';
+    t.interceptGuess = null;
+    t.interceptSubmitted = false;
+  });
+
+  setupTurn(1, 'FIRST');
+}
+
+function setupTurn(roundNum, turnHalf) {
+  masterState.round = roundNum;
+  masterState.turnHalf = turnHalf;
+  const firstTeam = masterState.firstTeam;
+  const secondTeam = firstTeam === 'WHITE' ? 'BLACK' : 'WHITE';
+  const activeKey = turnHalf === 'FIRST' ? firstTeam : secondTeam;
+  const defendingKey = activeKey === 'WHITE' ? 'BLACK' : 'WHITE';
+
+  masterState.activeTeam = activeKey;
+  masterState.phase = 'TURN_CLUE';
+  masterState.pendingNextAction = null;
+
+  const activeTeamData = masterState.teams[activeKey];
+  const defendingTeamData = masterState.teams[defendingKey];
+
+  const activeMembers = masterState.players.filter(p => p.team === activeKey);
+  const encPlayer = activeMembers[activeTeamData.encryptorIndex % activeMembers.length];
+  activeTeamData.currentEncryptorId = encPlayer.id;
+  activeTeamData.currentEncryptorName = encPlayer.nickname;
+
+  if (activeTeamData.deck.length === 0) {
+    activeTeamData.deck = shuffleArray(generateAllCodeCards());
+  }
+  activeTeamData.currentCode = activeTeamData.deck.pop();
+  activeTeamData.currentClues = null;
+  activeTeamData.cluesSubmitted = false;
+  activeTeamData.decryptGuess = null;
+  activeTeamData.decryptSubmitted = false;
+
+  defendingTeamData.interceptDraft = [1, 2, 3];
+  defendingTeamData.interceptLastEditor = '';
+  defendingTeamData.interceptGuess = null;
+  defendingTeamData.interceptSubmitted = false;
+}
+
+function advanceToTurnGuessPhase() {
+  masterState.phase = 'TURN_GUESS';
+  const activeKey = masterState.activeTeam;
+  const defendingKey = activeKey === 'WHITE' ? 'BLACK' : 'WHITE';
+  const activeData = masterState.teams[activeKey];
+  const defendingData = masterState.teams[defendingKey];
+  const activeMembers = masterState.players.filter(p => p.team === activeKey);
+
+  if (activeMembers.length === 1) {
+    activeData.decryptGuess = null;
+    activeData.decryptSubmitted = true;
+  }
+
+  if (masterState.round === 1) {
+    defendingData.interceptGuess = null;
+    defendingData.interceptSubmitted = true;
+  }
+
+  checkTurnGuessComplete();
+}
+
+function checkTurnGuessComplete() {
+  const activeKey = masterState.activeTeam;
+  const defendingKey = activeKey === 'WHITE' ? 'BLACK' : 'WHITE';
+  const activeData = masterState.teams[activeKey];
+  const defendingData = masterState.teams[defendingKey];
+
+  if (activeData.decryptSubmitted && defendingData.interceptSubmitted) {
+    evaluateTurnResult();
+  }
+}
+
+function arraysEqual(a, b) {
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  return a.every((v, i) => v === b[i]);
+}
+
+function evaluateTurnResult() {
+  const activeKey = masterState.activeTeam;
+  const defendingKey = activeKey === 'WHITE' ? 'BLACK' : 'WHITE';
+  const activeData = masterState.teams[activeKey];
+  const defendingData = masterState.teams[defendingKey];
+  const activeMembers = masterState.players.filter(p => p.team === activeKey);
+
+  const decryptSkipped = activeMembers.length === 1;
+  const decryptOk = decryptSkipped ? true : arraysEqual(activeData.decryptGuess, activeData.currentCode);
+  if (!decryptSkipped && !decryptOk) {
+    activeData.miscommTokens += 1;
+  }
+
+  let interceptOk = false;
+  if (masterState.round >= 2) {
+    interceptOk = arraysEqual(defendingData.interceptGuess, activeData.currentCode);
+    if (interceptOk) {
+      defendingData.interceptTokens += 1;
+    }
+  }
+
+  activeData.history.push({
+    round: masterState.round,
+    encryptorName: activeData.currentEncryptorName || '',
+    code: [...activeData.currentCode],
+    clues: [...activeData.currentClues],
+    decryptGuess: activeData.decryptGuess ? [...activeData.decryptGuess] : null,
+    decryptOk,
+    decryptSkipped,
+    interceptGuessByEnemy: defendingData.interceptGuess ? [...defendingData.interceptGuess] : null,
+    interceptOkByEnemy: interceptOk
+  });
+
+  const activeName = activeKey === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+  const defendingName = defendingKey === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+
+  let immediateOutcome = null;
+  if (defendingData.interceptTokens >= 2) {
+    immediateOutcome = {
+      winner: defendingKey,
+      reason: `${defendingName}が傍受トークンを2個獲得し、勝利しました！`
+    };
+  } else if (activeData.miscommTokens >= 2) {
+    immediateOutcome = {
+      winner: defendingKey,
+      reason: `${activeName}がミス通信トークンを2個受け取ったため、${defendingName}の勝利です！`
+    };
+  }
+
+  if (immediateOutcome) {
+    masterState.winner = immediateOutcome.winner;
+    masterState.winReason = immediateOutcome.reason;
+    masterState.pendingNextAction = 'GAME_OVER';
+  } else if (masterState.turnHalf === 'FIRST') {
+    masterState.pendingNextAction = 'SECOND_TURN';
+  } else if (masterState.round >= masterState.maxRounds) {
+    masterState.pendingNextAction = 'GAME_OVER';
+  } else {
+    masterState.pendingNextAction = 'NEXT_ROUND';
+  }
+
+  masterState.lastTurnSummary = {
+    round: masterState.round,
+    turnHalf: masterState.turnHalf,
+    activeTeam: activeKey,
+    defendingTeam: defendingKey,
+    code: [...activeData.currentCode],
+    clues: [...activeData.currentClues],
+    decryptSkipped,
+    decryptGuess: activeData.decryptGuess ? [...activeData.decryptGuess] : null,
+    decryptOk,
+    interceptGuess: defendingData.interceptGuess ? [...defendingData.interceptGuess] : null,
+    interceptOk,
+    decidedImmediately: Boolean(immediateOutcome)
+  };
+
+  masterState.phase = 'TURN_RESULT';
+}
+
+function proceedAfterTurnResult() {
+  const nextAct = masterState.pendingNextAction;
+
+  if (nextAct === 'GAME_OVER') {
+    if (!masterState.winner) {
+      const w = masterState.teams.WHITE;
+      const b = masterState.teams.BLACK;
+      const wScore = w.interceptTokens - w.miscommTokens;
+      const bScore = b.interceptTokens - b.miscommTokens;
+      if (wScore > bScore) {
+        masterState.winner = 'WHITE';
+        masterState.winReason = `第${masterState.maxRounds}ラウンド終了・ポイント判定（白 ${wScore}点 vs 黒 ${bScore}点）によりホワイトチームの勝利です！`;
+      } else if (bScore > wScore) {
+        masterState.winner = 'BLACK';
+        masterState.winReason = `第${masterState.maxRounds}ラウンド終了・ポイント判定（黒 ${bScore}点 vs 白 ${wScore}点）によりブラックチームの勝利です！`;
       } else {
-        addLog(`⚠️ ${p.name} の接続が切れました。`);
-        broadcastState();
+        masterState.winner = 'DRAW';
+        masterState.winReason = `第${masterState.maxRounds}ラウンド終了・ポイント（白 ${wScore}点 vs 黒 ${bScore}点）が同点のため、引き分け（DRAW）で終了です！`;
       }
     }
+    masterState.phase = 'GAME_OVER';
+    return;
+  }
 
-    // =========================================================================
-    // 5. ホスト権威：厳格な秘匿情報マスキング（他人の役職は絶対に隠す）
-    // =========================================================================
-    function maskStateForPlayer(state, targetId) {
-      const me = state.players.find(p => p.id === targetId);
-      const myRole = me ? me.role : "INVESTIGATOR";
-      const isGameOver = state.phase === "GAME_OVER";
+  if (nextAct === 'SECOND_TURN') {
+    setupTurn(masterState.round, 'SECOND');
+    return;
+  }
 
-      // ロビー中は「自分の役職」のみ表示し、他人の役職は一切表示しない（ホストでも他人は見れない）
-      // ゲーム中は「自分の役職」のみ表示（他人の役職はゲーム終了まで完全秘匿）
-      const maskedPlayers = state.players.map(p => {
-        let visibleRole = null;
-        if (isGameOver || p.id === targetId) {
-          visibleRole = p.role;
-        }
-        return {
-          id: p.id,
-          name: p.name,
-          role: visibleRole,
-          weapons: p.weapons,
-          evidences: p.evidences,
-          hasBadge: p.hasBadge,
-          confirmedNight: p.confirmedNight
-        };
-      });
+  masterState.teams.WHITE.encryptorIndex += 1;
+  masterState.teams.BLACK.encryptorIndex += 1;
+  setupTurn(masterState.round + 1, 'FIRST');
+}
 
-      // 正解カード：ゲーム終了時、または本人が「法医学者・殺人犯・共犯者」のときのみ
-      let visibleSolution = null;
-      if (isGameOver || myRole === "FORENSIC" || myRole === "MURDERER" || myRole === "ACCOMPLICE") {
-        visibleSolution = state.solution ? { ...state.solution } : null;
-      }
+/**
+ * ============================================================================
+ * 5. 秘匿情報マスキング
+ * ============================================================================
+ */
+function buildMaskedStateFor(recipientId) {
+  const recipient = masterState.players.find(p => p.id === recipientId);
+  const myTeam = recipient ? recipient.team : 'WHITE';
+  const isGameOver = masterState.phase === 'GAME_OVER';
+  const activeKey = masterState.activeTeam;
+  const defendingKey = activeKey === 'WHITE' ? 'BLACK' : 'WHITE';
 
-      // 殺人犯ID：ゲーム終了時、または本人が「法医学者・殺人犯・共犯者」のときのみ
-      let visibleMurdererId = null;
-      if (isGameOver || myRole === "FORENSIC" || myRole === "MURDERER" || myRole === "ACCOMPLICE") {
-        visibleMurdererId = state.murdererId;
-      }
+  const maskTeam = (tKey) => {
+    const t = masterState.teams[tKey];
+    const isMyTeam = (myTeam === tKey);
+    const isActiveTurnTeam = (activeKey === tKey);
+    const amIEncryptor = (isActiveTurnTeam && t.currentEncryptorId === recipientId);
 
-      // 目撃者用：殺人犯と共犯者のID配列（区別がつかないようにソート）
-      let witnessSuspectIds = [];
-      if (myRole === "WITNESS" || isGameOver) {
-        const suspects = [];
-        if (state.murdererId) suspects.push(state.murdererId);
-        if (state.accompliceId) suspects.push(state.accompliceId);
-        witnessSuspectIds = suspects.sort();
-      }
+    const visibleKeywords = (isMyTeam || isGameOver) ? [...t.keywords] : null;
 
-      return {
-        roomCode: state.roomCode,
-        hostId: state.hostId,
-        phase: state.phase,
-        round: state.round,
-        rules: { ...state.rules },
-        remainingSeconds: state.remainingSeconds,
-        myRole: myRole,
-        players: maskedPlayers,
-        murdererId: visibleMurdererId,
-        witnessSuspectIds,
-        solution: visibleSolution,
-        boardTiles: state.boardTiles,
-        markers: state.markers,
-        hintsPublished: state.hintsPublished,
-        swappedThisRound: state.swappedThisRound,
-        actionLog: state.actionLog,
-        winnerTeam: state.winnerTeam,
-        winReason: state.winReason
-      };
+    let visibleCurrentCode = null;
+    if (masterState.phase === 'TURN_RESULT' || isGameOver) {
+      visibleCurrentCode = t.currentCode ? [...t.currentCode] : null;
+    } else if (amIEncryptor) {
+      visibleCurrentCode = t.currentCode ? [...t.currentCode] : null;
     }
 
-    function broadcastState(toastMsg = null) {
-      if (!masterState) return;
-      const prevPhase = clientState.gameState ? clientState.gameState.phase : null;
-      clientState.gameState = maskStateForPlayer(masterState, clientState.myId);
-      if (prevPhase !== clientState.gameState.phase) {
-        onPhaseChangedClient(clientState.gameState.phase);
-      }
-      renderAll();
-      if (toastMsg) showToast(toastMsg, "info");
-
-      Object.entries(guestConns).forEach(([peerId, conn]) => {
-        if (conn && conn.open) {
-          const masked = maskStateForPlayer(masterState, peerId);
-          conn.send({ type: "SYNC_STATE", state: masked });
-          if (toastMsg) {
-            conn.send({ type: "INFO_MSG", message: toastMsg });
-          }
-        }
-      });
+    let visibleCurrentClues = null;
+    if (masterState.phase !== 'TURN_CLUE' && t.currentClues) {
+      visibleCurrentClues = [...t.currentClues];
+    } else if (amIEncryptor && t.currentClues) {
+      visibleCurrentClues = [...t.currentClues];
     }
 
-    function sendErrorTo(peerId, message) {
-      if (peerId === clientState.myId) {
-        playSound("warn");
-        showToast(message, "error");
-      } else if (guestConns[peerId] && guestConns[peerId].open) {
-        guestConns[peerId].send({ type: "ERROR_MSG", message });
-      }
-    }
+    const canSeeInterceptDraft = (tKey === defendingKey && myTeam === defendingKey);
 
-    function addLog(text) {
-      masterState.actionLog.unshift({
-        time: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-        text
-      });
-      if (masterState.actionLog.length > 30) masterState.actionLog.pop();
-    }
+    return {
+      keywords: visibleKeywords,
+      interceptTokens: t.interceptTokens,
+      miscommTokens: t.miscommTokens,
+      currentEncryptorId: t.currentEncryptorId,
+      currentCode: visibleCurrentCode,
+      currentClues: visibleCurrentClues,
+      cluesSubmitted: t.cluesSubmitted,
+      decryptSubmitted: t.decryptSubmitted,
+      interceptDraft: canSeeInterceptDraft && Array.isArray(t.interceptDraft) ? [...t.interceptDraft] : null,
+      interceptLastEditor: canSeeInterceptDraft ? (t.interceptLastEditor || '') : '',
+      interceptSubmitted: t.interceptSubmitted,
+      history: t.history.map(h => ({ ...h }))
+    };
+  };
 
-    // =========================================================================
-    // 6. ホスト権威：アクション処理＆厳密バリデーション
-    // =========================================================================
-    function handleClientAction(senderId, action) {
-      if (!masterState) return;
+  return {
+    phase: masterState.phase,
+    players: masterState.players.map(p => ({ ...p })),
+    round: masterState.round,
+    maxRounds: masterState.maxRounds,
+    firstTeam: masterState.firstTeam,
+    turnHalf: masterState.turnHalf,
+    activeTeam: masterState.activeTeam,
+    pendingNextAction: masterState.pendingNextAction,
+    myTeamChat: masterState.teamChats[myTeam] ? masterState.teamChats[myTeam].map(m => ({ ...m })) : [],
+    teams: {
+      WHITE: maskTeam('WHITE'),
+      BLACK: maskTeam('BLACK')
+    },
+    winner: masterState.winner,
+    winReason: masterState.winReason,
+    lastTurnSummary: masterState.lastTurnSummary
+  };
+}
 
-      if (action.type === "JOIN") {
-        if (masterState.phase !== "LOBBY") {
-          sendErrorTo(senderId, "既にゲームが進行中のため入室できません");
-          return;
-        }
-        if (masterState.players.length >= 12) {
-          sendErrorTo(senderId, "満員（最大12人）のため入室できません");
-          return;
-        }
-        const cleanName = normalizeText(action.name).slice(0, 12) || "捜査官";
-        const exists = masterState.players.find(p => p.id === senderId);
-        if (!exists) {
-          masterState.players.push({
-            id: senderId,
-            name: cleanName,
-            role: "INVESTIGATOR",
-            weapons: [],
-            evidences: [],
-            hasBadge: true,
-            confirmedNight: false
-          });
-        }
-        broadcastState(`${cleanName} が入室しました`);
-        return;
-      }
-
-      if (action.type === "UPDATE_RULES") {
-        if (senderId !== masterState.hostId || masterState.phase !== "LOBBY") return;
-        const cards = Number(action.cardsPerPlayer);
-        const rounds = Number(action.maxRounds);
-        const timer = Number(action.timerSeconds);
-
-        if (Number.isInteger(cards) && cards >= 1 && cards <= 6) {
-          masterState.rules.cardsPerPlayer = cards;
-        }
-        if (Number.isInteger(rounds) && rounds >= 1 && rounds <= 5) {
-          masterState.rules.maxRounds = rounds;
-        }
-        if (Number.isInteger(timer) && timer >= 0 && timer <= 900) {
-          masterState.rules.timerSeconds = timer;
-          masterState.remainingSeconds = timer;
-        }
-        broadcastState();
-        return;
-      }
-
-      // 自分の役職を自分で選ぶ（他人の役職は一切見れない・いじれない）
-      if (action.type === "SET_MY_ROLE") {
-        if (masterState.phase !== "LOBBY") return;
-        const target = masterState.players.find(p => p.id === senderId);
-        if (!target || !ROLE_META[action.role]) return;
-        target.role = action.role;
-        broadcastState();
-        return;
-      }
-
-      // ホストのランダム一括振り分け（結果は各プレイヤーにだけ通知され、ホストにも他人は見えない）
-      if (action.type === "RANDOMIZE_ALL_ROLES") {
-        if (senderId !== masterState.hostId || masterState.phase !== "LOBBY") return;
-        const count = masterState.players.length;
-        if (count < 4) {
-          sendErrorTo(senderId, "ランダム振り分けには4人以上のプレイヤーが必要です");
-          return;
-        }
-        const rolesPool = ["FORENSIC", "MURDERER"];
-        if (count >= 5) rolesPool.push("WITNESS");
-        if (count >= 6) rolesPool.push("ACCOMPLICE");
-        while (rolesPool.length < count) {
-          rolesPool.push("INVESTIGATOR");
-        }
-        const shuffledRoles = shuffleArray(rolesPool);
-        masterState.players.forEach((p, idx) => {
-          p.role = shuffledRoles[idx];
+function pushStateToAllClients() {
+  Object.entries(clientConns).forEach(([peerId, conn]) => {
+    if (conn && conn.open) {
+      try {
+        conn.send({
+          type: 'SYNC_STATE',
+          state: buildMaskedStateFor(peerId)
         });
-        broadcastState("全員に役職をランダム振り分けしました！（各プレイヤーにのみ表示されます）");
-        return;
-      }
+      } catch (_) {}
+    }
+  });
+}
 
-      if (action.type === "START_GAME") {
-        if (senderId !== masterState.hostId || masterState.phase !== "LOBBY") return;
-        const count = masterState.players.length;
-        if (count < 4 || count > 12) {
-          sendErrorTo(senderId, "プレイ人数は4人〜12人である必要があります");
-          return;
-        }
-        const forensics = masterState.players.filter(p => p.role === "FORENSIC");
-        const murderers = masterState.players.filter(p => p.role === "MURDERER");
-        const accomplices = masterState.players.filter(p => p.role === "ACCOMPLICE");
-        const witnesses = masterState.players.filter(p => p.role === "WITNESS");
+function broadcastState() {
+  const prevPhase = viewState ? viewState.phase : null;
+  const prevActive = viewState ? viewState.activeTeam : null;
+  const prevRound = viewState ? viewState.round : null;
+  const prevTurnHalf = viewState ? viewState.turnHalf : null;
 
-        if (forensics.length !== 1) {
-          sendErrorTo(senderId, "「法医学者」がちょうど1人になるように調整してください（現在：" + forensics.length + "人）");
-          return;
-        }
-        if (murderers.length !== 1) {
-          sendErrorTo(senderId, "「殺人犯」がちょうど1人になるように調整してください（現在：" + murderers.length + "人）");
-          return;
-        }
-        if (accomplices.length > 1 || witnesses.length > 1) {
-          sendErrorTo(senderId, "「共犯者」と「目撃者」はそれぞれ最大1人までです");
-          return;
-        }
+  viewState = buildMaskedStateFor(myPeerId);
+  lastRenderedSignature = computeStateSignature(viewState);
 
-        const cardsPerPlayer = masterState.rules.cardsPerPlayer;
-        const needTotalCards = (count - 1) * cardsPerPlayer;
-        if (needTotalCards > WEAPON_CARDS.length || needTotalCards > EVIDENCE_CARDS.length) {
-          sendErrorTo(senderId, "配布枚数がカード上限を超えています");
-          return;
-        }
+  const stateChanged = (
+    prevPhase !== viewState.phase ||
+    prevActive !== viewState.activeTeam ||
+    prevRound !== viewState.round ||
+    prevTurnHalf !== viewState.turnHalf
+  );
 
-        const shuffledWeapons = shuffleArray(WEAPON_CARDS);
-        const shuffledEvidences = shuffleArray(EVIDENCE_CARDS);
-        let wIdx = 0;
-        let eIdx = 0;
+  if (stateChanged) {
+    resetLocalDraftForPhase(viewState.phase);
+    if (viewState.phase === 'GAME_OVER') {
+      playSound('win');
+      triggerConfetti();
+    }
+  }
+  renderAll();
+  scrollChatToBottom();
+  pushStateToAllClients();
+}
 
-        masterState.players.forEach(p => {
-          p.confirmedNight = false;
-          if (p.role === "FORENSIC") {
-            p.weapons = [];
-            p.evidences = [];
-            p.hasBadge = false;
-          } else {
-            p.weapons = shuffledWeapons.slice(wIdx, wIdx + cardsPerPlayer);
-            p.evidences = shuffledEvidences.slice(eIdx, eIdx + cardsPerPlayer);
-            wIdx += cardsPerPlayer;
-            eIdx += cardsPerPlayer;
-            p.hasBadge = true;
-          }
-        });
+function resetLocalDraftForPhase(newPhase) {
+  stopTimer();
+  localDraft.timerRemaining = 45;
+  if (newPhase === 'TURN_CLUE') {
+    localDraft.clues = ['', '', ''];
+  } else if (newPhase === 'TURN_GUESS') {
+    localDraft.decryptGuess = [1, 2, 3];
+  }
+}
 
-        masterState.murdererId = murderers[0].id;
-        masterState.accompliceId = accomplices[0] ? accomplices[0].id : null;
-        masterState.witnessId = witnesses[0] ? witnesses[0].id : null;
-        masterState.solution = null;
+function triggerConfetti() {
+  if (typeof confetti === 'function') {
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+  }
+}
 
-        const locTile = shuffleArray(LOCATION_TILES)[0];
-        const shuffledScenes = shuffleArray(SCENE_TILES);
-        masterState.boardTiles = [
-          CAUSE_TILE,
-          locTile,
-          shuffledScenes[0],
-          shuffledScenes[1],
-          shuffledScenes[2],
-          shuffledScenes[3]
-        ];
-        masterState.sceneDeck = shuffledScenes.slice(4);
-        masterState.markers = [null, null, null, null, null, null];
-        masterState.hintsPublished = false;
-        masterState.swappedThisRound = false;
-        masterState.lastSwappedIndex = null;
-        masterState.round = 1;
-        masterState.remainingSeconds = masterState.rules.timerSeconds;
-        masterState.winnerTeam = null;
-        masterState.winReason = "";
-        masterState.actionLog = [];
+/**
+ * ============================================================================
+ * 6. 例外保護付き 宣言的UIレンダリング（renderAll）
+ * ============================================================================
+ */
+function renderAll() {
+  const root = document.getElementById('app-root');
+  if (!root) return;
 
-        masterState.phase = "NIGHT_MURDERER";
-        addLog(`🌙 夜フェイズ開始（配布枚数：各${cardsPerPlayer}枚／最大${masterState.rules.maxRounds}ラウンド）`);
-        broadcastState("ゲーム開始！まずは夜フェイズです。");
-        return;
-      }
-
-      if (action.type === "MURDERER_SELECT_SOLUTION") {
-        if (masterState.phase !== "NIGHT_MURDERER" || senderId !== masterState.murdererId) return;
-        const murderer = masterState.players.find(p => p.id === senderId);
-        if (!murderer.weapons.includes(action.weapon) || !murderer.evidences.includes(action.evidence)) {
-          sendErrorTo(senderId, "自分の手元にあるカードから選択してください");
-          return;
-        }
-        masterState.solution = {
-          weapon: action.weapon,
-          evidence: action.evidence
-        };
-        murderer.confirmedNight = true;
-        masterState.phase = "NIGHT_CONFIRM";
-        addLog("👁️ 殺人犯が犯行手段を決定しました。全員の確認を待っています。");
-        broadcastState("殺人犯が犯行手段を決定しました！");
-        return;
-      }
-
-      if (action.type === "CONFIRM_NIGHT") {
-        if (masterState.phase !== "NIGHT_CONFIRM") return;
-        const p = masterState.players.find(pl => pl.id === senderId);
-        if (!p || p.confirmedNight) return;
-        p.confirmedNight = true;
-
-        const allConfirmed = masterState.players.every(pl => pl.confirmedNight);
-        if (allConfirmed) {
-          masterState.phase = "INVESTIGATION";
-          masterState.round = 1;
-          masterState.remainingSeconds = masterState.rules.timerSeconds;
-          masterState.hintsPublished = false;
-          addLog("☀️ 第1ラウンド開始！法医学者が弾丸マーカーでヒントを配置しています。");
-          broadcastState("全員の確認が完了！第1ラウンド（捜査フェイズ）開始！");
-        } else {
-          broadcastState();
-        }
-        return;
-      }
-
-      if (action.type === "PLACE_MARKER") {
-        if (masterState.phase !== "INVESTIGATION") return;
-        const sender = masterState.players.find(p => p.id === senderId);
-        if (!sender || sender.role !== "FORENSIC") return;
-        if (masterState.hintsPublished) {
-          sendErrorTo(senderId, "このラウンドのヒントは既に公開済みです");
-          return;
-        }
-
-        const { tileIndex, optionIndex } = action;
-        if (tileIndex < 0 || tileIndex > 5 || optionIndex < 0 || optionIndex > 5) return;
-
-        if (masterState.round >= 2) {
-          if (!masterState.swappedThisRound) {
-            sendErrorTo(senderId, "先に場にある「状況タイル」1枚を新しいタイルと交換してください");
-            return;
-          }
-          if (tileIndex !== masterState.lastSwappedIndex) {
-            sendErrorTo(senderId, "第2ラウンド以降では新しく交換した状況タイルにのみマーカーを置けます");
-            return;
-          }
-        }
-
-        masterState.markers[tileIndex] = optionIndex;
-        broadcastState();
-        return;
-      }
-
-      if (action.type === "SWAP_SCENE_TILE") {
-        if (masterState.phase !== "INVESTIGATION" || masterState.round < 2) return;
-        const sender = masterState.players.find(p => p.id === senderId);
-        if (!sender || sender.role !== "FORENSIC") return;
-        if (masterState.hintsPublished || masterState.swappedThisRound) {
-          sendErrorTo(senderId, "このラウンドでは既にタイルを交換済みです");
-          return;
-        }
-        const idx = action.tileIndex;
-        if (idx < 2 || idx > 5) {
-          sendErrorTo(senderId, "交換できるのは状況タイル（茶色）のみです");
-          return;
-        }
-        if (masterState.sceneDeck.length === 0) {
-          sendErrorTo(senderId, "山札の状況タイルがなくなりました");
-          return;
-        }
-
-        const nextTile = masterState.sceneDeck.shift();
-        const oldTitle = masterState.boardTiles[idx].title;
-        masterState.boardTiles[idx] = nextTile;
-        masterState.markers[idx] = null;
-        masterState.swappedThisRound = true;
-        masterState.lastSwappedIndex = idx;
-
-        addLog(`🔄 法医学者が状況タイル「${oldTitle}」を破棄し、新タイル「${nextTile.title}」を出しました。`);
-        broadcastState(`新しい状況タイル「${nextTile.title}」が出ました！`);
-        return;
-      }
-
-      if (action.type === "PUBLISH_HINTS") {
-        if (masterState.phase !== "INVESTIGATION" || masterState.hintsPublished) return;
-        const sender = masterState.players.find(p => p.id === senderId);
-        if (!sender || sender.role !== "FORENSIC") return;
-
-        if (masterState.markers.some(m => m === null)) {
-          sendErrorTo(senderId, "6枚のタイルすべてに弾丸マーカーを配置してください");
-          return;
-        }
-
-        masterState.hintsPublished = true;
-        masterState.remainingSeconds = masterState.rules.timerSeconds;
-        addLog(`📌 第${masterState.round}ラウンドのヒントが公開されました！議論を開始してください。`);
-        broadcastState(`第${masterState.round}ラウンドのヒントが公開されました！`);
-        return;
-      }
-
-      if (action.type === "ACCUSE") {
-        if (masterState.phase !== "INVESTIGATION" || !masterState.hintsPublished) {
-          sendErrorTo(senderId, "ヒント公開後のみ解決の宣言ができます");
-          return;
-        }
-        const accuser = masterState.players.find(p => p.id === senderId);
-        if (!accuser || accuser.role === "FORENSIC" || !accuser.hasBadge) {
-          sendErrorTo(senderId, "捜査官バッジを持っていないため宣言できません");
-          return;
-        }
-        const suspect = masterState.players.find(p => p.id === action.targetId);
-        if (!suspect || suspect.role === "FORENSIC") {
-          sendErrorTo(senderId, "有効な容疑者を選択してください");
-          return;
-        }
-        if (!suspect.weapons.includes(action.weapon) || !suspect.evidences.includes(action.evidence)) {
-          sendErrorTo(senderId, "選択されたカードが容疑者の手元に存在しません");
-          return;
-        }
-
-        accuser.hasBadge = false;
-
-        const isCorrect =
-          suspect.id === masterState.murdererId &&
-          action.weapon === masterState.solution.weapon &&
-          action.evidence === masterState.solution.evidence;
-
-        if (isCorrect) {
-          addLog(`🚨 【解決の宣言・的中！】${accuser.name} が ${suspect.name} の犯行（凶器：${action.weapon} ／ 証拠：${action.evidence}）を見破りました！`);
-          if (masterState.witnessId) {
-            masterState.phase = "WITNESS_GUESS";
-            addLog("👁️ 目撃者ルール発動：殺人犯は「目撃者」を1人指名してください！");
-            broadcastState("正解的中！しかし目撃者が存在するため、殺人犯の逆転指名へ移行します！");
-          } else {
-            masterState.phase = "GAME_OVER";
-            masterState.winnerTeam = "INVESTIGATOR";
-            masterState.winReason = `${accuser.name} が殺人犯（${suspect.name}）の凶器と証拠を見事に的中させました！`;
-            broadcastState("捜査官陣営の勝利！");
-          }
-        } else {
-          addLog(`❌ 【解決の宣言・失敗】${accuser.name} は「${suspect.name}：${action.weapon} ＋ ${action.evidence}」と推理しましたが不正解！バッジを失いました。`);
-          const anyBadgeLeft = masterState.players.some(p => p.hasBadge);
-          if (!anyBadgeLeft) {
-            masterState.phase = "GAME_OVER";
-            masterState.winnerTeam = "MURDERER";
-            masterState.winReason = "すべての捜査官がバッジを失い、事件は迷宮入りとなりました…";
-            broadcastState("全バッジ消費！殺人犯陣営の勝利！");
-          } else {
-            broadcastState(`${accuser.name} の告発は不正解でした！`);
-          }
-        }
-        return;
-      }
-
-      if (action.type === "NEXT_ROUND") {
-        if (masterState.phase !== "INVESTIGATION" || !masterState.hintsPublished) return;
-        const sender = masterState.players.find(p => p.id === senderId);
-        if (!sender || sender.role !== "FORENSIC") return;
-
-        if (masterState.round < masterState.rules.maxRounds) {
-          masterState.round += 1;
-          masterState.remainingSeconds = masterState.rules.timerSeconds;
-          masterState.hintsPublished = false;
-          masterState.swappedThisRound = false;
-          masterState.lastSwappedIndex = null;
-          addLog(`☀️ 第${masterState.round}ラウンドへ移行！法医学者は状況タイル1枚を交換してください。`);
-          broadcastState(`第${masterState.round}ラウンド開始！`);
-        } else {
-          masterState.phase = "GAME_OVER";
-          masterState.winnerTeam = "MURDERER";
-          masterState.winReason = `最終第${masterState.rules.maxRounds}ラウンドが終了するまでに誰も真相に辿り着けませんでした！`;
-          addLog(`⌛ 第${masterState.rules.maxRounds}ラウンド終了！時間切れにより殺人犯陣営の勝利です。`);
-          broadcastState("最終ラウンド終了！殺人犯陣営の勝利！");
-        }
-        return;
-      }
-
-      if (action.type === "GUESS_WITNESS") {
-        if (masterState.phase !== "WITNESS_GUESS" || senderId !== masterState.murdererId) return;
-        const target = masterState.players.find(p => p.id === action.targetId);
-        if (!target || target.role === "FORENSIC" || target.id === masterState.murdererId) {
-          sendErrorTo(senderId, "有効な対象を選択してください");
-          return;
-        }
-
-        if (target.id === masterState.witnessId) {
-          masterState.phase = "GAME_OVER";
-          masterState.winnerTeam = "MURDERER";
-          masterState.winReason = `犯行を見破られましたが、殺人犯が目撃者（${target.name}）を口封じして逆転勝利！`;
-          addLog(`🎯 殺人犯は目撃者（${target.name}）を見事に的中させました！殺人犯陣営の逆転勝利！`);
-        } else {
-          masterState.phase = "GAME_OVER";
-          masterState.winnerTeam = "INVESTIGATOR";
-          const realWitness = masterState.players.find(p => p.id === masterState.witnessId);
-          masterState.winReason = `殺人犯の目撃者指名は外れ（${target.name} を指名／真の目撃者は ${realWitness ? realWitness.name : "不明"}）、捜査官陣営の完全勝利！`;
-          addLog(`🛡️ 殺人犯は ${target.name} を指名しましたが外れ！捜査官陣営の勝利！`);
-        }
-        broadcastState("決着がつきました！");
-        return;
-      }
-
-      if (action.type === "RETURN_TO_LOBBY") {
-        if (senderId !== masterState.hostId) return;
-        masterState.phase = "LOBBY";
-        masterState.round = 1;
-        masterState.remainingSeconds = masterState.rules.timerSeconds;
-        masterState.solution = null;
-        masterState.boardTiles = [];
-        masterState.markers = [null, null, null, null, null, null];
-        masterState.hintsPublished = false;
-        masterState.swappedThisRound = false;
-        masterState.lastSwappedIndex = null;
-        masterState.winnerTeam = null;
-        masterState.winReason = "";
-        masterState.players.forEach(p => {
-          p.weapons = [];
-          p.evidences = [];
-          p.hasBadge = true;
-          p.confirmedNight = false;
-        });
-        broadcastState("ロビーに戻りました。設定や役職を調整して再戦できます！");
-      }
+  try {
+    if (!viewState) {
+      root.innerHTML = renderTitleScreen();
+      return;
     }
 
-    // =========================================================================
-    // 7. クライアント側UIイベント・演出
-    // =========================================================================
-    function onPhaseChangedClient(newPhase) {
-      clientState.tempMurdererWeapon = null;
-      clientState.tempMurdererEvidence = null;
-      clientState.tempAccuseTargetId = null;
-      clientState.tempAccuseWeapon = null;
-      clientState.tempAccuseEvidence = null;
-      clientState.tempWitnessGuessId = null;
-      closeAccuseModal();
+    const activeEl = document.activeElement;
+    const isTypingInInput = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+    const hasChatPanel = Boolean(document.getElementById('team-chat-box'));
 
-      if (newPhase === "GAME_OVER") {
-        playSound("win");
-        if (typeof confetti === "function") {
-          confetti({
-            particleCount: 130,
-            spread: 80,
-            origin: { y: 0.6 }
-          });
-        }
-      } else {
-        playSound("action");
-      }
+    if (isTypingInInput && hasChatPanel && viewState.phase !== 'GAME_OVER') {
+      updateChatMessagesOnly();
+      return;
     }
 
-    function renderAll() {
-      const app = document.getElementById("app");
-      if (!clientState.connected || !clientState.gameState) {
-        app.innerHTML = renderTitleScreen();
-        return;
-      }
-
-      const gs = clientState.gameState;
-      const me = gs.players.find(p => p.id === clientState.myId);
-
-      if (gs.phase === "LOBBY") {
-        app.innerHTML = renderLobbyScreen(gs, me);
-      } else if (gs.phase === "NIGHT_MURDERER" || gs.phase === "NIGHT_CONFIRM") {
-        app.innerHTML = renderNightScreen(gs, me);
-      } else if (gs.phase === "INVESTIGATION") {
-        app.innerHTML = renderInvestigationScreen(gs, me);
-      } else if (gs.phase === "WITNESS_GUESS") {
-        app.innerHTML = renderWitnessGuessScreen(gs, me);
-      } else if (gs.phase === "GAME_OVER") {
-        app.innerHTML = renderGameOverScreen(gs, me);
-      }
+    switch (viewState.phase) {
+      case 'LOBBY':
+        root.innerHTML = renderLobbyScreen() + renderTeamChatPanel();
+        break;
+      case 'TURN_CLUE':
+      case 'TURN_GUESS':
+      case 'TURN_RESULT':
+        root.innerHTML = renderGameBoardScreen() + renderTeamChatPanel();
+        break;
+      case 'GAME_OVER':
+        root.innerHTML = renderGameOverScreen();
+        break;
+      default:
+        root.innerHTML = renderTitleScreen();
+        break;
     }
+  } catch (err) {
+    const errMsg = err && err.message ? err.message : String(err);
+    root.innerHTML =
+      `<div class="bg-rose-50 border-2 border-rose-400 text-rose-900 rounded-2xl p-4 mb-4 font-bold text-sm">` +
+      `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i>描画エラーを検知しました: ${escapeHtml(errMsg)}` +
+      `</div>` +
+      renderTitleScreen();
+  }
+}
 
-    // =========================================================================
-    // 8. 各画面のテンプレート構築関数
-    // =========================================================================
+function renderChatMessagesHtml() {
+  const messages = (viewState && viewState.myTeamChat) ? viewState.myTeamChat : [];
+  if (messages.length === 0) {
+    return '<p class="text-xs sm:text-sm text-slate-400 font-bold text-center py-12">まだメッセージはありません。盗聴の推理や相談を味方に送りましょう！</p>';
+  }
+  const textSizeClass = localDraft.chatFontSize === 'sm'
+    ? 'text-xs'
+    : (localDraft.chatFontSize === 'lg' ? 'text-base sm:text-lg' : 'text-sm sm:text-base');
 
-    function renderTitleScreen() {
-      return `
-        <div class="max-w-lg mx-auto mt-8 bg-white rounded-3xl border-4 border-slate-300 shadow-xl p-6 sm:p-8">
-          <div class="text-center mb-6">
-            <div class="inline-block bg-rose-100 text-rose-700 font-black px-4 py-1.5 rounded-full text-sm mb-3 border-2 border-rose-300">
-              4人〜12人用 オンライン正体隠匿推理
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">捜査本部へログイン</h2>
-            <p class="text-slate-600 font-bold text-sm mt-2">ボイス通話をつなぎながら合言葉で集まりましょう</p>
-          </div>
+  return messages.map(m => {
+    const isMine = m.senderId === myPeerId;
+    return [
+      `<div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">`,
+      `  <div class="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 mb-0.5 px-1">`,
+      `    <span>${escapeHtml(m.senderName)}</span>`,
+      isMine ? '<span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded text-[10px]">自分</span>' : '',
+      `    <span class="font-mono-tech text-slate-400">${escapeHtml(m.time)}</span>`,
+      `  </div>`,
+      `  <div class="max-w-[85%] rounded-2xl px-3.5 py-2 font-bold break-all shadow-2xs ${textSizeClass} ${isMine ? 'bg-emerald-600 text-white rounded-tr-xs' : 'bg-white text-slate-900 border border-slate-200 rounded-tl-xs'}">${escapeHtml(m.text)}</div>`,
+      `</div>`
+    ].join('');
+  }).join('');
+}
 
-          <div class="space-y-5">
-            <div>
-              <label class="block text-sm font-black text-slate-700 mb-1.5">あなたのニックネーム</label>
-              <input id="inputName" type="text" maxlength="12" placeholder="例：風間" value="${clientState.myName || ""}"
-                class="w-full px-4 py-3.5 text-lg font-bold bg-slate-50 border-3 border-slate-300 rounded-2xl focus:outline-none focus:border-indigo-600" />
-            </div>
+function updateChatMessagesOnly() {
+  const box = document.getElementById('team-chat-box');
+  if (box) {
+    box.innerHTML = renderChatMessagesHtml();
+    scrollChatToBottom();
+  }
+  const cntBadge = document.getElementById('chat-msg-count');
+  if (cntBadge && viewState && Array.isArray(viewState.myTeamChat)) {
+    cntBadge.textContent = `${viewState.myTeamChat.length}件`;
+  }
+}
 
-            <div>
-              <label class="block text-sm font-black text-slate-700 mb-1.5">合言葉（1文字以上でOK）</label>
-              <input id="inputRoomCode" type="text" maxlength="16" placeholder="例：1 或いは HK" value="${clientState.roomCode || ""}"
-                class="w-full px-4 py-3.5 text-lg font-black uppercase tracking-wider bg-slate-50 border-3 border-slate-300 rounded-2xl focus:outline-none focus:border-indigo-600" />
-              <p class="text-xs text-slate-500 font-bold mt-1">※身内プレイ向けに1文字以上の合言葉で部屋を作れます</p>
-            </div>
+function renderTitleScreen() {
+  return [
+    '<div class="flex-1 flex items-center justify-center py-6">',
+    '  <div class="bg-white border-2 border-slate-300 rounded-3xl shadow-xl max-w-lg w-full p-6 sm:p-8 space-y-6">',
+    '    <div class="text-center space-y-2">',
+    '      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-900 text-amber-400 text-3xl shadow-md mb-1">',
+    '        <i class="fa-solid fa-user-secret"></i>',
+    '      </div>',
+    '      <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">DECRYPTO</h1>',
+    `      <p class="text-sm sm:text-base font-bold text-slate-600">完全交互ターン制（白→黒→白→黒…）・盗聴リアルタイム同期<br>厳選お題${KEYWORD_DICTIONARY.length}語 ＆ 味方専用チャット搭載</p>`,
+    '    </div>',
+    '    <div class="space-y-4">',
+    '      <div>',
+    '        <label class="block text-sm font-black text-slate-700 mb-1.5"><i class="fa-solid fa-user mr-1 text-sky-600"></i>ニックネーム（必須）</label>',
+    '        <input id="input-nickname" type="text" maxlength="12" autocomplete="off" placeholder="例：エージェントK" class="w-full px-4 py-3 text-lg font-bold bg-slate-50 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-sky-600 focus:bg-white" />',
+    '      </div>',
+    '      <div>',
+    '        <label class="block text-sm font-black text-slate-700 mb-1.5"><i class="fa-solid fa-key mr-1 text-amber-600"></i>合言葉（1文字〜OK）</label>',
+    '        <input id="input-roomcode" type="text" maxlength="16" autocomplete="off" placeholder="1文字でもOK（例：A / 1 / SPY）" class="w-full px-4 py-3 text-lg font-mono-tech font-bold uppercase bg-slate-50 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-amber-500 focus:bg-white" />',
+    '        <p class="text-xs text-slate-500 mt-1 font-medium">※1桁・1文字から使えます。友達と同じ合言葉を入力して参加してください</p>',
+    '      </div>',
+    '    </div>',
+    '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">',
+    '      <button id="btn-create-room" onclick="createRoom()" class="btn-press bg-sky-600 hover:bg-sky-700 text-white font-black py-3.5 px-4 rounded-xl shadow-md text-base sm:text-lg flex items-center justify-center gap-2"><i class="fa-solid fa-plus-circle"></i>部屋を作る（ホスト）</button>',
+    '      <button id="btn-join-room" onclick="joinRoom()" class="btn-press bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-3.5 px-4 rounded-xl shadow-md text-base sm:text-lg flex items-center justify-center gap-2"><i class="fa-solid fa-right-to-bracket"></i>部屋に参加する</button>',
+    '    </div>',
+    '    <div class="bg-slate-100 rounded-xl p-3.5 text-xs sm:text-sm text-slate-600 font-medium flex items-center justify-between">',
+    `      <span><i class="fa-solid fa-database mr-1.5 text-emerald-700"></i>厳選お題：${KEYWORD_DICTIONARY.length}語</span>`,
+    '      <span><i class="fa-solid fa-users mr-1.5 text-slate-800"></i>対応人数：3〜8人</span>',
+    '    </div>',
+    '  </div>',
+    '</div>'
+  ].join('');
+}
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <button onclick="createRoom()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-4 rounded-2xl text-lg shadow-lg transition active:scale-95">
-                <i class="fa-solid fa-plus-circle mr-2"></i>部屋を作る（ホスト）
-              </button>
-              <button onclick="joinRoom()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-2xl text-lg shadow-lg transition active:scale-95">
-                <i class="fa-solid fa-right-to-bracket mr-2"></i>部屋に入る
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
+function renderLobbyScreen() {
+  const me = viewState.players.find(p => p.id === myPeerId);
+  const wPlayers = viewState.players.filter(p => p.team === 'WHITE');
+  const bPlayers = viewState.players.filter(p => p.team === 'BLACK');
+  const total = viewState.players.length;
 
-    function renderLobbyScreen(gs, me) {
-      const isHost = clientState.isHost;
-      const count = gs.players.length;
-      const rules = gs.rules;
-      const myMeta = ROLE_META[gs.myRole] || ROLE_META.INVESTIGATOR;
+  let canStart = false;
+  let startHint = '';
+  if (total < 3) {
+    startHint = `あと ${3 - total} 人必要です（3〜8人でプレイ可能）`;
+  } else if (wPlayers.length === 0 || bPlayers.length === 0) {
+    startHint = '両チームに最低1人ずつ配置してください';
+  } else if (total >= 4 && (wPlayers.length < 2 || bPlayers.length < 2)) {
+    startHint = '4人以上の場合は両チームとも2人以上にしてください';
+  } else {
+    canStart = true;
+    startHint = total === 3 ? '3人特別ルール（1人 vs 2人）で開始できます' : `${total}人対戦（白${wPlayers.length}人 vs 黒${bPlayers.length}人）で開始できます`;
+  }
 
-      return `
-        <div class="space-y-6">
-          <!-- 自分の希望/現在の役職カード（自分だけ見える） -->
-          <div class="bg-white rounded-3xl border-4 border-indigo-400 p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span class="text-xs font-black text-indigo-700 bg-indigo-100 px-3 py-0.5 rounded-full">あなた専用の役職表示（他人の役職は完全秘匿）</span>
-              <div class="text-xl font-black text-slate-900 mt-2 flex items-center gap-3">
-                <span>現在のあなたの役職：</span>
-                <span class="${myMeta.badgeClass} px-4 py-1 rounded-xl text-lg">${myMeta.label}</span>
-              </div>
-            </div>
-            <div class="w-full sm:w-auto">
-              <label class="block text-xs font-bold text-slate-500 mb-1">自分の役職を自分で選ぶ：</label>
-              <select onchange="sendToHost({type:'SET_MY_ROLE', role:this.value})"
-                class="w-full sm:w-64 bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2.5 font-black text-sm text-slate-900">
-                <option value="FORENSIC" ${gs.myRole === 'FORENSIC' ? 'selected' : ''}>法医学者（進行・ヒント役）</option>
-                <option value="MURDERER" ${gs.myRole === 'MURDERER' ? 'selected' : ''}>殺人犯（犯人陣営）</option>
-                <option value="INVESTIGATOR" ${gs.myRole === 'INVESTIGATOR' ? 'selected' : ''}>捜査官（捜査陣営）</option>
-                <option value="WITNESS" ${gs.myRole === 'WITNESS' ? 'selected' : ''}>目撃者（捜査陣営）</option>
-                <option value="ACCOMPLICE" ${gs.myRole === 'ACCOMPLICE' ? 'selected' : ''}>共犯者（犯人陣営）</option>
-              </select>
-            </div>
-          </div>
+  const nextFirstTeam = viewState.firstTeam === 'WHITE' ? 'BLACK' : 'WHITE';
 
-          <!-- ホストのルール設定パネル -->
-          <div class="bg-white rounded-3xl border-4 border-slate-300 p-6 shadow-md">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-200 pb-3 mb-4">
-              <h3 class="text-xl font-black text-slate-900">
-                <i class="fa-solid fa-sliders text-indigo-600 mr-2"></i>ハウスルール設定
-              </h3>
-              <span class="text-xs font-black text-slate-500">※ホストが変更すると全員に反映されます</span>
-            </div>
+  const renderPlayerChip = (p) =>
+    `<div class="flex items-center justify-between bg-white border-2 ${p.id === myPeerId ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-200'} px-3.5 py-2.5 rounded-xl shadow-xs">` +
+    `<div class="flex items-center gap-2">` +
+    `<span class="w-2.5 h-2.5 rounded-full ${p.connected ? 'bg-emerald-500' : 'bg-rose-500'}"></span>` +
+    `<span class="font-black text-base text-slate-900">${escapeHtml(p.nickname)}</span>` +
+    (p.id === myPeerId ? '<span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">あなた</span>' : '') +
+    `</div>` +
+    (p.isHost ? '<span class="text-xs bg-slate-800 text-amber-400 font-bold px-2 py-0.5 rounded"><i class="fa-solid fa-crown mr-1"></i>HOST</span>' : '') +
+    `</div>`;
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
-                <label class="block text-xs font-black text-slate-600 mb-1.5">凶器・証拠の配布枚数（難易度）</label>
-                <select ${isHost ? "" : "disabled"} onchange="onRuleChange()" id="ruleCardsPerPlayer"
-                  class="w-full bg-white border-2 border-slate-300 rounded-xl px-3 py-2.5 font-black text-base text-slate-900 disabled:opacity-70">
-                  ${[1, 2, 3, 4, 5, 6].map(n => `
-                    <option value="${n}" ${rules.cardsPerPlayer === n ? "selected" : ""}>各 ${n} 枚（計${n * 2}枚/人）${n === 4 ? " [標準]" : ""}</option>
-                  `).join("")}
-                </select>
-              </div>
+  return [
+    '<div class="space-y-5 py-2">',
+    '  <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">',
+    `    <div><h2 class="text-xl sm:text-2xl font-black text-slate-900">作戦待機ロビー（現在 ${total} / 8人）</h2><p class="text-sm font-bold text-slate-600 mt-0.5">${startHint}</p></div>`,
+    isHost
+      ? `<div class="flex flex-wrap items-center gap-2"><button onclick="sendActionToHost({ type: 'SET_FIRST_TEAM', team: '${nextFirstTeam}' }); playSound('tap');" class="btn-press bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm">先攻チーム：<strong>${viewState.firstTeam === 'WHITE' ? 'ホワイト' : 'ブラック'}</strong>（切替）</button><button onclick="sendActionToHost({ type: 'AUTO_ASSIGN_TEAMS' }); playSound('tap');" class="btn-press bg-slate-800 hover:bg-slate-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow"><i class="fa-solid fa-shuffle text-amber-400"></i>チーム自動振り分け</button></div>`
+      : `<span class="bg-amber-100 text-amber-950 border border-amber-300 font-bold px-3 py-1.5 rounded-xl text-xs sm:text-sm">先攻チーム：<strong>${viewState.firstTeam === 'WHITE' ? 'ホワイト' : 'ブラック'}</strong></span>`,
+    '  </div>',
+    '  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">',
+    '    <div class="bg-sky-50 border-3 team-white-border rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">',
+    `      <div class="flex items-center justify-between border-b-2 border-sky-200 pb-2.5"><h3 class="text-lg sm:text-xl font-black text-sky-950 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-2 border-sky-700 inline-block"></span>ホワイトチーム（${wPlayers.length}人）</h3>${me && me.team !== 'WHITE' ? `<button onclick="sendActionToHost({ type: 'SWITCH_TEAM', team: 'WHITE' }); playSound('tap');" class="btn-press bg-sky-600 hover:bg-sky-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm shadow">このチームへ移動</button>` : '<span class="text-xs font-black text-sky-700 bg-sky-200/70 px-2.5 py-1 rounded-full">所属中</span>'}</div>`,
+    `      <div class="space-y-2 min-h-[110px]">${wPlayers.length ? wPlayers.map(renderPlayerChip).join('') : '<p class="text-sm text-sky-700/70 font-bold py-6 text-center">メンバーがいません</p>'}</div>`,
+    '    </div>',
+    '    <div class="bg-amber-50 border-3 team-black-border rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">',
+    `      <div class="flex items-center justify-between border-b-2 border-amber-200 pb-2.5"><h3 class="text-lg sm:text-xl font-black text-amber-950 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-slate-900 border-2 border-amber-600 inline-block"></span>ブラックチーム（${bPlayers.length}人）</h3>${me && me.team !== 'BLACK' ? `<button onclick="sendActionToHost({ type: 'SWITCH_TEAM', team: 'BLACK' }); playSound('tap');" class="btn-press bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm shadow">このチームへ移動</button>` : '<span class="text-xs font-black text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-full">所属中</span>'}</div>`,
+    `      <div class="space-y-2 min-h-[110px]">${bPlayers.length ? bPlayers.map(renderPlayerChip).join('') : '<p class="text-sm text-amber-700/70 font-bold py-6 text-center">メンバーがいません</p>'}</div>`,
+    '    </div>',
+    '  </div>',
+    isHost
+      ? `<div class="pt-1"><button onclick="sendActionToHost({ type: 'START_GAME' })" ${canStart ? '' : 'disabled'} class="btn-press w-full py-4 rounded-2xl font-black text-xl shadow-lg transition flex items-center justify-center gap-2 ${canStart ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}"><i class="fa-solid fa-play"></i>ゲームを開始する</button></div>`
+      : '<div class="bg-white border-2 border-slate-300 rounded-2xl p-4 text-center font-bold text-slate-700"><i class="fa-solid fa-spinner fa-spin mr-2 text-sky-600"></i>ホストがゲームを開始するのを待っています...</div>',
+    '</div>'
+  ].join('');
+}
 
-              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
-                <label class="block text-xs font-black text-slate-600 mb-1.5">最大ラウンド数</label>
-                <select ${isHost ? "" : "disabled"} onchange="onRuleChange()" id="ruleMaxRounds"
-                  class="w-full bg-white border-2 border-slate-300 rounded-xl px-3 py-2.5 font-black text-base text-slate-900 disabled:opacity-70">
-                  ${[1, 2, 3, 4, 5].map(r => `
-                    <option value="${r}" ${rules.maxRounds === r ? "selected" : ""}>全 ${r} ラウンド${r === 3 ? " [標準]" : ""}</option>
-                  `).join("")}
-                </select>
-              </div>
+function renderGameBoardScreen() {
+  const me = viewState.players.find(p => p.id === myPeerId) || { team: 'WHITE' };
+  const myTeamKey = me.team;
+  const activeKey = viewState.activeTeam;
+  const defendingKey = activeKey === 'WHITE' ? 'BLACK' : 'WHITE';
 
-              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
-                <label class="block text-xs font-black text-slate-600 mb-1.5">議論の目安タイマー（0になっても続行可）</label>
-                <select ${isHost ? "" : "disabled"} onchange="onRuleChange()" id="ruleTimerSeconds"
-                  class="w-full bg-white border-2 border-slate-300 rounded-xl px-3 py-2.5 font-black text-base text-slate-900 disabled:opacity-70">
-                  <option value="0" ${rules.timerSeconds === 0 ? "selected" : ""}>タイマーなし</option>
-                  <option value="60" ${rules.timerSeconds === 60 ? "selected" : ""}>1分（60秒）</option>
-                  <option value="120" ${rules.timerSeconds === 120 ? "selected" : ""}>2分（120秒）</option>
-                  <option value="180" ${rules.timerSeconds === 180 ? "selected" : ""}>3分（180秒）[標準]</option>
-                  <option value="300" ${rules.timerSeconds === 300 ? "selected" : ""}>5分（300秒）</option>
-                  <option value="600" ${rules.timerSeconds === 600 ? "selected" : ""}>10分（600秒）</option>
-                </select>
-              </div>
-            </div>
-          </div>
+  const myTeam = viewState.teams[myTeamKey];
+  const myEncryptor = viewState.players.find(p => p.id === myTeam.currentEncryptorId);
+  const amIActiveTurnTeam = (myTeamKey === activeKey);
+  const amIActiveEncryptor = (amIActiveTurnTeam && myTeam.currentEncryptorId === myPeerId);
 
-          <!-- 参加メンバー一覧（他人の役職は完全マスク） -->
-          <div class="bg-white rounded-3xl border-4 border-slate-300 p-6 shadow-md">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-200 pb-4 mb-5">
-              <div>
-                <span class="bg-indigo-100 text-indigo-800 font-black px-3 py-1 rounded-lg text-xs">待機ロビー（他人の役職は非表示）</span>
-                <h2 class="text-2xl font-black text-slate-900 mt-1">参加メンバー（${count} / 12人）</h2>
-              </div>
-              ${isHost ? `
-                <div class="flex flex-wrap gap-2">
-                  <button onclick="sendToHost({type:'RANDOMIZE_ALL_ROLES'})" class="bg-amber-500 hover:bg-amber-600 text-white font-black px-4 py-3 rounded-xl text-base shadow transition active:scale-95">
-                    <i class="fa-solid fa-shuffle mr-1.5"></i>全員にランダム振り分け
-                  </button>
-                  <button onclick="sendToHost({type:'START_GAME'})" class="bg-rose-600 hover:bg-rose-700 text-white font-black px-6 py-3 rounded-xl text-base shadow-lg transition active:scale-95">
-                    <i class="fa-solid fa-play mr-1.5"></i>捜査開始！
-                  </button>
-                </div>
-              ` : `
-                <div class="bg-slate-100 border-2 border-slate-300 px-4 py-2.5 rounded-xl font-bold text-slate-700 text-sm">
-                  <i class="fa-solid fa-spinner fa-spin mr-2 text-indigo-600"></i>ホストが開始するのを待っています…
-                </div>
-              `}
-            </div>
+  const activeTeamName = activeKey === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+  const defendingTeamName = defendingKey === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+  const turnBadgeText = viewState.turnHalf === 'FIRST' ? '【先攻ターン】' : '【後攻ターン】';
 
-            <div class="mb-5 flex flex-wrap gap-3 text-sm font-black">
-              <span class="px-3 py-1.5 rounded-xl border-2 ${count >= 4 ? 'bg-emerald-50 border-emerald-400 text-emerald-800' : 'bg-rose-50 border-rose-400 text-rose-800'}">
-                人数: ${count}人（4人以上必要）
-              </span>
-              <span class="px-3 py-1.5 rounded-xl border-2 bg-slate-100 border-slate-300 text-slate-700">
-                配布：凶器${rules.cardsPerPlayer}枚＋証拠${rules.cardsPerPlayer}枚 ／ 全${rules.maxRounds}R
-              </span>
-              <span class="px-3 py-1.5 rounded-xl border-2 bg-amber-50 border-amber-300 text-amber-900">
-                ※法医学者1名・殺人犯1名が含まれるように設定してください
-              </span>
-            </div>
+  let stepTitle = '';
+  if (viewState.phase === 'TURN_CLUE') {
+    stepTitle = `${turnBadgeText} ${activeTeamName}の親がヒントを作成中`;
+  } else if (viewState.phase === 'TURN_GUESS') {
+    stepTitle = viewState.round === 1
+      ? `${turnBadgeText} ${activeTeamName}が自チーム暗号を解読中（第1Rは盗聴なし）`
+      : `${turnBadgeText} ${activeTeamName}が解読 ＆ ${defendingTeamName}が盗聴中`;
+  } else if (viewState.phase === 'TURN_RESULT') {
+    stepTitle = `${turnBadgeText} ${activeTeamName}ターンの結果判定`;
+  }
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${gs.players.map(p => {
-                const isMe = p.id === clientState.myId;
-                return `
-                  <div class="p-4 rounded-2xl border-3 ${isMe ? 'border-indigo-500 bg-indigo-50/50' : 'border-slate-300 bg-slate-50'} flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                      <span class="font-black text-lg text-slate-900">${p.name}</span>
-                      ${isMe ? '<span class="bg-indigo-600 text-white text-xs font-black px-2 py-0.5 rounded">あなた</span>' : ''}
-                      ${p.id === gs.hostId ? '<span class="bg-slate-700 text-white text-xs font-black px-2 py-0.5 rounded">HOST</span>' : ''}
-                    </div>
-                    ${isMe
-                      ? `<span class="${myMeta.badgeClass} text-xs font-black px-3 py-1 rounded-full">${myMeta.label}</span>`
-                      : `<span class="bg-slate-200 text-slate-600 text-xs font-black px-3 py-1 rounded-full"><i class="fa-solid fa-eye-slash mr-1"></i>役職秘匿</span>`
-                    }
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        </div>
-      `;
-    }
+  return [
+    '<div class="space-y-4">',
+    '  <div class="bg-white border-2 border-slate-300 rounded-2xl p-3.5 sm:p-4 shadow-sm grid grid-cols-1 lg:grid-cols-3 gap-3 items-center">',
+    '    <div class="flex items-center gap-3">',
+    `      <div class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-center shrink-0"><div class="text-[10px] font-bold text-amber-400 tracking-widest">ROUND</div><div class="font-mono-tech text-2xl font-black leading-none">${viewState.round}<span class="text-sm text-slate-400">/${viewState.maxRounds}</span></div></div>`,
+    `      <div><span class="inline-block text-xs font-black px-2 py-0.5 rounded ${myTeamKey === 'WHITE' ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900'}">あなたは ${myTeamKey === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム'}</span><h2 class="text-sm sm:text-base font-black text-slate-900 mt-0.5">${stepTitle}</h2></div>`,
+    '    </div>',
+    `    <div class="grid grid-cols-2 gap-2">${renderTeamTokenCard('WHITE', 'ホワイト')}${renderTeamTokenCard('BLACK', 'ブラック')}</div>`,
+    '    <div class="flex items-center justify-end gap-2 bg-slate-100 px-3 py-2 rounded-xl border border-slate-200">',
+    `      <i class="fa-solid fa-hourglass-half text-amber-600 text-lg"></i><span class="text-xs font-bold text-slate-600">タイマー:</span><span id="timer-display" class="font-mono-tech text-xl font-black text-slate-900 w-10 text-center">${localDraft.timerRemaining}s</span>`,
+    `      <button onclick="toggleTimer()" class="btn-press bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold px-2.5 py-1 rounded-lg text-xs">${localDraft.timerRunning ? '停止' : '開始'}</button>`,
+    '      <button onclick="resetTimer()" class="btn-press bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold px-2 py-1 rounded-lg text-xs" title="45秒リセット"><i class="fa-solid fa-rotate-right"></i></button>',
+    '    </div>',
+    '  </div>',
+    `  <div class="bg-white border-3 ${myTeamKey === 'WHITE' ? 'team-white-border' : 'team-black-border'} rounded-2xl p-3.5 sm:p-4 shadow-sm">`,
+    `    <div class="flex items-center justify-between mb-2.5"><span class="text-xs sm:text-sm font-black ${myTeamKey === 'WHITE' ? 'text-sky-900' : 'text-amber-900'} flex items-center gap-1.5"><i class="fa-solid fa-eye-slash"></i>自チームの秘密キーワード（敵チームには完全非公開）</span><span class="text-xs font-bold text-slate-500">今ラウンドの自チーム親：<strong>${escapeHtml(myEncryptor ? myEncryptor.nickname : '')}</strong></span></div>`,
+    `    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${(myTeam.keywords || []).map((word, idx) => {
+      const num = idx + 1;
+      const isHighlighted = amIActiveEncryptor && myTeam.currentCode && myTeam.currentCode.includes(num);
+      return `<div class="card-slot rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center relative ${isHighlighted ? 'ring-3 ring-emerald-500 bg-emerald-50/40' : ''}"><span class="absolute top-1.5 left-2 font-mono-tech font-black text-sm sm:text-base px-2 py-0.5 rounded ${myTeamKey === 'WHITE' ? 'bg-sky-600 text-white' : 'bg-amber-600 text-white'}">#${num}</span><span class="text-base sm:text-xl font-black text-slate-900 mt-4 mb-1 text-center break-all">${escapeHtml(word)}</span></div>`;
+    }).join('')}</div>`,
+    '  </div>',
+    `  <div>${viewState.phase === 'TURN_CLUE' ? renderTurnCluePanel(myTeamKey, activeKey, amIActiveEncryptor) : ''}${viewState.phase === 'TURN_GUESS' ? renderTurnGuessPanel(myTeamKey, activeKey, defendingKey, amIActiveEncryptor) : ''}${viewState.phase === 'TURN_RESULT' ? renderTurnResultPanel() : ''}</div>`,
+    `  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">${renderTeamRecordSheet('WHITE', 'ホワイトチームの記録シート')}${renderTeamRecordSheet('BLACK', 'ブラックチームの記録シート')}</div>`,
+    '</div>'
+  ].join('');
+}
 
-    function onRuleChange() {
-      if (!clientState.isHost) return;
-      playSound("tap");
-      const cardsPerPlayer = Number(document.getElementById("ruleCardsPerPlayer").value);
-      const maxRounds = Number(document.getElementById("ruleMaxRounds").value);
-      const timerSeconds = Number(document.getElementById("ruleTimerSeconds").value);
+function renderTeamTokenCard(tKey, label) {
+  const t = viewState.teams[tKey];
+  const isWhite = tKey === 'WHITE';
+  const isAttacking = viewState.activeTeam === tKey;
+  return `<div class="rounded-xl p-2.5 border-2 ${isWhite ? 'bg-sky-50 border-sky-300' : 'bg-amber-50 border-amber-300'} ${isAttacking ? 'ring-3 ring-emerald-500' : ''}"><div class="text-xs font-black ${isWhite ? 'text-sky-950' : 'text-amber-950'} mb-1 flex items-center justify-between"><span>${label} ${isAttacking ? '<span class="bg-emerald-600 text-white px-1.5 py-0.2 rounded text-[10px] ml-1">お題側</span>' : ''}</span><span class="font-mono-tech text-[11px] text-slate-500">計 ${t.interceptTokens - t.miscommTokens}pt</span></div><div class="flex items-center justify-between text-xs font-bold"><span class="text-emerald-700"><i class="fa-solid fa-circle-check mr-0.5"></i>傍受: <strong class="text-base font-mono-tech">${t.interceptTokens}</strong>/2</span><span class="text-rose-700"><i class="fa-solid fa-circle-xmark mr-0.5"></i>ミス: <strong class="text-base font-mono-tech">${t.miscommTokens}</strong>/2</span></div></div>`;
+}
 
-      sendToHost({
-        type: "UPDATE_RULES",
-        cardsPerPlayer,
-        maxRounds,
-        timerSeconds
+function renderTurnCluePanel(myTeamKey, activeKey, amIActiveEncryptor) {
+  const activeTeamData = viewState.teams[activeKey];
+  const activeTeamName = activeKey === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+  const activeEncryptor = viewState.players.find(p => p.id === activeTeamData.currentEncryptorId);
+
+  if (amIActiveEncryptor) {
+    const code = activeTeamData.currentCode;
+    return [
+      '<div class="bg-white border-3 border-emerald-500 rounded-2xl p-4 sm:p-6 shadow-md space-y-4">',
+      '  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-slate-100 pb-3">',
+      `    <div><span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-full">あなたのターンです（${activeTeamName}の親）</span><h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1">引いたコードカードに従って3つのヒントを入力</h3></div>`,
+      `    <div class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-3 self-start"><span class="text-xs font-bold text-slate-300">今回の暗号:</span><span class="font-mono-tech text-2xl sm:text-3xl font-black text-amber-400 tracking-widest">${code[0]} - ${code[1]} - ${code[2]}</span></div>`,
+      '  </div>',
+      `  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${code.map((digit, idx) => {
+        const targetWord = activeTeamData.keywords[digit - 1];
+        return `<div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><span class="font-black text-sm text-slate-700">${idx + 1}番目のヒント</span><span class="bg-slate-800 text-white font-mono-tech font-bold px-2.5 py-0.5 rounded text-sm">#${digit}：${escapeHtml(targetWord)}</span></div><input id="clue-input-${idx}" type="text" maxlength="24" autocomplete="off" value="${escapeHtml(localDraft.clues[idx] || '')}" oninput="localDraft.clues[${idx}] = this.value" placeholder="連想する言葉を入力..." class="w-full px-3 py-2.5 text-base font-bold bg-white border-2 border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600" /></div>`;
+      }).join('')}</div>`,
+      '  <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">',
+      '    <p class="text-xs text-slate-500 font-bold"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i>キーワードそのもの・一部・文字数・発音・過去使用語は禁止です</p>',
+      '    <button onclick="submitTurnCluesAction()" class="btn-press w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-3 rounded-xl shadow-md text-base flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i>3つのヒントを公開する</button>',
+      '  </div>',
+      '</div>'
+    ].join('');
+  }
+
+  return `<div class="bg-white border-2 border-slate-300 rounded-2xl p-6 shadow-sm text-center space-y-2"><div class="text-lg sm:text-xl font-black text-slate-900"><i class="fa-solid fa-pen-nib fa-bounce text-sky-600 mr-2"></i>現在【${activeTeamName}】の親（${escapeHtml(activeEncryptor ? activeEncryptor.nickname : '')}）がヒントを作成中です...</div><p class="text-sm font-bold text-slate-600">ヒントが公開されると、${activeTeamName}は「解読」、相手チームは「盗聴」を行います。</p></div>`;
+}
+
+function submitTurnCluesAction() {
+  const clues = [0, 1, 2].map(i => {
+    const el = document.getElementById(`clue-input-${i}`);
+    return el ? el.value : (localDraft.clues[i] || '');
+  });
+  localDraft.clues = clues;
+  playSound('action');
+  sendActionToHost({ type: 'SUBMIT_TURN_CLUES', clues });
+}
+
+const CLUE_SLOT_THEMES = [
+  {
+    card: 'bg-sky-50/90 border-2 border-sky-400',
+    badge: 'bg-sky-600 text-white',
+    activeBtn: 'bg-sky-600 text-white border-sky-800 ring-2 ring-sky-300 shadow'
+  },
+  {
+    card: 'bg-amber-50/90 border-2 border-amber-400',
+    badge: 'bg-amber-600 text-white',
+    activeBtn: 'bg-amber-600 text-white border-amber-800 ring-2 ring-amber-300 shadow'
+  },
+  {
+    card: 'bg-violet-50/90 border-2 border-violet-400',
+    badge: 'bg-violet-600 text-white',
+    activeBtn: 'bg-violet-600 text-white border-violet-800 ring-2 ring-violet-300 shadow'
+  }
+];
+
+function renderTurnGuessPanel(myTeamKey, activeKey, defendingKey, amIActiveEncryptor) {
+  const activeData = viewState.teams[activeKey];
+  const defendingData = viewState.teams[defendingKey];
+  const activeTeamName = activeKey === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+  const defendingTeamName = defendingKey === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+  const isRound1 = viewState.round === 1;
+  const activeMembersCount = viewState.players.filter(p => p.team === activeKey).length;
+  const isSinglePlayerActiveTeam = activeMembersCount === 1;
+
+  const renderDecryptSlot = (slotIdx) => {
+    const theme = CLUE_SLOT_THEMES[slotIdx];
+    const currentVal = localDraft.decryptGuess[slotIdx];
+    return [
+      `<div class="${theme.card} rounded-xl p-3 space-y-2">`,
+      `  <div class="text-center"><span class="${theme.badge} font-black text-xs px-2.5 py-0.5 rounded-full inline-block">ヒント ${slotIdx + 1}</span></div>`,
+      `  <div class="grid grid-cols-2 gap-1.5 max-w-[110px] mx-auto">${[1, 2, 3, 4].map(n => `<button type="button" onclick="selectDecryptDigit(${slotIdx}, ${n})" class="btn-press h-10 rounded-xl font-mono-tech font-black text-lg border-2 transition ${currentVal === n ? theme.activeBtn : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">${n}</button>`).join('')}</div>`,
+      `</div>`
+    ].join('');
+  };
+
+  const sharedDraft = Array.isArray(defendingData.interceptDraft) ? defendingData.interceptDraft : [1, 2, 3];
+  const hasDuplicateInDraft = new Set(sharedDraft).size !== 3;
+  const renderSyncedInterceptSlot = (slotIdx) => {
+    const theme = CLUE_SLOT_THEMES[slotIdx];
+    const currentVal = sharedDraft[slotIdx];
+    return [
+      `<div class="${theme.card} rounded-xl p-3 space-y-2">`,
+      `  <div class="text-center"><span class="${theme.badge} font-black text-xs px-2.5 py-0.5 rounded-full inline-block">敵ヒント ${slotIdx + 1}</span></div>`,
+      `  <div class="grid grid-cols-2 gap-1.5 max-w-[110px] mx-auto">${[1, 2, 3, 4].map(n => `<button type="button" onclick="updateSyncedInterceptDigit(${slotIdx}, ${n})" class="btn-press h-10 rounded-xl font-mono-tech font-black text-lg border-2 transition ${currentVal === n ? theme.activeBtn : 'bg-white text-slate-700 border-slate-300 hover:bg-white/80'}">${n}</button>`).join('')}</div>`,
+      `</div>`
+    ].join('');
+  };
+
+  const cluesBanner =
+    `<div class="bg-slate-900 text-white rounded-2xl p-4 space-y-2.5">` +
+    `<div class="flex items-center justify-between"><span class="text-xs font-black bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">${activeTeamName} のヒント公開中</span><span class="text-xs font-bold text-slate-300">${activeTeamName}解読: ${activeData.decryptSubmitted ? '完了' : '回答待ち'}${!isRound1 ? ` ／ ${defendingTeamName}盗聴: ${defendingData.interceptSubmitted ? '完了' : '回答待ち'}` : ''}</span></div>` +
+    `<div class="grid grid-cols-3 gap-3">${(activeData.currentClues || []).map((c, i) => {
+      const theme = CLUE_SLOT_THEMES[i];
+      return `<div class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-center"><span class="${theme.badge} text-xs font-black px-2 py-0.5 rounded-full inline-block">ヒント ${i + 1}</span><div class="text-base sm:text-xl font-black text-white mt-1 break-all">「${escapeHtml(c)}」</div></div>`;
+    }).join('')}</div>` +
+    `</div>`;
+
+  if (myTeamKey === activeKey) {
+    return [
+      '<div class="bg-white border-3 border-sky-500 rounded-2xl p-4 sm:p-6 shadow-md space-y-4">',
+      cluesBanner,
+      amIActiveEncryptor
+        ? `<div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-4 text-center font-bold text-amber-950">あなたは親のため解読には参加しません。今回の正解コード：<span class="font-mono-tech text-lg bg-slate-900 text-amber-400 px-2.5 py-0.5 rounded">${activeData.currentCode.join(' - ')}</span></div>`
+        : (isSinglePlayerActiveTeam
+          ? '<div class="bg-slate-100 border-2 border-slate-300 rounded-xl p-4 text-center font-bold text-slate-700">1人チームのため自チーム解読は自動スキップされます。相手チームの盗聴完了をお待ちください。</div>'
+          : (!activeData.decryptSubmitted
+            ? `<div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-4 space-y-3"><div class="text-sm sm:text-base font-black text-slate-900 text-center">【味方の解読】自チームの4つのキーワードから正解の3桁コード（1〜4の重複なし）を選択</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">${[0, 1, 2].map(idx => renderDecryptSlot(idx)).join('')}</div><div class="text-center pt-1"><button onclick="submitDecryptGuessAction()" class="btn-press bg-sky-600 hover:bg-sky-700 text-white font-black px-8 py-3 rounded-xl shadow text-base"><i class="fa-solid fa-key mr-1.5"></i>自チーム解読を確定する</button></div></div>`
+            : '<div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-4 text-center font-bold text-emerald-900"><i class="fa-solid fa-check-circle mr-1"></i>自チームの解読を送信しました！</div>')),
+      '</div>'
+    ].join('');
+  }
+
+  return [
+    '<div class="bg-white border-3 border-rose-500 rounded-2xl p-4 sm:p-6 shadow-md space-y-4">',
+    cluesBanner,
+    isRound1
+      ? `<div class="bg-slate-100 border-2 border-slate-300 rounded-xl p-5 text-center font-bold text-slate-700">第1ラウンドは盗聴（傍受）を行いません。${activeTeamName}の解読完了をお待ちください。</div>`
+      : (!defendingData.interceptSubmitted
+        ? `<div class="bg-slate-50 border-2 border-rose-300 rounded-xl p-4 space-y-3">` +
+          `<div class="text-center space-y-1"><div class="text-sm sm:text-base font-black text-rose-950">【チーム共有・敵の盗聴（傍受）】味方と選択状況がリアルタイム同期されます（誰か1人が確定で提出完了）</div><div class="text-xs font-bold text-rose-800">現在の共有選択：<span class="font-mono-tech text-base bg-white px-2.5 py-0.5 rounded border border-rose-300">${sharedDraft.join(' - ')}</span>${defendingData.interceptLastEditor ? `<span class="ml-2 text-slate-600">（最終操作：${escapeHtml(defendingData.interceptLastEditor)}）</span>` : ''}</div></div>` +
+          `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">${[0, 1, 2].map(idx => renderSyncedInterceptSlot(idx)).join('')}</div>` +
+          (hasDuplicateInDraft ? '<div class="text-center text-xs font-black text-rose-700">※1〜4の数字は重複しないように3つ選んでください</div>' : '') +
+          `<div class="text-center pt-1"><button onclick="submitSyncedInterceptAction()" ${hasDuplicateInDraft ? 'disabled' : ''} class="btn-press ${hasDuplicateInDraft ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-700 text-white'} font-black px-8 py-3 rounded-xl shadow text-base"><i class="fa-solid fa-ear-listen mr-1.5"></i>このコードで盗聴を確定する</button></div>` +
+          `</div>`
+        : `<div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-4 text-center font-bold text-emerald-900"><i class="fa-solid fa-check-circle mr-1"></i>チームで盗聴コード（<span class="font-mono-tech">${sharedDraft.join(' - ')}</span>）を確定しました！${activeTeamName}の解読完了を待っています...</div>`),
+    '</div>'
+  ].join('');
+}
+
+function selectDecryptDigit(slotIdx, val) {
+  playSound('tap');
+  localDraft.decryptGuess[slotIdx] = val;
+  renderAll();
+}
+
+function updateSyncedInterceptDigit(slotIdx, val) {
+  playSound('tap');
+  sendActionToHost({
+    type: 'UPDATE_INTERCEPT_DRAFT',
+    slotIdx,
+    val
+  });
+}
+
+function submitSyncedInterceptAction() {
+  const currentDraft = viewState && viewState.teams && viewState.teams[viewState.activeTeam === 'WHITE' ? 'BLACK' : 'WHITE']
+    ? viewState.teams[viewState.activeTeam === 'WHITE' ? 'BLACK' : 'WHITE'].interceptDraft
+    : null;
+  if (!currentDraft || new Set(currentDraft).size !== 3) {
+    playSound('alert');
+    showToast('1〜4の数字は重複しないように3つ選んでください', 'error');
+    return;
+  }
+  playSound('action');
+  sendActionToHost({
+    type: 'SUBMIT_INTERCEPT_GUESS',
+    guess: [...currentDraft]
+  });
+}
+
+function submitDecryptGuessAction() {
+  if (new Set(localDraft.decryptGuess).size !== 3) {
+    playSound('alert');
+    showToast('1〜4の数字は重複しないように3つ選んでください', 'error');
+    return;
+  }
+  playSound('action');
+  sendActionToHost({ type: 'SUBMIT_DECRYPT_GUESS', guess: [...localDraft.decryptGuess] });
+}
+
+function renderTurnResultPanel() {
+  const s = viewState.lastTurnSummary;
+  if (!s) return '';
+  const formatCode = (arr) => arr ? arr.join(' - ') : '---';
+  const activeName = s.activeTeam === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+  const defendingName = s.defendingTeam === 'WHITE' ? 'ホワイトチーム' : 'ブラックチーム';
+  const turnLabel = s.turnHalf === 'FIRST' ? '先攻ターン' : '後攻ターン';
+
+  let nextBtnLabel = '次のターンへ進む';
+  if (viewState.pendingNextAction === 'GAME_OVER') {
+    nextBtnLabel = '最終結果（勝敗確定）へ進む';
+  } else if (viewState.pendingNextAction === 'SECOND_TURN') {
+    nextBtnLabel = '後攻チームのターンへ進む';
+  } else if (viewState.pendingNextAction === 'NEXT_ROUND') {
+    nextBtnLabel = '次のラウンドへ進む';
+  }
+
+  return [
+    '<div class="bg-white border-3 border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg space-y-5">',
+    `  <div class="text-center border-b-2 border-slate-100 pb-3"><span class="bg-slate-900 text-amber-400 text-xs font-black px-3 py-1 rounded-full">ROUND ${s.round} - ${turnLabel} RESULT</span><h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5">${activeName} の暗号 結果判定</h3></div>`,
+    '  <div class="max-w-2xl mx-auto bg-slate-50 border-2 border-slate-300 rounded-2xl p-4 sm:p-5 space-y-3">',
+    `    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><span class="font-black text-slate-900 text-base sm:text-lg">公開されたヒント</span><span class="bg-slate-900 text-amber-400 font-mono-tech font-black text-xl px-3.5 py-1 rounded-lg self-start sm:self-auto">正解コード: ${formatCode(s.code)}</span></div>`,
+    `    <div class="text-sm sm:text-base font-bold text-slate-800 bg-white p-3 rounded-xl border border-slate-200">「${(s.clues || []).map(escapeHtml).join('」 / 「')}」</div>`,
+    '    <div class="space-y-2 text-sm sm:text-base font-bold pt-1">',
+    `      <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200"><span>${activeName}（自チーム解読）:</span>${s.decryptSkipped ? '<span class="text-slate-400">スキップ</span>' : `<span class="${s.decryptOk ? 'text-emerald-600' : 'text-rose-600 font-black'}">${formatCode(s.decryptGuess)} → ${s.decryptOk ? '成功！' : '失敗（ミス通信+1）'}</span>`}</div>`,
+    s.round >= 2
+      ? `<div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200"><span>${defendingName}（敵の盗聴）:</span><span class="${s.interceptOk ? 'text-emerald-600 font-black' : 'text-slate-500'}">${formatCode(s.interceptGuess)} → ${s.interceptOk ? `盗聴成功！（${defendingName}に傍受+1）` : '盗聴失敗'}</span></div>`
+      : '',
+    '    </div>',
+    s.decidedImmediately
+      ? `<div class="bg-rose-50 border-2 border-rose-400 text-rose-900 rounded-xl p-3 text-center font-black text-sm"><i class="fa-solid fa-flag-checkered mr-1"></i>勝敗条件に到達しました！次の画面で最終結果を表示します。</div>`
+      : '',
+    '  </div>',
+    isHost
+      ? `<div class="pt-1 text-center"><button onclick="sendActionToHost({ type: 'NEXT_STEP_AFTER_TURN' }); playSound('action');" class="btn-press bg-slate-900 hover:bg-slate-800 text-white font-black px-8 py-3.5 rounded-xl shadow-lg text-base sm:text-lg inline-flex items-center gap-2"><span>${nextBtnLabel}</span><i class="fa-solid fa-arrow-right text-amber-400"></i></button></div>`
+      : '<div class="text-center text-sm font-bold text-slate-600"><i class="fa-solid fa-spinner fa-spin mr-1.5 text-sky-600"></i>ホストが次のステップへ進めるのを待っています...</div>',
+    '</div>'
+  ].join('');
+}
+
+function buildCluesByDigit(teamData) {
+  const cluesByDigit = { 1: [], 2: [], 3: [], 4: [] };
+  (teamData.history || []).forEach(h => {
+    const author = h.encryptorName || '不明';
+    h.code.forEach((digit, idx) => {
+      cluesByDigit[digit].push({
+        round: h.round,
+        clue: h.clues[idx],
+        author
       });
-    }
+    });
+  });
+  return cluesByDigit;
+}
 
-    // --- 夜フェイズ画面 ---
-    function renderNightScreen(gs, me) {
-      const myMeta = ROLE_META[gs.myRole];
-      const murdererPlayer = gs.players.find(p => p.id === gs.murdererId);
+function renderClueHistoryItems(items) {
+  if (!items || items.length === 0) {
+    return '<div class="text-xs text-slate-400 py-2">記録なし</div>';
+  }
+  return items.map(item =>
+    `<div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs">` +
+    `<div class="min-w-0"><span class="font-mono-tech font-bold text-slate-500 mr-1.5">R${item.round}</span><span class="font-black text-slate-900 break-all">${escapeHtml(item.clue)}</span></div>` +
+    `<span class="shrink-0 bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded text-[11px]"><i class="fa-solid fa-user mr-1 text-slate-400"></i>${escapeHtml(item.author)}</span>` +
+    `</div>`
+  ).join('');
+}
 
-      let roleBanner = `
-        <div class="p-5 rounded-3xl border-4 ${myMeta.cardClass} shadow-md mb-6">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-black uppercase tracking-wider text-slate-500">あなたの極秘役職</span>
-              <h2 class="text-3xl font-black text-slate-900 mt-0.5 flex items-center gap-3">
-                <span class="${myMeta.badgeClass} px-4 py-1 rounded-xl text-xl">${myMeta.label}</span>
-                <span>（${myMeta.team === "MURDERER" ? "殺人犯陣営" : "捜査官陣営"}）</span>
-              </h2>
-            </div>
-          </div>
-        </div>
-      `;
+function renderTeamRecordSheet(tKey, title) {
+  const t = viewState.teams[tKey];
+  const isWhite = tKey === 'WHITE';
+  const cluesByDigit = buildCluesByDigit(t);
 
-      if (gs.phase === "NIGHT_MURDERER") {
-        if (gs.myRole === "MURDERER") {
-          return `
-            ${roleBanner}
-            <div class="bg-white rounded-3xl border-4 border-rose-500 p-6 shadow-xl space-y-6">
-              <div>
-                <h3 class="text-2xl font-black text-rose-700"><i class="fa-solid fa-skull-crossbones mr-2"></i>犯行手段の選択</h3>
-                <p class="font-bold text-slate-700 mt-1">あなたの手元に配られたカードから、今回の事件の正解となる<strong>「凶器カード1枚」</strong>と<strong>「証拠カード1枚」</strong>をクリックして選択してください。</p>
-              </div>
+  return [
+    `<div class="bg-white border-2 ${isWhite ? 'border-sky-300' : 'border-amber-300'} rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">`,
+    `  <div class="flex items-center justify-between border-b border-slate-200 pb-2"><h4 class="font-black text-sm sm:text-base ${isWhite ? 'text-sky-950' : 'text-amber-950'}"><i class="fa-solid fa-table-list mr-1.5"></i>${title}</h4><span class="text-xs font-bold text-slate-500">番号別ヒント履歴（作成者表示）</span></div>`,
+    `  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${[1, 2, 3, 4].map(digit =>
+      `<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">` +
+      `<div class="flex items-center gap-1.5"><span class="font-mono-tech font-black text-xs px-2 py-0.5 rounded ${isWhite ? 'bg-sky-600 text-white' : 'bg-amber-600 text-white'}">#${digit}</span><span class="text-xs font-black text-slate-800 truncate">${t.keywords ? escapeHtml(t.keywords[digit - 1]) : ''}</span></div>` +
+      `<div class="space-y-1">${renderClueHistoryItems(cluesByDigit[digit])}</div>` +
+      `</div>`
+    ).join('')}</div>`,
+    '</div>'
+  ].join('');
+}
 
-              <div>
-                <h4 class="font-black text-lg text-rose-800 mb-2">1. 凶器カード（赤いカードから1枚選択）</h4>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                  ${me.weapons.map(w => {
-                    const selected = clientState.tempMurdererWeapon === w;
-                    return `
-                      <button onclick="selectMurdererWeapon('${w}')"
-                        class="card-weapon p-4 rounded-2xl font-black text-lg text-center transition transform active:scale-95 ${selected ? 'ring-4 ring-amber-400 scale-105 shadow-xl' : 'opacity-90 hover:opacity-100'}">
-                        <div class="text-xs font-bold mb-1">凶器</div>
-                        <div>${w}</div>
-                        ${selected ? '<div class="mt-2 bg-rose-700 text-white text-xs py-0.5 rounded-full">選択中</div>' : ''}
-                      </button>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
+function setChatFontSize(size) {
+  playSound('tap');
+  localDraft.chatFontSize = size;
+  renderAll();
+  scrollChatToBottom();
+}
 
-              <div>
-                <h4 class="font-black text-lg text-blue-800 mb-2">2. 証拠カード（青いカードから1枚選択）</h4>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                  ${me.evidences.map(e => {
-                    const selected = clientState.tempMurdererEvidence === e;
-                    return `
-                      <button onclick="selectMurdererEvidence('${e}')"
-                        class="card-evidence p-4 rounded-2xl font-black text-lg text-center transition transform active:scale-95 ${selected ? 'ring-4 ring-amber-400 scale-105 shadow-xl' : 'opacity-90 hover:opacity-100'}">
-                        <div class="text-xs font-bold mb-1">証拠</div>
-                        <div>${e}</div>
-                        ${selected ? '<div class="mt-2 bg-blue-700 text-white text-xs py-0.5 rounded-full">選択中</div>' : ''}
-                      </button>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
+function toggleChatExpanded() {
+  playSound('tap');
+  localDraft.chatExpanded = !localDraft.chatExpanded;
+  renderAll();
+  scrollChatToBottom();
+}
 
-              <div class="pt-4 border-t-2 border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                <div class="font-black text-base text-slate-800">
-                  選択中：<span class="text-rose-600">${clientState.tempMurdererWeapon || "未選択"}</span> ＋ <span class="text-blue-600">${clientState.tempMurdererEvidence || "未選択"}</span>
-                </div>
-                <button onclick="confirmMurdererSolution()"
-                  class="bg-rose-600 hover:bg-rose-700 text-white font-black px-8 py-4 rounded-2xl text-lg shadow-lg transition active:scale-95">
-                  この組み合わせで犯行を実行する
-                </button>
-              </div>
-            </div>
-          `;
-        } else {
-          return `
-            ${roleBanner}
-            <div class="bg-white rounded-3xl border-4 border-slate-300 p-6 shadow-md text-center space-y-4">
-              <div class="text-4xl text-indigo-600"><i class="fa-solid fa-moon fa-bounce"></i></div>
-              <h3 class="text-2xl font-black text-slate-900">殺人犯が犯行手段を選択しています…</h3>
-              <p class="font-bold text-slate-600">今のうちに全プレイヤーのテーブルに並んでいる凶器・証拠カードを確認しておきましょう。</p>
-            </div>
-            <div class="mt-6">${renderAllPlayersCardsBoard(gs, me, false)}</div>
-          `;
+function renderTeamChatPanel() {
+  const me = viewState.players.find(p => p.id === myPeerId);
+  if (!me) return '';
+  const isWhite = me.team === 'WHITE';
+  const messages = viewState.myTeamChat || [];
+
+  const textSizeClass = localDraft.chatFontSize === 'sm'
+    ? 'text-xs'
+    : (localDraft.chatFontSize === 'lg' ? 'text-base sm:text-lg' : 'text-sm sm:text-base');
+
+  const boxHeightClass = localDraft.chatExpanded ? 'h-72' : 'h-44';
+
+  return [
+    `<div class="mt-5 bg-white border-3 ${isWhite ? 'team-white-border' : 'team-black-border'} rounded-2xl p-4 shadow-md space-y-3">`,
+    `  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">`,
+    `    <h3 class="font-black text-base ${isWhite ? 'text-sky-950' : 'text-amber-950'} flex items-center gap-2"><i class="fa-solid fa-lock text-emerald-600"></i>味方専用チャット（${isWhite ? 'ホワイト' : 'ブラック'}）<span id="chat-msg-count" class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">${messages.length}件</span></h3>`,
+    `    <div class="flex items-center gap-1.5">`,
+    `      <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-xs font-black">`,
+    `        <button type="button" onclick="setChatFontSize('sm')" class="px-2 py-1 rounded-md ${localDraft.chatFontSize === 'sm' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-white'}">小</button>`,
+    `        <button type="button" onclick="setChatFontSize('md')" class="px-2 py-1 rounded-md ${localDraft.chatFontSize === 'md' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-white'}">中</button>`,
+    `        <button type="button" onclick="setChatFontSize('lg')" class="px-2 py-1 rounded-md ${localDraft.chatFontSize === 'lg' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-white'}">大</button>`,
+    `      </div>`,
+    `      <button type="button" onclick="toggleChatExpanded()" class="btn-press bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-2.5 py-1 rounded-lg text-xs">${localDraft.chatExpanded ? '縮小' : '広げる'}</button>`,
+    `    </div>`,
+    `  </div>`,
+    `  <div id="team-chat-box" class="bg-slate-50 border border-slate-200 rounded-xl p-3 ${boxHeightClass} overflow-y-auto space-y-2.5">${renderChatMessagesHtml()}</div>`,
+    '  <div class="flex gap-2 items-center">',
+    `    <input id="team-chat-input" type="text" maxlength="140" autocomplete="off" value="${escapeHtml(localDraft.chatInput)}" oninput="localDraft.chatInput = this.value; const cnt = document.getElementById('chat-char-count'); if(cnt) cnt.textContent = this.value.length + '/140';" onkeydown="if(event.key==='Enter' && !event.isComposing){ event.preventDefault(); sendTeamChatAction(); }" placeholder="味方だけに送るメッセージを入力..." class="flex-1 px-3.5 py-2.5 ${textSizeClass} font-bold bg-slate-50 border-2 border-slate-300 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-600" />`,
+    `    <span id="chat-char-count" class="hidden sm:inline font-mono-tech text-xs font-bold text-slate-400 shrink-0">${localDraft.chatInput.length}/140</span>`,
+    '    <button type="button" onclick="sendTeamChatAction()" class="btn-press bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-2.5 rounded-xl shadow text-sm sm:text-base flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-paper-plane"></i>送信</button>',
+    '  </div>',
+    '</div>'
+  ].join('');
+}
+
+function sendTeamChatAction() {
+  const inp = document.getElementById('team-chat-input');
+  const rawVal = inp ? inp.value : localDraft.chatInput;
+  const text = normalizeText(rawVal);
+  if (!text) return;
+  playSound('tap');
+  localDraft.chatInput = '';
+  if (inp) inp.value = '';
+  const cnt = document.getElementById('chat-char-count');
+  if (cnt) cnt.textContent = '0/140';
+  sendActionToHost({ type: 'SEND_TEAM_CHAT', text });
+}
+
+function scrollChatToBottom() {
+  const box = document.getElementById('team-chat-box');
+  if (box) box.scrollTop = box.scrollHeight;
+}
+
+function renderGameOverScreen() {
+  const isWhiteWin = viewState.winner === 'WHITE';
+  const isBlackWin = viewState.winner === 'BLACK';
+  const bannerBg = isWhiteWin ? 'bg-sky-600 text-white' : (isBlackWin ? 'bg-slate-900 text-amber-400' : 'bg-emerald-700 text-white');
+  const titleText = isWhiteWin ? 'WHITE TEAM WINS!' : (isBlackWin ? 'BLACK TEAM WINS!' : 'DRAW GAME!');
+
+  return [
+    '<div class="space-y-5 py-2 pb-10">',
+    `  <div class="${bannerBg} rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-3"><div class="text-4xl sm:text-5xl"><i class="fa-solid fa-trophy text-amber-300"></i></div><h2 class="font-mono-tech text-3xl sm:text-5xl font-black tracking-wider">${titleText}</h2><p class="text-base sm:text-xl font-bold opacity-95">${escapeHtml(viewState.winReason)}</p></div>`,
+    `  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${['WHITE', 'BLACK'].map(tKey => {
+      const t = viewState.teams[tKey];
+      const isW = tKey === 'WHITE';
+      const cluesByDigit = buildCluesByDigit(t);
+      return [
+        `<div class="bg-white border-3 ${isW ? 'team-white-border' : 'team-black-border'} rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">`,
+        `  <div class="flex items-center justify-between border-b border-slate-200 pb-2"><h3 class="text-lg font-black ${isW ? 'text-sky-950' : 'text-amber-950'}">${isW ? 'ホワイトチーム' : 'ブラックチーム'}の正体キーワード</h3><span class="text-xs font-black bg-slate-100 px-2.5 py-1 rounded-full">傍受: ${t.interceptTokens} / ミス: ${t.miscommTokens}</span></div>`,
+        `  <div class="grid grid-cols-2 gap-2">${(t.keywords || []).map((kw, i) => `<div class="bg-slate-50 border border-slate-300 rounded-xl p-2.5 flex items-center gap-2"><span class="font-mono-tech font-black px-2 py-0.5 rounded text-sm ${isW ? 'bg-sky-600 text-white' : 'bg-amber-600 text-white'}">#${i + 1}</span><span class="font-black text-base text-slate-900">${escapeHtml(kw)}</span></div>`).join('')}</div>`,
+        `  <div class="space-y-2 pt-1">`,
+        `    <div class="text-xs font-black text-slate-600"><i class="fa-solid fa-note-sticky mr-1"></i>キーワードごとのヒントメモ結果（作成者表示）</div>`,
+        `    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${[1, 2, 3, 4].map(digit =>
+          `<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">` +
+          `<div class="flex items-center gap-1.5"><span class="font-mono-tech font-black text-xs px-2 py-0.5 rounded ${isW ? 'bg-sky-600 text-white' : 'bg-amber-600 text-white'}">#${digit}</span><span class="text-xs font-black text-slate-900 truncate">${t.keywords ? escapeHtml(t.keywords[digit - 1]) : ''}</span></div>` +
+          `<div class="space-y-1">${renderClueHistoryItems(cluesByDigit[digit])}</div>` +
+          `</div>`
+        ).join('')}</div>`,
+        `  </div>`,
+        `</div>`
+      ].join('');
+    }).join('')}</div>`,
+    isHost
+      ? '<div class="text-center pt-2"><button onclick="sendActionToHost({ type: \'RETURN_TO_LOBBY\' }); playSound(\'action\');" class="btn-press bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-lg text-lg inline-flex items-center gap-2"><i class="fa-solid fa-rotate-left"></i>ロビーに戻って再戦する</button></div>'
+      : '<div class="text-center text-sm font-bold text-slate-600">ホストがロビーへ戻る操作を行うと再戦できます</div>',
+    '</div>'
+  ].join('');
+}
+
+function toggleTimer() {
+  playSound('tap');
+  if (localDraft.timerRunning) {
+    stopTimer();
+  } else {
+    localDraft.timerRunning = true;
+    timerInterval = setInterval(() => {
+      if (localDraft.timerRemaining > 0) {
+        localDraft.timerRemaining -= 1;
+        const disp = document.getElementById('timer-display');
+        if (disp) disp.textContent = `${localDraft.timerRemaining}s`;
+        if (localDraft.timerRemaining === 0) {
+          playSound('alert');
+          showToast('タイマー（45秒）が経過しました！', 'warn');
+          stopTimer();
         }
       }
+    }, 1000);
+  }
+  renderAll();
+}
 
-      if (gs.phase === "NIGHT_CONFIRM") {
-        let secretInfoHtml = "";
+function stopTimer() {
+  localDraft.timerRunning = false;
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
 
-        if (gs.myRole === "FORENSIC") {
-          secretInfoHtml = `
-            <div class="bg-purple-50 border-3 border-purple-400 rounded-2xl p-5 space-y-2">
-              <div class="font-black text-purple-900 text-lg"><i class="fa-solid fa-microscope mr-2"></i>法医学者への極秘情報</div>
-              <p class="font-bold text-slate-800">殺人犯は <span class="text-rose-600 font-black text-xl">${murdererPlayer ? murdererPlayer.name : ""}</span> です。</p>
-              <p class="font-bold text-slate-800">正解の凶器：<span class="bg-rose-600 text-white px-3 py-0.5 rounded-lg font-black">${gs.solution.weapon}</span> ／ 正解の証拠：<span class="bg-blue-600 text-white px-3 py-0.5 rounded-lg font-black">${gs.solution.evidence}</span></p>
-              <p class="text-sm font-bold text-purple-800 pt-1">※これから先、あなたは一切喋ることができません。場面タイルに弾丸マーカーを置いて導いてください！</p>
-            </div>
-          `;
-        } else if (gs.myRole === "ACCOMPLICE") {
-          secretInfoHtml = `
-            <div class="bg-orange-50 border-3 border-orange-400 rounded-2xl p-5 space-y-2">
-              <div class="font-black text-orange-900 text-lg"><i class="fa-solid fa-user-secret mr-2"></i>共犯者への極秘情報</div>
-              <p class="font-bold text-slate-800">あなたのボス（殺人犯）は <span class="text-rose-600 font-black text-xl">${murdererPlayer ? murdererPlayer.name : ""}</span> です。</p>
-              <p class="font-bold text-slate-800">正解の凶器：<span class="bg-rose-600 text-white px-3 py-0.5 rounded-lg font-black">${gs.solution.weapon}</span> ／ 正解の証拠：<span class="bg-blue-600 text-white px-3 py-0.5 rounded-lg font-black">${gs.solution.evidence}</span></p>
-              <p class="text-sm font-bold text-orange-800 pt-1">※殺人犯が疑われないよう、議論を巧みに誘導してサポートしてください！</p>
-            </div>
-          `;
-        } else if (gs.myRole === "WITNESS") {
-          const suspectNames = gs.witnessSuspectIds
-            .map(id => gs.players.find(p => p.id === id)?.name)
-            .filter(Boolean);
-          secretInfoHtml = `
-            <div class="bg-emerald-50 border-3 border-emerald-400 rounded-2xl p-5 space-y-2">
-              <div class="font-black text-emerald-900 text-lg"><i class="fa-solid fa-eye mr-2"></i>目撃者への極秘情報</div>
-              <p class="font-bold text-slate-800">あなたが目撃した犯人陣営（殺人犯・共犯者）は：<span class="text-rose-600 font-black text-xl">${suspectNames.join(" 、 ")}</span> です。</p>
-              <p class="text-sm font-bold text-emerald-800 pt-1">※どちらが殺人犯でどちらが共犯者かは分かりません。また、殺人犯にあなたの正体がバレると逆転負けになるため慎重に立ち回ってください！</p>
-            </div>
-          `;
-        } else {
-          secretInfoHtml = `
-            <div class="bg-blue-50 border-3 border-blue-300 rounded-2xl p-5">
-              <div class="font-black text-blue-900 text-lg"><i class="fa-solid fa-shield-halved mr-2"></i>捜査官の任務</div>
-              <p class="font-bold text-slate-700 mt-1">夜間に得られる特別な情報はありません。法医学者のヒントを信じて真相を突き止めましょう！</p>
-            </div>
-          `;
-        }
+function resetTimer() {
+  playSound('tap');
+  stopTimer();
+  localDraft.timerRemaining = 45;
+  renderAll();
+}
 
-        const unconfirmedCount = gs.players.filter(p => !p.confirmedNight).length;
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
 
-        return `
-          ${roleBanner}
-          <div class="bg-white rounded-3xl border-4 border-slate-300 p-6 shadow-xl space-y-6">
-            ${secretInfoHtml}
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <div class="font-black text-slate-700">
-                確認待ち：あと <span class="text-2xl text-indigo-600">${unconfirmedCount}</span> 人
-              </div>
-              ${me.confirmedNight ? `
-                <div class="bg-emerald-100 text-emerald-800 border-2 border-emerald-400 font-black px-6 py-3 rounded-2xl">
-                  <i class="fa-solid fa-check-circle mr-2"></i>確認完了！他のプレイヤーを待っています…
-                </div>
-              ` : `
-                <button onclick="sendToHost({type:'CONFIRM_NIGHT'})"
-                  class="bg-indigo-600 hover:bg-indigo-700 text-white font-black px-8 py-4 rounded-2xl text-lg shadow-lg transition active:scale-95">
-                  内容を確認した（捜査へ進む）
-                </button>
-              `}
-            </div>
-          </div>
-          <div class="mt-6">${renderAllPlayersCardsBoard(gs, me, false)}</div>
-        `;
-      }
-    }
-
-    function selectMurdererWeapon(w) {
-      playSound("tap");
-      clientState.tempMurdererWeapon = w;
-      renderAll();
-    }
-
-    function selectMurdererEvidence(e) {
-      playSound("tap");
-      clientState.tempMurdererEvidence = e;
-      renderAll();
-    }
-
-    function confirmMurdererSolution() {
-      if (!clientState.tempMurdererWeapon || !clientState.tempMurdererEvidence) {
-        showToast("凶器カードと証拠カードを1枚ずつ選択してください", "error");
-        return;
-      }
-      playSound("action");
-      sendToHost({
-        type: "MURDERER_SELECT_SOLUTION",
-        weapon: clientState.tempMurdererWeapon,
-        evidence: clientState.tempMurdererEvidence
-      });
-    }
-
-    // --- 昼：捜査フェイズ画面 ---
-    function renderInvestigationScreen(gs, me) {
-      const isForensic = gs.myRole === "FORENSIC";
-      const myMeta = ROLE_META[gs.myRole];
-      const murdererPlayer = gs.players.find(p => p.id === gs.murdererId);
-      const hasTimer = gs.rules.timerSeconds > 0;
-      const isTimeUpGuide = hasTimer && gs.remainingSeconds === 0;
-
-      let topStatusHtml = `
-        <div class="bg-white rounded-3xl border-4 border-slate-300 p-4 sm:p-5 shadow-md mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="bg-slate-900 text-white font-black px-4 py-2 rounded-2xl text-lg">
-              第 ${gs.round} / ${gs.rules.maxRounds} ラウンド
-            </span>
-            ${hasTimer ? `
-              <div class="px-4 py-2 rounded-2xl border-2 font-black text-lg flex items-center gap-2 ${isTimeUpGuide ? 'bg-amber-100 border-amber-500 text-amber-900' : 'bg-indigo-50 border-indigo-300 text-indigo-900'}">
-                <i class="fa-solid fa-stopwatch"></i>
-                <span>目安タイマー：${formatSeconds(gs.remainingSeconds)}</span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-white/80">${isTimeUpGuide ? '目安経過（続行可能）' : '目安'}</span>
-              </div>
-            ` : ""}
-            <span class="${myMeta.badgeClass} font-black px-4 py-2 rounded-2xl text-base">
-              あなた：${myMeta.label}
-            </span>
-            ${gs.solution ? `
-              <div class="bg-amber-50 border-2 border-amber-400 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black text-amber-950">
-                極秘正解：${murdererPlayer ? murdererPlayer.name : ""}（<span class="text-rose-600">${gs.solution.weapon}</span> ＋ <span class="text-blue-600">${gs.solution.evidence}</span>）
-              </div>
-            ` : ""}
-            ${gs.myRole === "WITNESS" ? `
-              <div class="bg-emerald-50 border-2 border-emerald-400 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black text-emerald-950">
-                目撃した犯人陣営：${gs.witnessSuspectIds.map(id => gs.players.find(p => p.id === id)?.name).join(" / ")}
-              </div>
-            ` : ""}
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            ${!isForensic && me.hasBadge && gs.hintsPublished ? `
-              <button onclick="openAccuseModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-black px-5 py-3 rounded-2xl text-base shadow-lg transition active:scale-95">
-                <i class="fa-solid fa-gavel mr-2"></i>解決の宣言（告発）
-              </button>
-            ` : ""}
-            ${!isForensic && !me.hasBadge ? `
-              <span class="bg-slate-200 text-slate-600 font-black px-4 py-2.5 rounded-xl text-sm">
-                <i class="fa-solid fa-ban mr-1"></i>バッジ使用済み
-              </span>
-            ` : ""}
-            ${isForensic && !gs.hintsPublished ? `
-              <button onclick="sendToHost({type:'PUBLISH_HINTS'})" class="bg-purple-600 hover:bg-purple-700 text-white font-black px-6 py-3 rounded-2xl text-base shadow-lg transition active:scale-95">
-                <i class="fa-solid fa-bullhorn mr-2"></i>ヒントを確定して公開する
-              </button>
-            ` : ""}
-            ${isForensic && gs.hintsPublished ? `
-              <button onclick="sendToHost({type:'NEXT_ROUND'})" class="bg-slate-800 hover:bg-slate-950 text-white font-black px-5 py-3 rounded-2xl text-base shadow-lg transition active:scale-95">
-                ${gs.round < gs.rules.maxRounds
-                  ? `<i class="fa-solid fa-forward-step mr-2"></i>第${gs.round + 1}ラウンドへ進む`
-                  : `<i class="fa-solid fa-hourglass-end mr-2"></i>最終ラウンド終了（時間切れ判定）`}
-              </button>
-            ` : ""}
-          </div>
-        </div>
-      `;
-
-      let forensicGuideHtml = "";
-      if (isForensic && !gs.hintsPublished) {
-        if (gs.round === 1) {
-          forensicGuideHtml = `
-            <div class="bg-purple-100 border-3 border-purple-500 text-purple-950 p-4 rounded-2xl mb-6 font-black text-base">
-              <i class="fa-solid fa-circle-info mr-2"></i>
-              【法医学者の操作】6枚の場面タイルそれぞれの「1つの項目」をクリックして弾丸マーカー（計6個）を配置し、「ヒントを確定して公開する」を押してください。
-            </div>
-          `;
-        } else {
-          forensicGuideHtml = `
-            <div class="bg-purple-100 border-3 border-purple-500 text-purple-950 p-4 rounded-2xl mb-6 font-black text-base">
-              <i class="fa-solid fa-circle-info mr-2"></i>
-              【第${gs.round}ラウンドの操作】${!gs.swappedThisRound
-                ? "まず、場にある4枚の「状況タイル（茶色）」のうち1枚の『交換する』ボタンを押して新しいタイルを引いてください。"
-                : "新しく出た状況タイルの項目を1つクリックして弾丸マーカーを配置し、「ヒントを確定して公開する」を押してください。"}
-            </div>
-          `;
-        }
-      } else if (!isForensic && !gs.hintsPublished) {
-        forensicGuideHtml = `
-          <div class="bg-indigo-50 border-3 border-indigo-300 text-indigo-950 p-4 rounded-2xl mb-6 font-black text-base text-center">
-            <i class="fa-solid fa-spinner fa-spin mr-2"></i>法医学者が第${gs.round}ラウンドのヒント（弾丸マーカー）を配置しています…
-          </div>
-        `;
-      }
-
-      let tilesGridHtml = `
-        <div class="mb-8">
-          <h3 class="text-xl font-black text-slate-800 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-table-columns text-purple-600"></i>法医学者の場面タイル（ヒントボード）
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${gs.boardTiles.map((tile, tIdx) => {
-              const tileStyle = tile.type === "CAUSE" ? "tile-cause" : (tile.type === "LOCATION" ? "tile-location" : "tile-scene");
-              const badgeColor = tile.type === "CAUSE" ? "bg-purple-700" : (tile.type === "LOCATION" ? "bg-emerald-700" : "bg-amber-700");
-              const selectedOptIdx = gs.markers[tIdx];
-              const canSwap = isForensic && !gs.hintsPublished && gs.round >= 2 && !gs.swappedThisRound && tile.type === "SCENE";
-
-              return `
-                <div class="${tileStyle} rounded-2xl p-4 shadow-sm flex flex-col justify-between">
-                  <div class="flex items-center justify-between border-b-2 border-black/10 pb-2 mb-3">
-                    <div class="flex items-center gap-2">
-                      <span class="${badgeColor} text-white text-xs font-black px-2.5 py-0.5 rounded-md">
-                        ${tile.type === "CAUSE" ? "死因" : (tile.type === "LOCATION" ? "現場" : "状況")}
-                      </span>
-                      <span class="font-black text-lg text-slate-900">${tile.title}</span>
-                    </div>
-                    ${canSwap ? `
-                      <button onclick="sendToHost({type:'SWAP_SCENE_TILE', tileIndex:${tIdx}})"
-                        class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-black px-2.5 py-1.5 rounded-lg shadow transition active:scale-95">
-                        <i class="fa-solid fa-rotate mr-1"></i>交換する
-                      </button>
-                    ` : ""}
-                  </div>
-
-                  <div class="grid grid-cols-2 gap-2">
-                    ${tile.options.map((opt, oIdx) => {
-                      const hasMarker = selectedOptIdx === oIdx;
-                      const showMarkerToMe = hasMarker && (isForensic || gs.hintsPublished);
-                      return `
-                        <button onclick="onTileOptionClick(${tIdx}, ${oIdx})"
-                          class="relative text-left px-3 py-2.5 rounded-xl font-black text-sm sm:text-base border-2 transition
-                          ${showMarkerToMe ? 'bg-slate-900 text-white border-slate-950 shadow-md' : 'bg-white/90 hover:bg-white text-slate-800 border-black/15'}">
-                          <span>${opt}</span>
-                          ${showMarkerToMe ? `
-                            <span class="bullet-marker absolute -top-2 -right-2 w-6 h-6 rounded-full bg-amber-400 border-2 border-slate-950 flex items-center justify-center text-slate-950 text-xs font-black">
-                              ●
-                            </span>
-                          ` : ""}
-                        </button>
-                      `;
-                    }).join("")}
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `;
-
-      let playersCardsHtml = renderAllPlayersCardsBoard(gs, me, true);
-
-      let logHtml = `
-        <div class="mt-8 bg-white rounded-2xl border-3 border-slate-300 p-4">
-          <h4 class="font-black text-base text-slate-700 mb-2"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i>捜査履歴ログ</h4>
-          <div class="space-y-1.5 max-h-40 overflow-y-auto text-sm font-bold text-slate-700">
-            ${gs.actionLog.map(l => `
-              <div class="border-b border-slate-100 pb-1"><span class="text-slate-400 text-xs mr-2">[${l.time}]</span>${l.text}</div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-
-      return topStatusHtml + forensicGuideHtml + tilesGridHtml + playersCardsHtml + logHtml;
-    }
-
-    function onTileOptionClick(tileIndex, optionIndex) {
-      const gs = clientState.gameState;
-      if (!gs || gs.myRole !== "FORENSIC" || gs.hintsPublished) return;
-      playSound("tap");
-      sendToHost({ type: "PLACE_MARKER", tileIndex, optionIndex });
-    }
-
-    function renderAllPlayersCardsBoard(gs, me, showBadges) {
-      const suspects = gs.players.filter(p => p.id !== gs.murdererId || gs.myRole === "FORENSIC" || gs.myRole === "MURDERER" || gs.myRole === "ACCOMPLICE" || gs.phase === "GAME_OVER");
-      return `
-        <div>
-          <h3 class="text-xl font-black text-slate-800 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-id-card-clip text-indigo-600"></i>容疑者一覧（各プレイヤーの凶器・証拠カード）
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${suspects.map(p => {
-              const isMe = p.id === clientState.myId;
-              const isKnownMurderer = gs.murdererId === p.id;
-              const isWitnessSuspect = gs.witnessSuspectIds && gs.witnessSuspectIds.includes(p.id);
-
-              return `
-                <div class="bg-white rounded-2xl border-3 ${isKnownMurderer ? 'border-rose-500 ring-2 ring-rose-200' : (isMe ? 'border-indigo-400' : 'border-slate-300')} p-4 shadow-sm">
-                  <div class="flex items-center justify-between mb-3 pb-2 border-b-2 border-slate-100">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="font-black text-lg text-slate-900">${p.name}</span>
-                      ${isMe ? '<span class="bg-indigo-600 text-white text-xs font-black px-2 py-0.5 rounded">あなた</span>' : ''}
-                      ${isKnownMurderer ? '<span class="bg-rose-600 text-white text-xs font-black px-2 py-0.5 rounded">殺人犯</span>' : ''}
-                      ${!isKnownMurderer && isWitnessSuspect ? '<span class="bg-emerald-600 text-white text-xs font-black px-2 py-0.5 rounded">目撃対象</span>' : ''}
-                    </div>
-                    ${showBadges ? `
-                      <div>
-                        ${p.hasBadge
-                          ? '<span class="bg-amber-100 text-amber-900 border border-amber-400 text-xs font-black px-2.5 py-1 rounded-full"><i class="fa-solid fa-shield mr-1 text-amber-600"></i>バッジあり</span>'
-                          : '<span class="bg-slate-100 text-slate-400 text-xs font-black px-2.5 py-1 rounded-full">バッジなし</span>'}
-                      </div>
-                    ` : ''}
-                  </div>
-
-                  <div class="mb-2.5">
-                    <div class="text-xs font-black text-rose-700 mb-1">凶器カード（赤・${p.weapons.length}枚）</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                      ${p.weapons.map(w => {
-                        const isSol = gs.solution && isKnownMurderer && gs.solution.weapon === w;
-                        return `
-                          <div class="card-weapon px-2 py-2 rounded-xl text-center font-black text-xs sm:text-sm relative ${isSol ? 'ring-3 ring-amber-400' : ''}">
-                            ${w}
-                            ${isSol ? '<span class="block text-[10px] bg-rose-700 text-white rounded mt-0.5">正解</span>' : ''}
-                          </div>
-                        `;
-                      }).join("")}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div class="text-xs font-black text-blue-700 mb-1">証拠カード（青・${p.evidences.length}枚）</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                      ${p.evidences.map(e => {
-                        const isSol = gs.solution && isKnownMurderer && gs.solution.evidence === e;
-                        return `
-                          <div class="card-evidence px-2 py-2 rounded-xl text-center font-black text-xs sm:text-sm relative ${isSol ? 'ring-3 ring-amber-400' : ''}">
-                            ${e}
-                            ${isSol ? '<span class="block text-[10px] bg-blue-700 text-white rounded mt-0.5">正解</span>' : ''}
-                          </div>
-                        `;
-                      }).join("")}
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    // --- 告発モーダル ---
-    function openAccuseModal() {
-      playSound("tap");
-      clientState.tempAccuseTargetId = null;
-      clientState.tempAccuseWeapon = null;
-      clientState.tempAccuseEvidence = null;
-      renderAccuseModalBody();
-      document.getElementById("accuseModal").classList.remove("hidden");
-    }
-
-    function closeAccuseModal() {
-      document.getElementById("accuseModal").classList.add("hidden");
-    }
-
-    function renderAccuseModalBody() {
-      const gs = clientState.gameState;
-      const body = document.getElementById("accuseModalBody");
-      const suspects = gs.players.filter(p => p.weapons && p.weapons.length > 0);
-      const selectedSuspect = suspects.find(p => p.id === clientState.tempAccuseTargetId);
-
-      body.innerHTML = `
-        <div>
-          <label class="block font-black text-base text-slate-800 mb-2">1. 誰が殺人犯ですか？</label>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            ${suspects.map(p => `
-              <button onclick="selectAccuseSuspect('${p.id}')"
-                class="p-3 rounded-xl border-2 font-black text-base transition
-                ${clientState.tempAccuseTargetId === p.id ? 'bg-rose-600 text-white border-rose-800 shadow' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-300'}">
-                ${p.name}
-              </button>
-            `).join("")}
-          </div>
-        </div>
-
-        ${selectedSuspect ? `
-          <div>
-            <label class="block font-black text-base text-rose-800 mb-2">2. ${selectedSuspect.name} の「凶器カード」を選択：</label>
-            <div class="grid grid-cols-2 gap-2">
-              ${selectedSuspect.weapons.map(w => `
-                <button onclick="selectAccuseWeapon('${w}')"
-                  class="card-weapon p-3 rounded-xl font-black text-base transition
-                  ${clientState.tempAccuseWeapon === w ? 'ring-4 ring-amber-400 scale-[1.02]' : 'opacity-85'}">
-                  ${w}
-                </button>
-              `).join("")}
-            </div>
-          </div>
-
-          <div>
-            <label class="block font-black text-base text-blue-800 mb-2">3. ${selectedSuspect.name} の「証拠カード」を選択：</label>
-            <div class="grid grid-cols-2 gap-2">
-              ${selectedSuspect.evidences.map(e => `
-                <button onclick="selectAccuseEvidence('${e}')"
-                  class="card-evidence p-3 rounded-xl font-black text-base transition
-                  ${clientState.tempAccuseEvidence === e ? 'ring-4 ring-amber-400 scale-[1.02]' : 'opacity-85'}">
-                  ${e}
-                </button>
-              `).join("")}
-            </div>
-          </div>
-        ` : ""}
-
-        <div class="pt-4 border-t-2 border-slate-200 flex justify-end gap-3">
-          <button onclick="closeAccuseModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-black px-5 py-3 rounded-xl">キャンセル</button>
-          <button onclick="submitAccusation()"
-            class="bg-rose-600 hover:bg-rose-700 text-white font-black px-6 py-3 rounded-xl shadow-lg">
-            この内容で解決を宣言する！
-          </button>
-        </div>
-      `;
-    }
-
-    function selectAccuseSuspect(id) {
-      playSound("tap");
-      clientState.tempAccuseTargetId = id;
-      clientState.tempAccuseWeapon = null;
-      clientState.tempAccuseEvidence = null;
-      renderAccuseModalBody();
-    }
-
-    function selectAccuseWeapon(w) {
-      playSound("tap");
-      clientState.tempAccuseWeapon = w;
-      renderAccuseModalBody();
-    }
-
-    function selectAccuseEvidence(e) {
-      playSound("tap");
-      clientState.tempAccuseEvidence = e;
-      renderAccuseModalBody();
-    }
-
-    function submitAccusation() {
-      if (!clientState.tempAccuseTargetId || !clientState.tempAccuseWeapon || !clientState.tempAccuseEvidence) {
-        showToast("容疑者・凶器・証拠をすべて選択してください", "error");
-        return;
-      }
-      playSound("action");
-      sendToHost({
-        type: "ACCUSE",
-        targetId: clientState.tempAccuseTargetId,
-        weapon: clientState.tempAccuseWeapon,
-        evidence: clientState.tempAccuseEvidence
-      });
-      closeAccuseModal();
-    }
-
-    // --- 目撃者当てフェイズ画面 ---
-    function renderWitnessGuessScreen(gs, me) {
-      const isMurderer = gs.myRole === "MURDERER";
-      const candidates = gs.players.filter(p => p.id !== gs.murdererId && p.weapons && p.weapons.length > 0);
-
-      return `
-        <div class="max-w-2xl mx-auto bg-white rounded-3xl border-4 border-rose-600 p-6 sm:p-8 shadow-2xl space-y-6">
-          <div class="text-center">
-            <span class="bg-rose-600 text-white font-black px-4 py-1 rounded-full text-sm">FINAL CHANCE</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">殺人犯による「目撃者」逆転指名！</h2>
-            <p class="font-bold text-slate-600 mt-2">
-              捜査官陣営が正解の凶器（${gs.solution ? gs.solution.weapon : "???"}）と証拠（${gs.solution ? gs.solution.evidence : "???"}）を見破りました！<br/>
-              しかし、殺人犯が「目撃者」を正しく指名すれば殺人犯陣営の逆転勝利となります！
-            </p>
-          </div>
-
-          ${isMurderer ? `
-            <div class="space-y-4">
-              <div class="font-black text-lg text-rose-800 text-center">誰が「目撃者」だと思いますか？1人選んでください：</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${candidates.map(c => `
-                  <button onclick="selectWitnessGuess('${c.id}')"
-                    class="p-4 rounded-2xl border-3 font-black text-lg transition
-                    ${clientState.tempWitnessGuessId === c.id ? 'bg-rose-600 text-white border-rose-900 shadow-lg' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-300'}">
-                    ${c.name}
-                  </button>
-                `).join("")}
-              </div>
-              <div class="text-center pt-3">
-                <button onclick="submitWitnessGuess()" class="bg-rose-700 hover:bg-rose-800 text-white font-black px-8 py-4 rounded-2xl text-lg shadow-xl">
-                  このプレイヤーを目撃者として指名する！
-                </button>
-              </div>
-            </div>
-          ` : `
-            <div class="bg-slate-100 border-2 border-slate-300 rounded-2xl p-6 text-center font-black text-slate-700">
-              <i class="fa-solid fa-crosshairs fa-spin text-rose-600 text-2xl mb-2 block"></i>
-              殺人犯（および共犯者）が目撃者を誰にするか相談しています…
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    function selectWitnessGuess(id) {
-      playSound("tap");
-      clientState.tempWitnessGuessId = id;
-      renderAll();
-    }
-
-    function submitWitnessGuess() {
-      if (!clientState.tempWitnessGuessId) {
-        showToast("目撃者だと思うプレイヤーを1人選択してください", "error");
-        return;
-      }
-      playSound("action");
-      sendToHost({ type: "GUESS_WITNESS", targetId: clientState.tempWitnessGuessId });
-    }
-
-    // --- ゲーム終了画面 ---
-    function renderGameOverScreen(gs, me) {
-      const isInvestigatorWin = gs.winnerTeam === "INVESTIGATOR";
-      const murdererPlayer = gs.players.find(p => p.id === gs.murdererId);
-
-      return `
-        <div class="space-y-6">
-          <div class="rounded-3xl border-4 ${isInvestigatorWin ? 'border-blue-600 bg-blue-50' : 'border-rose-600 bg-rose-50'} p-6 sm:p-8 shadow-xl text-center space-y-4">
-            <div class="inline-block px-5 py-1.5 rounded-full font-black text-white text-sm ${isInvestigatorWin ? 'bg-blue-600' : 'bg-rose-600'}">
-              GAME SET
-            </div>
-            <h2 class="text-3xl sm:text-5xl font-black ${isInvestigatorWin ? 'text-blue-900' : 'text-rose-900'}">
-              ${isInvestigatorWin ? "捜査官陣営の勝利！" : "殺人犯陣営の勝利！"}
-            </h2>
-            <p class="text-lg font-black text-slate-800 max-w-2xl mx-auto">${gs.winReason}</p>
-
-            <div class="max-w-xl mx-auto bg-white rounded-2xl border-3 border-slate-300 p-5 shadow-sm mt-4">
-              <div class="text-xs font-black text-slate-500 mb-2">事件の真相</div>
-              <div class="text-xl font-black text-slate-900 mb-3">
-                真犯人：<span class="text-rose-600 text-2xl">${murdererPlayer ? murdererPlayer.name : "不明"}</span>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div class="card-weapon p-3 rounded-xl font-black">
-                  <div class="text-xs">正解の凶器</div>
-                  <div class="text-lg">${gs.solution ? gs.solution.weapon : ""}</div>
-                </div>
-                <div class="card-evidence p-3 rounded-xl font-black">
-                  <div class="text-xs">正解の証拠</div>
-                  <div class="text-lg">${gs.solution ? gs.solution.evidence : ""}</div>
-                </div>
-              </div>
-            </div>
-
-            ${clientState.isHost ? `
-              <div class="pt-4">
-                <button onclick="sendToHost({type:'RETURN_TO_LOBBY'})"
-                  class="bg-indigo-600 hover:bg-indigo-700 text-white font-black px-8 py-4 rounded-2xl text-lg shadow-lg transition active:scale-95">
-                  <i class="fa-solid fa-rotate-left mr-2"></i>ロビーに戻って再戦する
-                </button>
-              </div>
-            ` : `
-              <p class="text-sm font-bold text-slate-600 pt-2">ホストがロビーに戻すのを待っています…</p>
-            `}
-          </div>
-
-          <div class="bg-white rounded-3xl border-4 border-slate-300 p-6 shadow-md">
-            <h3 class="text-xl font-black text-slate-900 mb-4"><i class="fa-solid fa-users-viewfinder mr-2 text-indigo-600"></i>全プレイヤーの正体</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${gs.players.map(p => {
-                const meta = ROLE_META[p.role] || ROLE_META.INVESTIGATOR;
-                return `
-                  <div class="p-4 rounded-2xl border-2 ${meta.cardClass} flex items-center justify-between">
-                    <span class="font-black text-lg text-slate-900">${p.name}</span>
-                    <span class="${meta.badgeClass} font-black px-3 py-1 rounded-full text-sm">${meta.label}</span>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-
-          ${renderAllPlayersCardsBoard(gs, me, false)}
-        </div>
-      `;
-    }
-
-    renderAll();
-  </script>
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderAll);
+} else {
+  renderAll();
+}
+</script>
 </body>
 </html>
