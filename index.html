@@ -4,13 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DECRYPTO ONLINE - 暗号解読チームバトル</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- PeerJS -->
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-  <!-- canvas-confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Share+Tech+Mono&display=swap');
@@ -87,14 +83,14 @@
         <div class="bg-sky-50 border-l-4 border-sky-600 p-3.5 rounded-r-lg">
           <h3 class="font-black text-sky-950 mb-1">1. 1ラウンドの流れ（完全交互ターン制）</h3>
           <ol class="list-decimal pl-5 space-y-1.5">
-            <li><strong>【前半：先攻チームのターン】</strong>
+            <li>【前半：先攻チームのターン】
               <br>① 先攻の親が3つのヒントを入力して公開します。
-              <br>② <strong>先攻チームは解読</strong>、<strong>後攻チームは盗聴</strong>を行います（※第1Rは盗聴なし）。盗聴の数字選択は味方同士でリアルタイム同期され、誰か1人が確定すれば提出完了です。
+              <br>② 先攻チームは解読、後攻チームは盗聴を行います（第1Rは盗聴なし）。盗聴の数字選択は味方同士でリアルタイム同期され、誰か1人が確定すれば提出完了です。
               <br>③ 結果判定を行います。
             </li>
-            <li><strong>【後半：後攻チームのターン】</strong>
+            <li>【後半：後攻チームのターン】
               <br>① 後攻の親が3つのヒントを入力して公開します。
-              <br>② <strong>後攻チームは解読</strong>、<strong>先攻チームは盗聴</strong>を行います（※第1Rは盗聴なし）。
+              <br>② 後攻チームは解読、先攻チームは盗聴を行います（第1Rは盗聴なし）。
               <br>③ 結果判定を行います。次ラウンドも先攻・後攻は変わらず、必ず「先攻 → 後攻 → 先攻 → 後攻…」の完全交互で進行します。
             </li>
           </ol>
@@ -116,11 +112,6 @@
   </div>
 
 <script>
-/**
- * ============================================================================
- * 1. 厳選お題データ（重複なし・全800語）
- * ============================================================================
- */
 const RAW_WORDS = [
   "太陽", "月", "星", "地球", "宇宙", "銀河", "彗星", "隕石", "惑星", "衛星",
   "オーロラ", "虹", "雷", "稲妻", "台風", "竜巻", "吹雪", "霧", "雲", "雨",
@@ -132,7 +123,6 @@ const RAW_WORDS = [
   "海岸", "砂浜", "岬", "半島", "島", "無人島", "サンゴ礁", "海底", "深海", "水平線",
   "地平線", "温泉", "間欠泉", "沼", "池", "泉", "岩", "石", "砂", "泥",
   "炎", "煙", "灰", "風", "光", "影", "闇", "夜", "朝", "昼",
-
   "犬", "猫", "ライオン", "トラ", "チーター", "ヒョウ", "オオカミ", "キツネ", "タヌキ", "クマ",
   "シロクマ", "パンダ", "コアラ", "カンガルー", "ゾウ", "キリン", "カバ", "サイ", "シマウマ", "ゴリラ",
   "サル", "チンパンジー", "ウサギ", "リス", "ハムスター", "ネズミ", "ハリネズミ", "モグラ", "コウモリ", "シカ",
@@ -143,7 +133,6 @@ const RAW_WORDS = [
   "ウミガメ", "恐竜", "ワシ", "タカ", "ハヤブサ", "フクロウ", "カラス", "スズメ", "ハト", "ツバメ",
   "カモメ", "ペリカン", "フラミンゴ", "クジャク", "ダチョウ", "ペンギン", "ニワトリ", "アヒル", "ハクチョウ", "ツル",
   "カブトムシ", "クワガタ", "チョウ", "トンボ", "セミ", "バッタ", "カマキリ", "ミツバチ", "アリ", "ホタル",
-
   "桜", "ひまわり", "バラ", "チューリップ", "あじさい", "タンポポ", "コスモス", "アサガオ", "ユリ", "スミレ",
   "ハス", "サボテン", "竹", "松", "もみじ", "イチョウ", "ヤシ", "キノコ", "コケ", "雑草",
   "リンゴ", "バナナ", "ミカン", "イチゴ", "ブドウ", "メロン", "スイカ", "モモ", "ナシ", "パイナップル",
@@ -154,7 +143,6 @@ const RAW_WORDS = [
   "シチュー", "味噌汁", "鍋", "おでん", "たこ焼き", "お好み焼き", "納豆", "豆腐", "卵", "チーズ",
   "バター", "牛乳", "ヨーグルト", "アイスクリーム", "ケーキ", "チョコレート", "クッキー", "プリン", "ドーナツ", "パンケーキ",
   "団子", "大福", "かき氷", "綿あめ", "ポップコーン", "コーヒー", "紅茶", "緑茶", "ジュース", "ビール",
-
   "家", "マンション", "城", "宮殿", "神殿", "神社", "お寺", "教会", "ピラミッド", "遺跡",
   "塔", "灯台", "風車", "橋", "トンネル", "ダム", "港", "空港", "駅", "地下鉄",
   "学校", "教室", "体育館", "プール", "図書館", "博物館", "美術館", "水族館", "動物園", "植物園",
@@ -164,13 +152,11 @@ const RAW_WORDS = [
   "裁判所", "警察署", "交番", "消防署", "大使館", "工場", "倉庫", "発電所", "研究所", "天文台",
   "ホテル", "旅館", "民宿", "別荘", "山小屋", "牧場", "農場", "果樹園", "田んぼ", "畑",
   "迷路", "秘密基地", "牢屋", "地下室", "屋根裏", "ベランダ", "庭", "玄関", "階段", "エレベーター",
-
   "車", "パトカー", "救急車", "消防車", "バス", "タクシー", "トラック", "ブルドーザー", "バイク", "自転車",
   "電車", "新幹線", "モノレール", "路面電車", "リニア", "ケーブルカー", "ロープウェイ", "ゴンドラ", "船", "フェリー",
   "ヨット", "クルーザー", "タンカー", "貨物船", "漁船", "帆船", "海賊船", "潜水艦", "ボート", "カヌー",
   "いかだ", "飛行機", "ヘリコプター", "気球", "飛行船", "ロケット", "スペースシャトル", "人工衛星", "探査機", "ドローン",
   "戦車", "戦闘機", "空母", "馬車", "そり", "スケボー", "キックボード", "ベビーカー", "車椅子", "エスカレーター",
-
   "医者", "看護師", "薬剤師", "歯医者", "獣医", "整体師", "警察官", "刑事", "探偵", "スパイ",
   "怪盗", "泥棒", "海賊", "弁護士", "検察官", "裁判官", "消防士", "自衛官", "パイロット", "船長",
   "宇宙飛行士", "運転手", "車掌", "駅員", "料理人", "シェフ", "パティシエ", "漁師", "農家", "大工",
@@ -181,7 +167,6 @@ const RAW_WORDS = [
   "忍者", "陰陽師", "僧侶", "神主", "サンタクロース", "魔法使い", "魔女", "占い師", "勇者", "魔王",
   "幽霊", "吸血鬼", "狼男", "人魚", "天使", "悪魔", "妖精", "巨人", "小人", "宇宙人",
   "ロボット", "アンドロイド", "サイボーグ", "ミイラ", "ゾンビ", "赤ちゃん", "双子", "ライバル", "英雄", "冒険家",
-
   "時計", "砂時計", "目覚まし時計", "カレンダー", "日記", "アルバム", "手紙", "はがき", "切手", "名刺",
   "財布", "通帳", "パスポート", "切符", "領収書", "宝くじ", "地図", "地球儀", "コンパス", "天秤",
   "鏡", "メガネ", "サングラス", "虫眼鏡", "顕微鏡", "望遠鏡", "双眼鏡", "カメラ", "懐中電灯", "ランタン",
@@ -192,7 +177,6 @@ const RAW_WORDS = [
   "はさみ", "カッター", "のり", "セロテープ", "ホッチキス", "鉛筆", "消しゴム", "ペン", "筆", "絵の具",
   "定規", "ノート", "教科書", "辞書", "図鑑", "百科事典", "小説", "漫画", "絵本", "新聞",
   "雑誌", "チラシ", "ポスター", "看板", "旗", "トロフィー", "メダル", "王冠", "指輪", "ネックレス",
-
   "帽子", "ヘルメット", "マスク", "仮面", "マフラー", "手袋", "ネクタイ", "ベルト", "シャツ", "ドレス",
   "着物", "浴衣", "制服", "スーツ", "パジャマ", "水着", "パンツ", "靴", "ブーツ", "スニーカー",
   "ハイヒール", "サンダル", "靴下", "リュック", "スーツケース", "傘立て", "香水", "口紅", "ドライヤー", "歯ブラシ",
@@ -249,11 +233,6 @@ function normalizeText(str) {
     .replace(/ /g, ' ');
 }
 
-/**
- * ============================================================================
- * 2. Web Audio API 効果音エンジン
- * ============================================================================
- */
 let isMuted = false;
 let audioCtx = null;
 
@@ -338,12 +317,7 @@ function playSound(type) {
   } catch (_) {}
 }
 
-/**
- * ============================================================================
- * 3. 通信・状態管理（ホスト権威型 PeerJS + 定期再同期）
- * ============================================================================
- */
-const ROOM_PREFIX = 'decrypto-jp-room-v16-';
+const ROOM_PREFIX = 'decrypto-jp-room-v17-';
 let peer = null;
 let isHost = false;
 let myPeerId = '';
@@ -354,6 +328,7 @@ let clientConns = {};
 let syncHeartbeatTimer = null;
 let clientSyncRetryTimer = null;
 let lastRenderedSignature = '';
+let isComposingInput = false;
 
 let viewState = null;
 let masterState = null;
@@ -368,6 +343,13 @@ let localDraft = {
   timerRunning: false
 };
 let timerInterval = null;
+
+document.addEventListener('compositionstart', () => {
+  isComposingInput = true;
+});
+document.addEventListener('compositionend', () => {
+  isComposingInput = false;
+});
 
 function showToast(msg, type = 'info') {
   const container = document.getElementById('toast-container');
@@ -411,10 +393,10 @@ function closeRulesModal() {
 function startHostHeartbeat() {
   if (syncHeartbeatTimer) clearInterval(syncHeartbeatTimer);
   syncHeartbeatTimer = setInterval(() => {
-    if (isHost && masterState) {
+    if (isHost && masterState && masterState.phase !== 'TURN_CLUE') {
       pushStateToAllClients();
     }
-  }, 2500);
+  }, 4000);
 }
 
 function startClientSyncRetry(conn) {
@@ -561,11 +543,6 @@ function updateHeaderRoomUI() {
   if (copyBtn) copyBtn.classList.remove('hidden');
 }
 
-/**
- * ============================================================================
- * 4. ホスト権威ゲームロジック
- * ============================================================================
- */
 function initMasterState() {
   masterState = {
     phase: 'LOBBY',
@@ -708,7 +685,7 @@ function computeStateSignature(st) {
   const defKey = st.activeTeam === 'WHITE' ? 'BLACK' : 'WHITE';
   const defDraft = st.teams && st.teams[defKey] ? JSON.stringify(st.teams[defKey].interceptDraft) : '';
   const chatLen = st.myTeamChat ? st.myTeamChat.length : 0;
-  const playersSig = (st.players || []).map(p => `${p.id}:${p.team}:${p.connected ? 1 : 0}`).join(',');
+  const playersSig = (st.players || []).map(p => `${p.id}:${p.team}`).join(',');
   const wSig = st.teams && st.teams.WHITE ? `${st.teams.WHITE.interceptTokens}-${st.teams.WHITE.miscommTokens}-${st.teams.WHITE.decryptSubmitted}-${st.teams.WHITE.interceptSubmitted}-${st.teams.WHITE.history.length}` : '';
   const bSig = st.teams && st.teams.BLACK ? `${st.teams.BLACK.interceptTokens}-${st.teams.BLACK.miscommTokens}-${st.teams.BLACK.decryptSubmitted}-${st.teams.BLACK.interceptSubmitted}-${st.teams.BLACK.history.length}` : '';
   return `${st.phase}|${st.round}|${st.turnHalf}|${st.activeTeam}|${st.firstTeam}|${chatLen}|${defDraft}|${playersSig}|${wSig}|${bSig}`;
@@ -773,8 +750,8 @@ function processHostAction(senderId, action) {
   if (!player) return;
 
   if (action.type === 'SEND_TEAM_CHAT') {
-    const text = normalizeText(action.text || '');
-    if (!text || text.length > 140) return;
+    const text = String(action.text || '').trim();
+    if (!text) return;
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
@@ -858,34 +835,13 @@ function processHostAction(senderId, action) {
     if (tData.cluesSubmitted) return;
 
     const rawClues = Array.isArray(action.clues) ? action.clues : [];
-    if (rawClues.length !== 3) return;
-    const normalizedClues = rawClues.map(c => normalizeText(c));
-
-    if (normalizedClues.some(c => c.length === 0 || c.length > 24)) {
-      sendErrorTo(senderId, '3つのヒントすべてを1〜24文字で入力してください');
+    const clues = [0, 1, 2].map(i => String(rawClues[i] || '').trim());
+    if (clues.some(c => c.length === 0)) {
+      sendErrorTo(senderId, '3つのヒントを入力してください');
       return;
     }
 
-    const lowerKeywords = tData.keywords.map(k => k.toLowerCase());
-    for (let clue of normalizedClues) {
-      const lc = clue.toLowerCase();
-      for (let kw of lowerKeywords) {
-        if (lc === kw || lc.includes(kw) || kw.includes(lc)) {
-          sendErrorTo(senderId, `禁止ヒント警告：「${clue}」はキーワード「${kw}」と重複・包含しています`);
-          return;
-        }
-      }
-    }
-
-    const pastClues = tData.history.flatMap(h => h.clues.map(c => c.toLowerCase()));
-    for (let clue of normalizedClues) {
-      if (pastClues.includes(clue.toLowerCase())) {
-        sendErrorTo(senderId, `「${clue}」は過去のラウンドで既に使用されています`);
-        return;
-      }
-    }
-
-    tData.currentClues = normalizedClues;
+    tData.currentClues = clues;
     tData.cluesSubmitted = true;
 
     advanceToTurnGuessPhase();
@@ -1229,11 +1185,6 @@ function proceedAfterTurnResult() {
   setupTurn(masterState.round + 1, 'FIRST');
 }
 
-/**
- * ============================================================================
- * 5. 秘匿情報マスキング
- * ============================================================================
- */
 function buildMaskedStateFor(recipientId) {
   const recipient = masterState.players.find(p => p.id === recipientId);
   const myTeam = recipient ? recipient.team : 'WHITE';
@@ -1358,11 +1309,12 @@ function triggerConfetti() {
   }
 }
 
-/**
- * ============================================================================
- * 6. 例外保護付き 宣言的UIレンダリング（renderAll）
- * ============================================================================
- */
+function isClueInputFocused() {
+  const activeEl = document.activeElement;
+  if (!activeEl) return false;
+  return isComposingInput || /^clue-input-[0-2]$/.test(activeEl.id || '');
+}
+
 function renderAll() {
   const root = document.getElementById('app-root');
   if (!root) return;
@@ -1373,11 +1325,16 @@ function renderAll() {
       return;
     }
 
+    if (viewState.phase === 'TURN_CLUE' && isClueInputFocused()) {
+      updateChatMessagesOnly();
+      return;
+    }
+
     const activeEl = document.activeElement;
     const isTypingInInput = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
     const hasChatPanel = Boolean(document.getElementById('team-chat-box'));
 
-    if (isTypingInInput && hasChatPanel && viewState.phase !== 'GAME_OVER') {
+    if ((isTypingInInput || isComposingInput) && hasChatPanel && viewState.phase !== 'GAME_OVER') {
       updateChatMessagesOnly();
       return;
     }
@@ -1463,7 +1420,7 @@ function renderTitleScreen() {
     '      <div>',
     '        <label class="block text-sm font-black text-slate-700 mb-1.5"><i class="fa-solid fa-key mr-1 text-amber-600"></i>合言葉（1文字〜OK）</label>',
     '        <input id="input-roomcode" type="text" maxlength="16" autocomplete="off" placeholder="1文字でもOK（例：A / 1 / SPY）" class="w-full px-4 py-3 text-lg font-mono-tech font-bold uppercase bg-slate-50 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-amber-500 focus:bg-white" />',
-    '        <p class="text-xs text-slate-500 mt-1 font-medium">※1桁・1文字から使えます。友達と同じ合言葉を入力して参加してください</p>',
+    '        <p class="text-xs text-slate-500 mt-1 font-medium">1桁・1文字から使えます。友達と同じ合言葉を入力して参加してください</p>',
     '      </div>',
     '    </div>',
     '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">',
@@ -1611,10 +1568,10 @@ function renderTurnCluePanel(myTeamKey, activeKey, amIActiveEncryptor) {
       '  </div>',
       `  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${code.map((digit, idx) => {
         const targetWord = activeTeamData.keywords[digit - 1];
-        return `<div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><span class="font-black text-sm text-slate-700">${idx + 1}番目のヒント</span><span class="bg-slate-800 text-white font-mono-tech font-bold px-2.5 py-0.5 rounded text-sm">#${digit}：${escapeHtml(targetWord)}</span></div><input id="clue-input-${idx}" type="text" maxlength="24" autocomplete="off" value="${escapeHtml(localDraft.clues[idx] || '')}" oninput="localDraft.clues[${idx}] = this.value" placeholder="連想する言葉を入力..." class="w-full px-3 py-2.5 text-base font-bold bg-white border-2 border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600" /></div>`;
+        return `<div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><span class="font-black text-sm text-slate-700">${idx + 1}番目のヒント</span><span class="bg-slate-800 text-white font-mono-tech font-bold px-2.5 py-0.5 rounded text-sm">#${digit}：${escapeHtml(targetWord)}</span></div><input id="clue-input-${idx}" type="text" autocomplete="off" value="${escapeHtml(localDraft.clues[idx] || '')}" oninput="localDraft.clues[${idx}] = this.value" placeholder="連想する言葉を入力..." class="w-full px-3 py-2.5 text-base font-bold bg-white border-2 border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600" /></div>`;
       }).join('')}</div>`,
       '  <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">',
-      '    <p class="text-xs text-slate-500 font-bold"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i>キーワードそのもの・一部・文字数・発音・過去使用語は禁止です</p>',
+      '    <p class="text-xs text-slate-500 font-bold"><i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i>入力制限なし（味方チャットと同様）でそのまま公開できます</p>',
       '    <button onclick="submitTurnCluesAction()" class="btn-press w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-3 rounded-xl shadow-md text-base flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i>3つのヒントを公開する</button>',
       '  </div>',
       '</div>'
@@ -1635,21 +1592,9 @@ function submitTurnCluesAction() {
 }
 
 const CLUE_SLOT_THEMES = [
-  {
-    card: 'bg-sky-50/90 border-2 border-sky-400',
-    badge: 'bg-sky-600 text-white',
-    activeBtn: 'bg-sky-600 text-white border-sky-800 ring-2 ring-sky-300 shadow'
-  },
-  {
-    card: 'bg-amber-50/90 border-2 border-amber-400',
-    badge: 'bg-amber-600 text-white',
-    activeBtn: 'bg-amber-600 text-white border-amber-800 ring-2 ring-amber-300 shadow'
-  },
-  {
-    card: 'bg-violet-50/90 border-2 border-violet-400',
-    badge: 'bg-violet-600 text-white',
-    activeBtn: 'bg-violet-600 text-white border-violet-800 ring-2 ring-violet-300 shadow'
-  }
+  { card: 'bg-sky-50/90 border-2 border-sky-400', badge: 'bg-sky-600 text-white', activeBtn: 'bg-sky-600 text-white border-sky-800 ring-2 ring-sky-300 shadow' },
+  { card: 'bg-amber-50/90 border-2 border-amber-400', badge: 'bg-amber-600 text-white', activeBtn: 'bg-amber-600 text-white border-amber-800 ring-2 ring-amber-300 shadow' },
+  { card: 'bg-violet-50/90 border-2 border-violet-400', badge: 'bg-violet-600 text-white', activeBtn: 'bg-violet-600 text-white border-violet-800 ring-2 ring-violet-300 shadow' }
 ];
 
 function renderTurnGuessPanel(myTeamKey, activeKey, defendingKey, amIActiveEncryptor) {
@@ -1718,7 +1663,7 @@ function renderTurnGuessPanel(myTeamKey, activeKey, defendingKey, amIActiveEncry
         ? `<div class="bg-slate-50 border-2 border-rose-300 rounded-xl p-4 space-y-3">` +
           `<div class="text-center space-y-1"><div class="text-sm sm:text-base font-black text-rose-950">【チーム共有・敵の盗聴（傍受）】味方と選択状況がリアルタイム同期されます（誰か1人が確定で提出完了）</div><div class="text-xs font-bold text-rose-800">現在の共有選択：<span class="font-mono-tech text-base bg-white px-2.5 py-0.5 rounded border border-rose-300">${sharedDraft.join(' - ')}</span>${defendingData.interceptLastEditor ? `<span class="ml-2 text-slate-600">（最終操作：${escapeHtml(defendingData.interceptLastEditor)}）</span>` : ''}</div></div>` +
           `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">${[0, 1, 2].map(idx => renderSyncedInterceptSlot(idx)).join('')}</div>` +
-          (hasDuplicateInDraft ? '<div class="text-center text-xs font-black text-rose-700">※1〜4の数字は重複しないように3つ選んでください</div>' : '') +
+          (hasDuplicateInDraft ? '<div class="text-center text-xs font-black text-rose-700">1〜4の数字は重複しないように3つ選んでください</div>' : '') +
           `<div class="text-center pt-1"><button onclick="submitSyncedInterceptAction()" ${hasDuplicateInDraft ? 'disabled' : ''} class="btn-press ${hasDuplicateInDraft ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-700 text-white'} font-black px-8 py-3 rounded-xl shadow text-base"><i class="fa-solid fa-ear-listen mr-1.5"></i>このコードで盗聴を確定する</button></div>` +
           `</div>`
         : `<div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-4 text-center font-bold text-emerald-900"><i class="fa-solid fa-check-circle mr-1"></i>チームで盗聴コード（<span class="font-mono-tech">${sharedDraft.join(' - ')}</span>）を確定しました！${activeTeamName}の解読完了を待っています...</div>`),
@@ -1734,11 +1679,7 @@ function selectDecryptDigit(slotIdx, val) {
 
 function updateSyncedInterceptDigit(slotIdx, val) {
   playSound('tap');
-  sendActionToHost({
-    type: 'UPDATE_INTERCEPT_DRAFT',
-    slotIdx,
-    val
-  });
+  sendActionToHost({ type: 'UPDATE_INTERCEPT_DRAFT', slotIdx, val });
 }
 
 function submitSyncedInterceptAction() {
@@ -1751,10 +1692,7 @@ function submitSyncedInterceptAction() {
     return;
   }
   playSound('action');
-  sendActionToHost({
-    type: 'SUBMIT_INTERCEPT_GUESS',
-    guess: [...currentDraft]
-  });
+  sendActionToHost({ type: 'SUBMIT_INTERCEPT_GUESS', guess: [...currentDraft] });
 }
 
 function submitDecryptGuessAction() {
@@ -1812,11 +1750,7 @@ function buildCluesByDigit(teamData) {
   (teamData.history || []).forEach(h => {
     const author = h.encryptorName || '不明';
     h.code.forEach((digit, idx) => {
-      cluesByDigit[digit].push({
-        round: h.round,
-        clue: h.clues[idx],
-        author
-      });
+      cluesByDigit[digit].push({ round: h.round, clue: h.clues[idx], author });
     });
   });
   return cluesByDigit;
@@ -1893,8 +1827,7 @@ function renderTeamChatPanel() {
     `  </div>`,
     `  <div id="team-chat-box" class="bg-slate-50 border border-slate-200 rounded-xl p-3 ${boxHeightClass} overflow-y-auto space-y-2.5">${renderChatMessagesHtml()}</div>`,
     '  <div class="flex gap-2 items-center">',
-    `    <input id="team-chat-input" type="text" maxlength="140" autocomplete="off" value="${escapeHtml(localDraft.chatInput)}" oninput="localDraft.chatInput = this.value; const cnt = document.getElementById('chat-char-count'); if(cnt) cnt.textContent = this.value.length + '/140';" onkeydown="if(event.key==='Enter' && !event.isComposing){ event.preventDefault(); sendTeamChatAction(); }" placeholder="味方だけに送るメッセージを入力..." class="flex-1 px-3.5 py-2.5 ${textSizeClass} font-bold bg-slate-50 border-2 border-slate-300 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-600" />`,
-    `    <span id="chat-char-count" class="hidden sm:inline font-mono-tech text-xs font-bold text-slate-400 shrink-0">${localDraft.chatInput.length}/140</span>`,
+    `    <input id="team-chat-input" type="text" autocomplete="off" value="${escapeHtml(localDraft.chatInput)}" oninput="localDraft.chatInput = this.value;" onkeydown="if(event.key==='Enter' && !event.isComposing){ event.preventDefault(); sendTeamChatAction(); }" placeholder="味方だけに送るメッセージを入力..." class="flex-1 px-3.5 py-2.5 ${textSizeClass} font-bold bg-slate-50 border-2 border-slate-300 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-600" />`,
     '    <button type="button" onclick="sendTeamChatAction()" class="btn-press bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-2.5 rounded-xl shadow text-sm sm:text-base flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-paper-plane"></i>送信</button>',
     '  </div>',
     '</div>'
@@ -1904,13 +1837,11 @@ function renderTeamChatPanel() {
 function sendTeamChatAction() {
   const inp = document.getElementById('team-chat-input');
   const rawVal = inp ? inp.value : localDraft.chatInput;
-  const text = normalizeText(rawVal);
+  const text = String(rawVal || '').trim();
   if (!text) return;
   playSound('tap');
   localDraft.chatInput = '';
   if (inp) inp.value = '';
-  const cnt = document.getElementById('chat-char-count');
-  if (cnt) cnt.textContent = '0/140';
   sendActionToHost({ type: 'SEND_TEAM_CHAT', text });
 }
 
